@@ -8,6 +8,7 @@
 <style>
 @font-face{font-family:Inter;font-weight:200;font-display:swap;src:url(assets/fonts/inter-latin-200-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
 :root{color-scheme:light;--ink:#000;--line:1px solid currentColor;--pad:30px;--ease:cubic-bezier(.55,0,.15,1);--dur:.45s;--fade:.7s}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -90,14 +91,8 @@ section.open .panel{visibility:visible;transition:none}
 .skill .dash{font-weight:200;font-size:24px;line-height:30px}
 .skill h3{font-weight:500;font-size:24px;line-height:30px}
 .skill p{padding:10px 0}
-.exp{padding:20px var(--pad) 40px;overflow-x:auto}
-.exp h2{font-weight:500;font-size:24px;line-height:30px;padding:20px 0}
-.tree{position:relative;height:700px;width:1290px;margin:10px 0 0 110px}
-.tree svg{position:absolute;left:-139px;top:35px;overflow:visible}
-.tree .r{position:absolute;left:0;height:70px;display:flex;align-items:center;gap:80px;line-height:30px;white-space:nowrap}
-.tree .c{display:flex}
-.tree .c:nth-child(1){width:172px}.tree .c:nth-child(2){width:171px}.tree .c:nth-child(3){width:480px}
-.tree .c b{font-weight:400;background:#fff;padding:0 20px}
+.exp{padding:20px 0}
+.exp img{display:block;width:100%;height:auto}
 </style>
       <div class="intro">
         <h1><span>金家羽</span><span>JIAYUJIN</span></h1>
@@ -110,17 +105,7 @@ section.open .panel{visibility:visible;transition:none}
       </div>
       <div class="skills" id="skills"></div>
       <div class="exp">
-        <h2>EXPERIENCES</h2>
-        <div class="tree" id="tree">
-          <svg width="1290" height="632" viewBox="0 0 1290 632" fill="none" stroke="#000" stroke-width="1" aria-hidden="true">
-            <!-- coordinates from the Figma line layer, shifted +63 on x and +0.5 on y -->
-            <path d="M0 .5H1277M105 .5V561
-                     M105 141.5H1268M105 351H1268M105 561H1285
-                     M595 211.5H1257M595 281.5H1253M595 421.5H1213M595 491.5H1099
-                     M595 141V281M595 351V491
-                     M1099 .5V70.9H1326M1099 141V281M1099 351V491M1099 561V630H1326"/>
-          </svg>
-        </div>
+        <img src="assets/experiences.png" width="1398" height="847" alt="Experiences: 2023/07–2024/12 FX Artist（3D 動畫及視覺特效製作；Houdini、After Effects）。2021/07–2023/06 Technical Artist（建立大規模 3D 資產生成及自動化渲染流程、資產整合與穿模等技術問題、跨平台 3D 資產生成流程規劃；Houdini、PDG、VEX）。2019/08–2021/07 3D Generalist（3D 動畫及視覺特效、2D 廣告與 CG 合成、現場拍攝與演員指導；Houdini、After Effects）。2016/11–2017/11 3D Generalist（3D 動畫及視覺特效製作；Houdini、After Effects）。">
       </div>
     </div>
   </section>
@@ -165,7 +150,10 @@ section.open .panel{visibility:visible;transition:none}
 #s-contact .panel{display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .mail{display:block;width:100%;text-align:center;font-weight:500;font-size:8.06vw;line-height:.82;letter-spacing:-.01em;white-space:nowrap;padding-bottom:.02em}
 .mail:hover{font-style:italic}
+.copied{font:400 16px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:center;padding-bottom:16px;opacity:0;transition:opacity .2s}
+.copied.on{opacity:1}
 </style>
+      <div class="copied" id="copied" role="status" aria-live="polite">COPIED</div>
       <button class="mail" id="mail" type="button" aria-label="Copy email address jiayujinn@gmail.com">JIAYUJINN@GMAIL.COM</button>
     </div>
   </section>
@@ -182,22 +170,6 @@ const SKILLS = [
 ];
 document.getElementById('skills').innerHTML = SKILLS.map(([t,d]) =>
   `<div class="skill"><i></i><span class="dash">-</span><h3>${t}</h3><p>${d}</p></div>`).join('');
-
-/* ---------- About: experience tree (one row = 70px) ---------- */
-const EXP = [
-  ['202307-202412','FX Artist','3D 動畫及視覺特效製作','Houdini'],
-  ['','','','After Effects'],
-  ['202107-202306','Technical Artist','建立大規模 3D 資產生成及自動化渲染流程','Houdini'],
-  ['','','資產整合、處理資產相容性及穿模等技術問題','PDG'],
-  ['','','參與跨平台 3D 資產生成流程規劃及技術溝通','VEX'],
-  ['201908-202107','3D Generalist','3D 動畫及視覺特效製作','Houdini'],
-  ['','','2D 廣告製作、實拍影像與 CG 特效合成','After Effects'],
-  ['','','依後期特效需求進行現場拍攝與演員指導',''],
-  ['201611-201711','3D Generalist','3D 動畫及視覺特效製作','Houdini'],
-  ['','','','After Effects'],
-];
-document.getElementById('tree').insertAdjacentHTML('beforeend', EXP.map((r,i) =>
-  `<div class="r" style="top:${i*70}px">${r.map(v=>`<div class="c">${v?`<b>${v}</b>`:''}</div>`).join('')}</div>`).join(''));
 
 /* ---------- Work: projects ----------
    影片：上傳到 Cloudflare Stream 後，把影片 ID 填進 videos.main / videos.side。
@@ -325,9 +297,11 @@ mail.addEventListener('click', async () => {
     try { ok = document.execCommand('copy'); } catch (e2) {}
     t.remove();
   }
-  mail.textContent = ok ? 'COPIED' : ADDR.toUpperCase();
+  const c = document.getElementById('copied');
+  c.textContent = ok ? 'COPIED' : 'COPY FAILED';
+  c.classList.add('on');
   clearTimeout(mailT);
-  mailT = setTimeout(() => { mail.textContent = 'JIAYUJINN@GMAIL.COM'; }, 1500);
+  mailT = setTimeout(() => c.classList.remove('on'), 1500);
 });
 
 renderProject(0);
