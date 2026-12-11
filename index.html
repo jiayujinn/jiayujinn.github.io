@@ -41,7 +41,7 @@ body.home .panel{visibility:hidden!important;transition:none!important}
 /* Nav */
 nav{flex:none;height:60px;display:flex;justify-content:space-between;border-bottom:var(--line);font-size:16px;line-height:1}
 nav a{display:flex;align-items:center;padding:0 24px;border-left:var(--line)}
-nav .logo{border:0;padding:0 var(--pad)}
+nav .logo{border:0;padding:0 var(--pad);font-weight:500}
 nav .links{display:flex}
 nav .links a:hover,nav .links a.on{background:var(--ink);color:#fff}
 body.diff nav .links a:hover{color:#000}
@@ -82,8 +82,8 @@ section.open .panel{visibility:visible;transition:none}
     <div class="panel">
 <style>
 .intro{padding:30px var(--pad) 20px;border-bottom:var(--line)}
-.intro h1{font-weight:500;font-size:40px;line-height:48px;padding:20px 0 10px;display:flex;gap:10px}
-.intro .txt{padding-bottom:10px}
+.intro h1{font-weight:500;font-size:48px;line-height:normal;padding:20px 0;display:flex;gap:10px;align-items:baseline}
+.intro .txt{padding:10px 0}
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:var(--line)}
 .skill{padding:30px var(--pad) 20px;border-right:var(--line);display:flex;flex-direction:column;gap:10px}
 .skill:last-child{border-right:0}
