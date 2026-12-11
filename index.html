@@ -163,10 +163,10 @@ section.open .panel{visibility:visible;transition:none}
     <div class="panel">
 <style>
 #s-contact .panel{display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.mail{display:block;text-align:center;font-weight:500;font-size:8.06vw;line-height:.82;letter-spacing:-.01em;white-space:nowrap;padding-bottom:.02em}
+.mail{display:block;width:100%;text-align:center;font-weight:500;font-size:8.06vw;line-height:.82;letter-spacing:-.01em;white-space:nowrap;padding-bottom:.02em}
 .mail:hover{font-style:italic}
 </style>
-      <a class="mail" href="mailto:jiayujinn@gmail.com">JIAYUJINN@GMAIL.COM</a>
+      <button class="mail" id="mail" type="button" aria-label="Copy email address jiayujinn@gmail.com">JIAYUJINN@GMAIL.COM</button>
     </div>
   </section>
 </div>
@@ -314,6 +314,22 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') goProject(cur+1);
   if (e.key === 'ArrowLeft') goProject(cur-1);
 });
+/* ---------- Contact: click to copy ---------- */
+const mail = document.getElementById('mail'), ADDR = 'jiayujinn@gmail.com';
+let mailT;
+mail.addEventListener('click', async () => {
+  let ok = false;
+  try { await navigator.clipboard.writeText(ADDR); ok = true; } catch (e) {
+    const t = document.createElement('textarea'); t.value = ADDR; t.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(t); t.select();
+    try { ok = document.execCommand('copy'); } catch (e2) {}
+    t.remove();
+  }
+  mail.textContent = ok ? 'COPIED' : ADDR.toUpperCase();
+  clearTimeout(mailT);
+  mailT = setTimeout(() => { mail.textContent = 'JIAYUJINN@GMAIL.COM'; }, 1500);
+});
+
 renderProject(0);
 route();
 }
