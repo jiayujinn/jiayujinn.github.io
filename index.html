@@ -26,6 +26,7 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- Home background ---------- */
 #bg{position:fixed;inset:0;background:#0b1418 url(assets/home-bg.jpg) center/cover no-repeat}
+#bg video{width:100%;height:100%;object-fit:cover;display:block}
 /* white sheet that fades away to reveal the photo; the frame never blends against its own background */
 #cover{position:fixed;inset:0;background:#fff;transition:opacity var(--fade) var(--ease)}
 body.dark #cover{opacity:0}
@@ -62,7 +63,7 @@ section.open .panel{visibility:visible;transition:none}
 </style>
 </head>
 <body class="home dark diff">
-<div id="bg" aria-hidden="true"></div>
+<div id="bg" aria-hidden="true"><video src="https://pub-333d55e9895d43b5981b3467ef8c0bd5.r2.dev/Home/JIAYUJIN%20WorkReel%202023-2024_1080p_clip3.mp4" poster="assets/home-bg.jpg" autoplay muted loop playsinline preload="auto"></video></div>
 <div id="cover" aria-hidden="true"></div>
 
 <div id="frame">
@@ -119,7 +120,7 @@ section.open .panel{visibility:visible;transition:none}
 .proj-top .l{display:flex;flex-direction:column;gap:10px;min-height:500px;padding-bottom:10px}
 .proj-top h1{font-weight:500;font-size:48px;line-height:60px;padding:20px 0}
 .proj-top .slot-wrap{flex:1;display:flex;padding:30px 0 10px;min-height:195px}
-.proj-top .r img{width:500px;height:500px;object-fit:cover;display:block}
+.proj-top .r img,.proj-top .r video{width:500px;height:500px;object-fit:cover;display:block}
 .slot{flex:1;border:var(--line);position:relative;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:13px;letter-spacing:.04em}
 .slot iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .media{padding:var(--pad);display:flex;flex-direction:column;gap:30px}
@@ -185,6 +186,7 @@ const GEN1 = {
     '專案後期延伸至遊戲化 3D 資產生成，與 Python、Unity 工程師協作，進行生成規則、資產規格及跨平台製作流程的技術討論與整合。'
   ],
   cover:'assets/gen1.png',
+  coverVideo:'https://pub-333d55e9895d43b5981b3467ef8c0bd5.r2.dev/Work%20-%20Elysium%20System%20Gen%201/Gen1.mp4',
   tall:'assets/accessories.png',
   strip:[['assets/csv-1.png','426/300'],['assets/csv-2.png','426/300'],['assets/stats.png','486/300']],
   videos:{main:'', side:''}
@@ -207,7 +209,9 @@ function projectHTML(i){
         <div>${p.text.map(t=>`<p>${t}</p>`).join('')}</div>
         <div class="slot-wrap">${slot(p.videos.main)}</div>
       </div>
-      <div class="r"><img src="${p.cover}" alt="${p.title} 角色影像"></div>
+      <div class="r">${p.coverVideo
+        ? `<video src="${p.coverVideo}" poster="${p.cover}" autoplay muted loop playsinline preload="metadata" aria-label="${p.title} 角色影像"></video>`
+        : `<img src="${p.cover}" alt="${p.title} 角色影像">`}</div>
     </div>
     <div class="media">
       <div class="m2"><img src="${p.tall}" alt="角色配件總覽"><div class="side">${slot(p.videos.side)}</div></div>
