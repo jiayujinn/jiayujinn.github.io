@@ -116,30 +116,34 @@ section.open .panel{visibility:visible;transition:none}
     <button class="row" data-go="work"><span>02</span><span>WORK</span></button>
     <div class="panel" id="work-panel">
 <style>
-.proj-top{padding:30px var(--pad) 20px;border-bottom:var(--line);display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:20px}
-.proj-top .l{display:flex;flex-direction:column;gap:10px;min-height:500px;padding-bottom:10px}
-.proj-top h1{font-weight:500;font-size:48px;line-height:60px;padding:20px 0}
-.proj-top .slot-wrap{flex:1;display:flex;padding:30px 0 10px;min-height:195px}
-.proj-top .r img,.proj-top .r video{width:500px;height:500px;object-fit:cover;display:block}
-.slot{flex:1;border:var(--line);position:relative;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:13px;letter-spacing:.04em}
-.slot iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.media{padding:var(--pad);display:flex;flex-direction:column;gap:30px}
-.m2{display:grid;grid-template-columns:661fr 677fr}
-.m2 img{width:100%;display:block}
-.m2 .side{display:flex;padding-left:20px}
-.m3{display:grid;grid-template-columns:426fr 426fr 486fr}
-.m3 img{width:100%;aspect-ratio:var(--ar);object-fit:cover;display:block}
-.pager{display:grid;grid-template-columns:1fr 1fr;border-top:var(--line);padding:50px 0 30px}
+.top{padding:30px var(--pad) 20px;border-bottom:var(--line);display:flex;gap:10px;align-items:flex-start}
+.proj .l{flex:1;padding-bottom:10px}
+.proj h1{font-weight:500;font-size:48px;line-height:60px;padding:20px 0;margin-bottom:10px}
+.proj .txt{padding-right:80px}
+.media-el{display:block;width:100%;height:100%;object-fit:cover;background:#111}
+.sq{width:500px;height:500px;flex:none}
+.g1{padding:20px 0;display:flex;flex-direction:column;gap:10px}
+.g1 .r1{display:grid;grid-template-columns:784fr 604fr;gap:10px}
+.g1 .r1>*{aspect-ratio:784/588}.g1 .r1>:last-child{aspect-ratio:604/588}
+.g1 .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g1 .r2>*{aspect-ratio:16/9}
+.g2{padding:30px var(--pad) 20px;border-bottom:var(--line);display:flex;flex-direction:column;gap:10px}
+.g2 .hd{display:flex;gap:10px;align-items:flex-start}
+.g2 .vids{display:flex;gap:10px;flex:none}
+.g2 .v1{width:376px;height:355px}.g2 .v2{width:353px;height:354px;margin-top:1px}
+.g2 .bot{display:grid;grid-template-columns:728fr 600fr;gap:10px}
+.g2 .bot>:first-child{aspect-ratio:728/1153}
+.g2 .side{display:flex;flex-direction:column;justify-content:flex-end}
+.g2 .side>*{aspect-ratio:600/420}
+.pager{display:grid;grid-template-columns:1fr 1fr;padding:50px 0 30px}
 .pager button{display:flex;flex-direction:column;gap:30px}
 .pager button:last-child{align-items:flex-end;text-align:right}
-.pager .arr{font-weight:200;font-size:96px;line-height:60px}
+.pager .arr{font-weight:200;font-size:96px;line-height:60px;transition:transform .25s}
 .pager .lbl{font-weight:500;font-size:20px;line-height:20px;padding:0 var(--pad)}
 .pager .count{display:block;font-weight:400;font-size:14px;margin-top:8px}
 .pager button:hover .arr{transform:translateX(-8px)}.pager button:last-child:hover .arr{transform:translateX(8px)}
-.pager .arr{transition:transform .25s}
-.placeholder-note{color:#888;font-size:13px}
 </style>
-      <div id="proj"></div>
+      <div id="proj" class="proj"></div>
     </div>
   </section>
 
@@ -173,50 +177,52 @@ document.getElementById('skills').innerHTML = SKILLS.map(([t,d]) =>
   `<div class="skill"><i></i><span class="dash">-</span><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 /* ---------- Work: projects ----------
-   影片：上傳到 Cloudflare Stream 後，把影片 ID 填進 videos.main / videos.side。
-   cfSub 填你的 Cloudflare Stream 子網域（customer-xxxx.cloudflarestream.com 的 xxxx）。 */
-const cfSub = '';
-const streamSrc = id => `https://customer-${cfSub}.cloudflarestream.com/${id}/iframe`;
+   每個媒體位置：v = 影片網址（R2 的 .mp4），img = 圖片或影片載入前的預覽圖。
+   v 留空就只顯示圖片。 */
+const R2 = 'https://pub-333d55e9895d43b5981b3467ef8c0bd5.r2.dev';
+const TEXT = [
+  '整合約 20 位 3D 藝術家製作的 140 個角色配件，生成 10,000 組不同組合的角色影像。',
+  '主要負責運用 Houdini、VEX 與 PDG 建立程序化生成及自動化渲染流程，整合大量 3D 資產，並處理不同配件間的相容性、穿模及其他技術問題。',
+  '專案後期延伸至遊戲化 3D 資產生成，與 Python、Unity 工程師協作，進行生成規則、資產規格及跨平台製作流程的技術討論與整合。'
+];
+const PROJECTS = [
+  { layout:'g1', title:'Elysium System Gen 1', text:TEXT, media:{
+      cover:  {v:`${R2}/Work%20-%20Elysium%20System%20Gen%201/Gen1.mp4`, img:'assets/gen1.png', alt:'Elysium System Gen 1 角色'},
+      rarity: {img:'assets/gen1-rarity.jpg', alt:'Elysium Shell 稀有度分布'},
+      cook:   {img:'assets/gen1-pdg-cook.jpg', alt:'Houdini PDG 批次處理畫面'},
+      lineup: {img:'assets/gen1-lineup.jpg', alt:'Elysium Shell 角色群像'},
+      elysium:{v:'', img:'assets/gen1-elysium-poster.jpg', alt:'Elysium 角色展示'} } },
+  { layout:'g2', title:'Elysium System Gen 2', text:TEXT, media:{
+      v1:     {v:'', img:'assets/gen2-video1-poster.jpg', alt:'Gen 2 角色展示'},
+      v2:     {v:'', img:'assets/gen2-video2-poster.jpg', alt:'Gen 2 Unity 展示'},
+      parts:  {img:'assets/gen2-accessories.jpg', alt:'角色配件總覽'},
+      eshell: {img:'assets/gen2-eshell.jpg', alt:'E-CODE 與 E-SHELL 流程'} } },
+];
 
-const GEN1 = {
-  title:'Elysium System Gen 1',
-  text:[
-    '整合約 20 位 3D 藝術家製作的 140 個角色配件，生成 10,000 組不同組合的角色影像。',
-    '主要負責運用 Houdini、VEX 與 PDG 建立程序化生成及自動化渲染流程，整合大量 3D 資產，並處理不同配件間的相容性、穿模及其他技術問題。',
-    '專案後期延伸至遊戲化 3D 資產生成，與 Python、Unity 工程師協作，進行生成規則、資產規格及跨平台製作流程的技術討論與整合。'
-  ],
-  cover:'assets/gen1.png',
-  coverVideo:'https://pub-333d55e9895d43b5981b3467ef8c0bd5.r2.dev/Work%20-%20Elysium%20System%20Gen%201/Gen1.mp4',
-  tall:'assets/accessories.png',
-  strip:[['assets/csv-1.png','426/300'],['assets/csv-2.png','426/300'],['assets/stats.png','486/300']],
-  videos:{main:'', side:''}
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M = (m, cls='') => `<div class="${cls}">${m.v
+  ? `<video class="media-el" src="${esc(m.v)}" poster="${esc(m.img)}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(m.alt)}"></video>`
+  : `<img class="media-el" src="${esc(m.img)}" alt="${esc(m.alt||'')}">`}</div>`;
+const intro = p => `<div class="l"><h1>${esc(p.title)}</h1><div class="txt">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div></div>`;
+const LAYOUTS = {
+  g1: (p, m) => `
+    <div class="top">${intro(p)}${M(m.cover,'sq')}</div>
+    <div class="g1">
+      <div class="r1">${M(m.rarity)}${M(m.cook)}</div>
+      <div class="r2">${M(m.lineup)}${M(m.elysium)}</div>
+    </div>`,
+  g2: (p, m) => `
+    <div class="g2">
+      <div class="hd">${intro(p)}<div class="vids">${M(m.v1,'v1')}${M(m.v2,'v2')}</div></div>
+      <div class="bot">${M(m.parts)}<div class="side">${M(m.eshell)}</div></div>
+    </div>`
 };
-// WORK 2–5 在 Figma 目前是 WORK 1 的複本，先沿用同一份內容，之後換成各自的專案即可。
-const PROJECTS = [GEN1, {...GEN1}, {...GEN1}, {...GEN1}, {...GEN1}];
-
-const slot = id => `<div class="slot">${id && cfSub
-  ? `<iframe src="${streamSrc(id)}" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>`
-  : 'VIDEO'}</div>`;
 
 let cur = 0;
 function projectHTML(i){
   const p = PROJECTS[i], n = PROJECTS.length;
   const pad = k => String(k+1).padStart(2,'0');
-  return `
-    <div class="proj-top">
-      <div class="l">
-        <h1>${p.title}</h1>
-        <div>${p.text.map(t=>`<p>${t}</p>`).join('')}</div>
-        <div class="slot-wrap">${slot(p.videos.main)}</div>
-      </div>
-      <div class="r">${p.coverVideo
-        ? `<video src="${p.coverVideo}" poster="${p.cover}" autoplay muted loop playsinline preload="metadata" aria-label="${p.title} 角色影像"></video>`
-        : `<img src="${p.cover}" alt="${p.title} 角色影像">`}</div>
-    </div>
-    <div class="media">
-      <div class="m2"><img src="${p.tall}" alt="角色配件總覽"><div class="side">${slot(p.videos.side)}</div></div>
-      <div class="m3">${p.strip.map(([s,ar])=>`<img src="${s}" style="--ar:${ar}" alt="">`).join('')}</div>
-    </div>
+  return LAYOUTS[p.layout](p, p.media) + `
     <div class="pager">
       <button data-step="-1"><span class="arr">←</span><span class="lbl">PREV<br>PROJ<span class="count">${pad((i-1+n)%n)} / ${pad(n-1)}</span></span></button>
       <button data-step="1"><span class="arr">→</span><span class="lbl">NEXT<br>PROJ<span class="count">${pad((i+1)%n)} / ${pad(n-1)}</span></span></button>
