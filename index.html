@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JIAYUJINN — Technical Artist Portfolio</title>
+<meta name="claude:search" content="A minimal black-and-white portfolio website for a technical artist, with an accordion layout: About, Work and Contact rows expand inside a thin bordered frame. The home screen shows a full-bleed photo of blue flower buds. Work pages show a procedural character-generation project with images and video placeholders.">
+<style>
+@font-face{font-family:Inter;font-weight:200;font-display:swap;src:url(assets/fonts/inter-latin-200-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#000;--line:1px solid currentColor;--pad:30px;--ease:cubic-bezier(.55,0,.15,1);--dur:.45s;--fade:.7s}
+*{box-sizing:border-box;min-width:0;margin:0}
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none}
+::selection{background:#000;color:#fff}
+body.diff #frame ::selection{background:#fff;color:#000}
+img::selection{background:transparent}
+html,body{height:100%}
+body{background:#fff;color:var(--ink);font:400 16px/27px Inter,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- Home background ---------- */
+#bg{position:fixed;inset:0;background:#0b1418 url(assets/home-bg.jpg) center/cover no-repeat}
+/* white sheet that fades away to reveal the photo; the frame never blends against its own background */
+#cover{position:fixed;inset:0;background:#fff;transition:opacity var(--fade) var(--ease)}
+body.dark #cover{opacity:0}
+
+/* ---------- Frame ---------- */
+#frame{position:relative;height:calc(100% - 40px);margin:20px;border:var(--line);display:flex;flex-direction:column}
+/* white + difference over white looks identical to black, so switching modes over the opaque cover is invisible */
+body.diff #frame{--ink:#fff;color:#fff;mix-blend-mode:difference}
+/* panels stay readable while the frame is in difference mode: invert + difference over white = original */
+body.diff .panel{filter:invert(1)}
+body.home .panel{visibility:hidden!important;transition:none!important}
+
+/* Nav */
+nav{flex:none;height:60px;display:flex;justify-content:space-between;border-bottom:var(--line);font-size:16px;line-height:1}
+nav a{display:flex;align-items:center;padding:0 24px;border-left:var(--line)}
+nav .logo{border:0;padding:0 var(--pad)}
+nav .links{display:flex}
+nav .links a:hover,nav .links a.on{background:var(--ink);color:#fff}
+body.diff nav .links a:hover{color:#000}
+body.diff nav .links a.on:not(:hover){background:none;color:inherit}
+
+/* Accordion sections */
+section{flex:0 1 51px;display:flex;flex-direction:column;overflow:hidden;border-top:var(--line);transition:flex-grow var(--dur) var(--ease)}
+#spacer{flex:0 1 0;transition:flex-grow var(--dur) var(--ease)}
+body.home #spacer{flex-grow:1}
+#spacer+section{margin-top:-1px}
+section.open{flex-grow:1}
+.row{flex:none;height:50px;display:flex;align-items:center;padding:0 var(--pad);font-size:24px;line-height:1;width:100%}
+.row span{width:150px}
+.row:hover span:last-child{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.panel{flex:1;overflow-y:auto;overflow-x:hidden;visibility:hidden;transition:visibility 0s var(--dur)}
+section.open .panel{visibility:visible;transition:none}
+#proj{position:relative;overflow:hidden}
+</style>
+</head>
+<body class="home dark diff">
+<div id="bg" aria-hidden="true"></div>
+<div id="cover" aria-hidden="true"></div>
+
+<div id="frame">
+  <nav>
+    <a class="logo" href="#">JIAYUJINN©</a>
+    <div class="links">
+      <a href="#about" data-k="about">ABOUT</a>
+      <a href="#work" data-k="work">WORK</a>
+      <a href="#contact" data-k="contact">CONTACT</a>
+    </div>
+  </nav>
+  <div id="spacer"></div>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="s-about" data-k="about">
+    <button class="row" data-go="about"><span>01</span><span>ABOUT</span></button>
+    <div class="panel">
+<style>
+.intro{padding:30px var(--pad) 20px;border-bottom:var(--line)}
+.intro h1{font-weight:500;font-size:40px;line-height:48px;padding:20px 0 10px;display:flex;gap:10px}
+.intro .txt{padding-bottom:10px}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:var(--line)}
+.skill{padding:30px var(--pad) 20px;border-right:var(--line);display:flex;flex-direction:column;gap:10px}
+.skill:last-child{border-right:0}
+.skill i{display:block;width:50px;height:50px;border:var(--line)}
+.skill .dash{font-weight:200;font-size:24px;line-height:30px}
+.skill h3{font-weight:500;font-size:24px;line-height:30px}
+.skill p{padding:10px 0}
+.exp{padding:20px var(--pad) 40px;overflow-x:auto}
+.exp h2{font-weight:500;font-size:24px;line-height:30px;padding:20px 0}
+.tree{position:relative;height:700px;width:1290px;margin:10px 0 0 110px}
+.tree svg{position:absolute;left:-139px;top:35px;overflow:visible}
+.tree .r{position:absolute;left:0;height:70px;display:flex;align-items:center;gap:80px;line-height:30px;white-space:nowrap}
+.tree .c{display:flex}
+.tree .c:nth-child(1){width:172px}.tree .c:nth-child(2){width:171px}.tree .c:nth-child(3){width:480px}
+.tree .c b{font-weight:400;background:#fff;padding:0 20px}
+</style>
+      <div class="intro">
+        <h1><span>金家羽</span><span>JIAYUJIN</span></h1>
+        <div class="txt">
+          <p>具備 12 年多媒體與 3D 動畫相關實務經驗，專長為 Houdini 程序化建模、物理模擬、視覺特效。</p>
+          <p>曾運用 Houdini、VEX 與 PDG 建立大規模 3D 資產生成與自動化渲染流程，完成萬組角色的影像產出，並具備與 Python、Unity 工程師跨領域協作的經驗。</p>
+          <p>擅長分析物件結構與生成規律、拆解複雜技術需求，並建立可重複使用的程序化製作流程。</p>
+          <p>目前正學習 Isaac Sim、 Python 與 OpenUSD，期望將既有的 3D 技術與程序化生成經驗延伸至工業數位孿生及 AI 合成資料生成領域。</p>
+        </div>
+      </div>
+      <div class="skills" id="skills"></div>
+      <div class="exp">
+        <h2>EXPERIENCES</h2>
+        <div class="tree" id="tree">
+          <svg width="1290" height="632" viewBox="0 0 1290 632" fill="none" stroke="#000" stroke-width="1" aria-hidden="true">
+            <!-- coordinates from the Figma line layer, shifted +63 on x and +0.5 on y -->
+            <path d="M0 .5H1277M105 .5V561
+                     M105 141.5H1268M105 351H1268M105 561H1285
+                     M595 211.5H1257M595 281.5H1253M595 421.5H1213M595 491.5H1099
+                     M595 141V281M595 351V491
+                     M1099 .5V70.9H1326M1099 141V281M1099 351V491M1099 561V630H1326"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section id="s-work" data-k="work">
+    <button class="row" data-go="work"><span>02</span><span>WORK</span></button>
+    <div class="panel" id="work-panel">
+<style>
+.proj-top{padding:30px var(--pad) 20px;border-bottom:var(--line);display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:20px}
+.proj-top .l{display:flex;flex-direction:column;gap:10px;min-height:500px;padding-bottom:10px}
+.proj-top h1{font-weight:500;font-size:48px;line-height:60px;padding:20px 0}
+.proj-top .slot-wrap{flex:1;display:flex;padding:30px 0 10px;min-height:195px}
+.proj-top .r img{width:500px;height:500px;object-fit:cover;display:block}
+.slot{flex:1;border:var(--line);position:relative;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:13px;letter-spacing:.04em}
+.slot iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.media{padding:var(--pad);display:flex;flex-direction:column;gap:30px}
+.m2{display:grid;grid-template-columns:661fr 677fr}
+.m2 img{width:100%;display:block}
+.m2 .side{display:flex;padding-left:20px}
+.m3{display:grid;grid-template-columns:426fr 426fr 486fr}
+.m3 img{width:100%;aspect-ratio:var(--ar);object-fit:cover;display:block}
+.pager{display:grid;grid-template-columns:1fr 1fr;border-top:var(--line);padding:50px 0 30px}
+.pager button{display:flex;flex-direction:column;gap:30px}
+.pager button:last-child{align-items:flex-end;text-align:right}
+.pager .arr{font-weight:200;font-size:96px;line-height:60px}
+.pager .lbl{font-weight:500;font-size:20px;line-height:20px;padding:0 var(--pad)}
+.pager .count{display:block;font-weight:400;font-size:14px;margin-top:8px}
+.pager button:hover .arr{transform:translateX(-8px)}.pager button:last-child:hover .arr{transform:translateX(8px)}
+.pager .arr{transition:transform .25s}
+.placeholder-note{color:#888;font-size:13px}
+</style>
+      <div id="proj"></div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="s-contact" data-k="contact">
+    <button class="row" data-go="contact"><span>03</span><span>CONTACT</span></button>
+    <div class="panel">
+<style>
+#s-contact .panel{display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.mail{display:block;text-align:center;font-weight:500;font-size:8.06vw;line-height:.82;letter-spacing:-.01em;white-space:nowrap;padding-bottom:.02em}
+.mail:hover{font-style:italic}
+</style>
+      <a class="mail" href="mailto:jiayujinn@gmail.com">JIAYUJINN@GMAIL.COM</a>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+/* ---------- About: skills ---------- */
+const SKILLS = [
+  ['Procedural Modeling','運用 Node-based 工作流程與 VEX，將複雜製作需求轉化為可重複使用的程序化系統，並應用於資產生成及自動化製作。'],
+  ['Shading & Lighting','依據物件特性與視覺需求建立材質及燈光配置。具備產品視覺化與寫實影像製作經驗。'],
+  ['Physical Simulation','運用 Houdini 進行物理模擬與動態特效製作。透過物理參數調整，控制物件運動及模擬結果。'],
+  ['Visual Programming','運用 Node-based 工作流程與 VEX，將複雜製作需求轉化為可重複使用的程序化系統，並應用於資產生成及自動化製作。'],
+];
+document.getElementById('skills').innerHTML = SKILLS.map(([t,d]) =>
+  `<div class="skill"><i></i><span class="dash">-</span><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+/* ---------- About: experience tree (one row = 70px) ---------- */
+const EXP = [
+  ['202307-202412','FX Artist','3D 動畫及視覺特效製作','Houdini'],
+  ['','','','After Effects'],
+  ['202107-202306','Technical Artist','建立大規模 3D 資產生成及自動化渲染流程','Houdini'],
+  ['','','資產整合、處理資產相容性及穿模等技術問題','PDG'],
+  ['','','參與跨平台 3D 資產生成流程規劃及技術溝通','VEX'],
+  ['201908-202107','3D Generalist','3D 動畫及視覺特效製作','Houdini'],
+  ['','','2D 廣告製作、實拍影像與 CG 特效合成','After Effects'],
+  ['','','依後期特效需求進行現場拍攝與演員指導',''],
+  ['201611-201711','3D Generalist','3D 動畫及視覺特效製作','Houdini'],
+  ['','','','After Effects'],
+];
+document.getElementById('tree').insertAdjacentHTML('beforeend', EXP.map((r,i) =>
+  `<div class="r" style="top:${i*70}px">${r.map(v=>`<div class="c">${v?`<b>${v}</b>`:''}</div>`).join('')}</div>`).join(''));
+
+/* ---------- Work: projects ----------
+   影片：上傳到 Cloudflare Stream 後，把影片 ID 填進 videos.main / videos.side。
+   cfSub 填你的 Cloudflare Stream 子網域（customer-xxxx.cloudflarestream.com 的 xxxx）。 */
+const cfSub = '';
+const streamSrc = id => `https://customer-${cfSub}.cloudflarestream.com/${id}/iframe`;
+
+const GEN1 = {
+  title:'Elysium System Gen 1',
+  text:[
+    '整合約 20 位 3D 藝術家製作的 140 個角色配件，生成 10,000 組不同組合的角色影像。',
+    '主要負責運用 Houdini、VEX 與 PDG 建立程序化生成及自動化渲染流程，整合大量 3D 資產，並處理不同配件間的相容性、穿模及其他技術問題。',
+    '專案後期延伸至遊戲化 3D 資產生成，與 Python、Unity 工程師協作，進行生成規則、資產規格及跨平台製作流程的技術討論與整合。'
+  ],
+  cover:'assets/gen1.png',
+  tall:'assets/accessories.png',
+  strip:[['assets/csv-1.png','426/300'],['assets/csv-2.png','426/300'],['assets/stats.png','486/300']],
+  videos:{main:'', side:''}
+};
+// WORK 2–5 在 Figma 目前是 WORK 1 的複本，先沿用同一份內容，之後換成各自的專案即可。
+const PROJECTS = [GEN1, {...GEN1}, {...GEN1}, {...GEN1}, {...GEN1}];
+
+const slot = id => `<div class="slot">${id && cfSub
+  ? `<iframe src="${streamSrc(id)}" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>`
+  : 'VIDEO'}</div>`;
+
+let cur = 0;
+function projectHTML(i){
+  const p = PROJECTS[i], n = PROJECTS.length;
+  const pad = k => String(k+1).padStart(2,'0');
+  return `
+    <div class="proj-top">
+      <div class="l">
+        <h1>${p.title}</h1>
+        <div>${p.text.map(t=>`<p>${t}</p>`).join('')}</div>
+        <div class="slot-wrap">${slot(p.videos.main)}</div>
+      </div>
+      <div class="r"><img src="${p.cover}" alt="${p.title} 角色影像"></div>
+    </div>
+    <div class="media">
+      <div class="m2"><img src="${p.tall}" alt="角色配件總覽"><div class="side">${slot(p.videos.side)}</div></div>
+      <div class="m3">${p.strip.map(([s,ar])=>`<img src="${s}" style="--ar:${ar}" alt="">`).join('')}</div>
+    </div>
+    <div class="pager">
+      <button data-step="-1"><span class="arr">←</span><span class="lbl">PREV<br>PROJ<span class="count">${pad((i-1+n)%n)} / ${pad(n-1)}</span></span></button>
+      <button data-step="1"><span class="arr">→</span><span class="lbl">NEXT<br>PROJ<span class="count">${pad((i+1)%n)} / ${pad(n-1)}</span></span></button>
+    </div>`;
+}
+function goProject(i){
+  dir = i > cur ? 1 : -1;
+  const k = (i + PROJECTS.length) % PROJECTS.length;
+  location.hash = k ? `work-${k+1}` : 'work';
+}
+document.getElementById('proj').addEventListener('click', e => {
+  const b = e.target.closest('[data-step]'); if (b) goProject(cur + +b.dataset.step);
+});
+
+/* ---------- Router (#about, #work, #work-2 … , #contact) ---------- */
+const sections = [...document.querySelectorAll('section')];
+let diffT, first = true, dir = 0, anim = [];
+function renderProject(i){ document.getElementById('proj').innerHTML = `<div class="pg">${projectHTML(i)}</div>`; }
+/* slide old project out and new one in, sideways */
+function slideTo(i, d){
+  const wp = document.getElementById('work-panel'), pj = document.getElementById('proj');
+  anim.forEach(a => a.finish());
+  const old = pj.lastElementChild, nu = document.createElement('div');
+  nu.className = 'pg'; nu.innerHTML = projectHTML(i);
+  nu.style.cssText = `position:absolute;left:0;width:100%;top:${wp.scrollTop}px`;
+  pj.append(nu);
+  const o = {duration:450, easing:'cubic-bezier(.55,0,.15,1)'};
+  anim = [
+    old.animate([{transform:'translateX(0)'},{transform:`translateX(${-d*100}%)`}], o),
+    nu.animate([{transform:`translateX(${d*100}%)`},{transform:'translateX(0)'}], o)
+  ];
+  anim[1].onfinish = () => { old.remove(); nu.style.cssText = ''; wp.scrollTop = 0; anim = []; };
+}
+function route(){
+  const h = location.hash.slice(1);
+  const m = h.match(/^work-(\d+)$/);
+  const key = m ? 'work' : (['about','work','contact'].includes(h) ? h : '');
+  if (key === 'work'){
+    const i = m ? Math.min(Math.max(+m[1]-1,0),PROJECTS.length-1) : 0;
+    const wp = document.getElementById('work-panel'), pj = document.getElementById('proj');
+    const switching = document.getElementById('s-work').classList.contains('open') && i !== cur;
+    if (switching){
+      const d = dir || (i > cur ? 1 : -1);
+      cur = i; slideTo(i, d);
+    } else {
+      if (i !== cur || !pj.innerHTML){ cur = i; renderProject(i); }
+      wp.scrollTop = 0;
+    }
+    dir = 0;
+  }
+  const B = document.body.classList;
+  B.toggle('home', !key);
+  clearTimeout(diffT);
+  if (!key) B.add('dark','diff');
+  else {
+    B.remove('dark');
+    // keep the difference look until the white cover is fully back, then hand over to normal black ink
+    B.remove('diff');
+  }
+  first = false;
+  sections.forEach(s => s.classList.toggle('open', s.dataset.k === key));
+  document.querySelectorAll('nav .links a').forEach(a => a.classList.toggle('on', a.dataset.k === key));
+}
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.go;
+  location.hash = document.getElementById('s-'+k).classList.contains('open') ? '' : k;
+}));
+addEventListener('hashchange', route);
+addEventListener('keydown', e => {
+  if (!document.getElementById('s-work').classList.contains('open')) return;
+  if (e.key === 'ArrowRight') goProject(cur+1);
+  if (e.key === 'ArrowLeft') goProject(cur-1);
+});
+renderProject(0);
+route();
+}
+</script>
+</body>
+</html>
