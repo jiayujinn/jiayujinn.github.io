@@ -181,7 +181,7 @@ section.open .panel{visibility:visible;transition:none}
 /* fullscreen viewer: double-click / double-tap to zoom, drag to move, pinch or wheel to zoom */
 #lb{position:fixed;inset:0;z-index:50;background:#000;display:none;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #lb.on{display:block}
-#lb video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;transform-origin:0 0;will-change:transform;pointer-events:none}
+#lb video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0;will-change:transform;pointer-events:none}
 #lb.zoomed{cursor:grab}#lb.drag{cursor:grabbing}
 #lb .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;width:44px;height:44px;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;border:0;cursor:pointer}
 #lb .x svg{width:18px;height:18px}
@@ -408,22 +408,38 @@ const pos = {};
 }
 /* ---------- fullscreen viewer ---------- */
 const lb = document.getElementById('lb'), lv = lb.querySelector('video');
-let z = {s:1, x:0, y:0};
+let z = {s:1, x:0, y:0}, box = {L:0, T:0, w:1, h:1}, crop = null;
+/* the video element is sized to the picture (or to the square crop) and centred; zoom/pan move that box */
+const layout = () => {
+  const W = lb.clientWidth, H = lb.clientHeight;
+  const ar = crop ? 1 : ((lv.videoWidth && lv.videoHeight) ? lv.videoWidth / lv.videoHeight : 16/9);
+  const w = Math.min(W, H * ar), h = w / ar;
+  box = {L:(W - w) / 2, T:(H - h) / 2, w, h};
+  Object.assign(lv.style, {left: box.L + 'px', top: box.T + 'px', width: w + 'px', height: h + 'px'});
+};
 const apply = () => { lv.style.transform = `translate(${z.x}px,${z.y}px) scale(${z.s})`; lb.classList.toggle('zoomed', z.s > 1.01); };
 const clamp = () => {
   const W = lb.clientWidth, H = lb.clientHeight;
   z.s = Math.min(6, Math.max(1, z.s));
-  z.x = Math.min(0, Math.max(W - W * z.s, z.x));
-  z.y = Math.min(0, Math.max(H - H * z.s, z.y));
+  const sw = box.w * z.s, sh = box.h * z.s;
+  z.x = sw <= W ? (W - sw) / 2 - box.L : Math.min(-box.L, Math.max(W - sw - box.L, z.x));
+  z.y = sh <= H ? (H - sh) / 2 - box.T : Math.min(-box.T, Math.max(H - sh - box.T, z.y));
 };
-const zoomAt = (px, py, ns) => { z.x = px - (px - z.x) * ns / z.s; z.y = py - (py - z.y) * ns / z.s; z.s = ns; clamp(); apply(); };
+const zoomAt = (px, py, ns) => {
+  const u = (px - box.L - z.x) / z.s, v = (py - box.T - z.y) / z.s;
+  z.s = ns; z.x = px - box.L - u * ns; z.y = py - box.T - v * ns; clamp(); apply();
+};
 const toggleZoom = (px, py) => { lv.style.transition = 'transform .25s'; zoomAt(px, py, z.s > 1.01 ? 1 : 2.5); setTimeout(() => lv.style.transition = '', 260); };
 function openViewer(v){
+  crop = v.dataset.shift ? true : null;
+  if (crop) lv.dataset.shift = v.dataset.shift; else delete lv.dataset.shift;
+  lv.style.objectPosition = v.style.objectPosition || '50% 50%';
   lv.src = v.currentSrc || v.src; lv.poster = v.poster;
   lv.currentTime = v.currentTime || 0; lv.play().catch(() => {});
-  z = {s:1, x:0, y:0}; apply();
   lb.classList.add('on');
-  if (lb.requestFullscreen) lb.requestFullscreen().catch(() => {});
+  const fit = () => { layout(); if (crop && lv.videoWidth) applyShift(lv); z = {s:1, x:0, y:0}; clamp(); apply(); };
+  fit(); lv.addEventListener('loadedmetadata', fit, {once:true});
+  if (lb.requestFullscreen) lb.requestFullscreen().then(fit).catch(() => {});
 }
 function closeViewer(){
   lb.classList.remove('on'); lv.pause(); lv.removeAttribute('src'); lv.load();
@@ -432,7 +448,7 @@ function closeViewer(){
 lb.querySelector('.x').addEventListener('click', closeViewer);
 addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('on')) closeViewer(); });
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && lb.classList.contains('on')) closeViewer(); });
-addEventListener('resize', () => { if (lb.classList.contains('on')) { clamp(); apply(); } });
+addEventListener('resize', () => { if (lb.classList.contains('on')) { layout(); clamp(); apply(); } });
 /* mouse: double-click zoom, drag to move, wheel to zoom */
 lb.addEventListener('dblclick', e => toggleZoom(e.clientX, e.clientY));
 lb.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, z.s * Math.exp(-e.deltaY * 0.0015)); }, {passive:false});
@@ -440,7 +456,8 @@ lb.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clie
 const pts = new Map(); let pinch = null, lastTap = 0;
 lb.addEventListener('pointerdown', e => {
   if (e.target.closest('.x')) return;
-  lb.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  try { lb.setPointerCapture(e.pointerId); } catch (err) {}
+  pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
   if (pts.size === 2) { const [p, q] = [...pts.values()]; pinch = {d: Math.hypot(p.x-q.x, p.y-q.y), s: z.s}; }
   if (e.pointerType !== 'mouse' && pts.size === 1) {
     const now = Date.now();
