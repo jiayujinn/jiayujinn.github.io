@@ -406,6 +406,7 @@ const pos = {};
     const p = e.target.closest && e.target.closest('section.open .panel');
     return p && p.scrollTop <= 0 ? {el: p, home: false} : null;
   };
+  const selecting = () => { const g = getSelection(); return g && !g.isCollapsed && String(g).length > 0; };
   const paint = d => {
     s.el.style.transform = d ? `translateY(${d}px)` : '';
     const top = s.home ? (s.top + d) / 2 - 13 : s.top + d / 2 - 13;
@@ -417,7 +418,8 @@ const pos = {};
     s = null; if (e.touches.length !== 1) return;
     const t = pick(e); if (!t) return;
     const T = e.touches[0];
-    s = {...t, x: T.clientX, y: T.clientY, d: 0, on: false, top: t.el.getBoundingClientRect().top};
+    if (selecting()) return;
+    s = {...t, x: T.clientX, y: T.clientY, d: 0, on: false, t0: Date.now(), top: t.el.getBoundingClientRect().top};
     s.el.style.transition = ''; ptr.style.transition = '';
   }, {passive: true});
   addEventListener('touchmove', e => {
@@ -426,11 +428,13 @@ const pos = {};
     const T = e.touches[0], dx = T.clientX - s.x, dy = T.clientY - s.y;
     if (!s.on) {
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Date.now() - s.t0 > 350 || selecting()) { s = null; return; }   // long press = selecting text, leave it alone
       if (s.home && -dy > Math.abs(dx) * 1.2) { s.up = true; return; }   // home: swipe up opens ABOUT (on release)
       if (s.up) return;
       if (dy <= Math.abs(dx) * 1.2 || (!s.home && s.el.scrollTop > 0)) { s = null; return; }
       s.on = true; s.y = T.clientY;
     }
+    if (selecting()) { s.el.style.transform = ''; ptr.style.opacity = 0; s = null; return; }
     e.preventDefault();
     s.d = Math.min(MAX, Math.max(0, T.clientY - s.y) * 0.5);
     paint(s.d);
