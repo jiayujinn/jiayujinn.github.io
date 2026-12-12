@@ -250,7 +250,7 @@ document.getElementById('skills').innerHTML = SKILLS.map(([t,d], i) =>
    標了「影片待補」的格子在 Figma 是影片，之後把 R2 網址填進 v 即可。 */
 const R2 = 'https://pub-333d55e9895d43b5981b3467ef8c0bd5.r2.dev';
 const im = (img, ar='16/9', v='') => ({img:`assets/${img}`, ar, v});
-const vid = (img, ar='16/9') => im(img, ar);            // 影片待補
+const vid = (img, ar='16/9', v='') => im(img, ar, v ? `${R2}/${v}` : '');   // v 留空 = 影片待補
 const PROJECTS = [
   { key:'gen1', title:'Elysium System Gen 1', head:'a',
     text:['這是一個 NFT 區塊鏈專案，我負責整合 20 多位 3D 藝術家製作的模型，依照稀有度機制進行隨機搭配，產出 10,000 組不同角色的全身與半身照。',
@@ -259,44 +259,44 @@ const PROJECTS = [
           '這次經驗讓我了解，在多人協作與自動化產出的專案中，前期資產規範對製作效率與品質控管的重要性。'],
     stats:[['3D<br>Artists','20+'],['3D<br>Models','182'],['Generated<br>Characters','10,000']],
     hero: im('p1-cover.jpg','1',`${R2}/Work%20-%20Elysium%20System%20Gen%201/Gen1.mp4`),
-    grid:[ ['444.125fr 275.216fr 670.659fr', im('p1-rarity.jpg','444.125/333.094'), {...im('p1-cook.jpg','275.216/333.094'), mar:'380/370'}, vid('p1-elysium.jpg','670.659/333.094')] ] },
+    grid:[ ['444.125fr 275.216fr 670.659fr', im('p1-rarity.jpg','444.125/333.094'), {...im('p1-cook.jpg','275.216/333.094'), mar:'380/370'}, vid('p1-elysium.jpg','670.659/333.094','Work%20-%20Elysium%20System%20Gen%201/elysium.mp4')] ] },
   { key:'gen2', title:'Elysium System Gen 2', head:'b',
     text:['延續第一階段的 NFT 專案，第二階段的目標是讓玩家透過官網兌換 Gen 1 角色，取得全新的 VRM 機器人模型，並在元宇宙中使用獨一無二的角色與他人互動。',
           '我主要負責 3D 資產遊戲化，以及與 Unity 工程師共同開發自動化兌換系統。針對原始模型面數過高、破面及結構不完整等問題，與外部 3D 工作室協作進行修整，並制定模型面數、比例及骨架綁定規範。',
           '當玩家在官網連接錢包並發出兌換請求後，本機的 Unity 程式會自動提取對應物件、完成角色組裝並輸出 VRM 檔案，接續自動上鏈流程，玩家約在 3–5 分鐘內即可取得新角色。',
           '玩家也可以在官網透過開源 Mocap 動作預覽角色的動態表現。後續我們也在 ASUS 的元宇宙平台舉辦線上聚會，讓玩家實際使用角色進行社交互動。'],
-    duo:[vid('p2-v1.jpg','1'), vid('p2-v2.jpg','1')],
+    duo:[vid('p2-v1.jpg','1','Work%20-%20Elysium%20System%20Gen%202/video.mp4'), vid('p2-v2.jpg','1','Work%20-%20Elysium%20System%20Gen%202/%E9%8C%84%E8%A3%BD%E5%85%A7%E5%AE%B9%202026-12-12%20015007.mp4')],
     grid:[ ['387.5fr 615fr 387.5fr', {stack:[{...im('p2-eshell.jpg','auto'), grow:1, mar:'387.5/303.13'}, im('p2-mech.jpg','387.5/306.4')]},
             im('p2-colors.jpg','615/613.53'), im('p2-parts.jpg','387.5/613.53')] ] },
   { key:'rivon', title:'Rivon', head:'b', gap:4,
     text:['主要負責開頭的花朵動態、金漆流體模擬，以及最後包裝紙飄散的效果。',
           '由於金漆與一般透明液體的視覺質感不同，除了模擬液體的黏稠度與流動變化，我也為流體模型建立 UV 資訊，讓材質能夠隨著液體動態產生變化，使金漆的質感更加真實。',
           '比較特別的部分是金漆的擴散與包覆效果。為了讓液體包覆與後續包裝紙飄散的動畫自然銜接，我使用扭曲 UV 貼圖的方式模擬液體覆蓋的過程。這個方法不僅節省了模擬運算時間，也提高了對液體流動速度、形態與視覺張力的控制度。'],
-    hero: vid('p3-final.jpg'),
-    grid:[ ['repeat(4,minmax(0,1fr))', im('p3-a.jpg'), vid('p3-b.jpg'), vid('p3-c.jpg'), vid('p3-d.jpg')] ] },
+    hero: vid('p3-final.jpg','16/9','Rivon/Final.mp4'),
+    grid:[ ['repeat(4,minmax(0,1fr))', im('p3-a.jpg'), vid('p3-b.jpg','16/9','Rivon/Flower_v11.mp4'), vid('p3-c.jpg','16/9','Rivon/c01_flower_v01.mp4'), vid('p3-d.jpg','16/9','Rivon/c03_peel_.mp4')] ] },
   { key:'fpa', title:'FPA 2023', head:'b', gap:4,
     text:['這是一支與其他藝術家共同創作的作品，我主要負責花朵生成與煙霧模擬兩個部分。',
           '第一部分是花朵生成，這是我自己提出的創作題材，因為一直想嘗試有機生物的設計。大自然有一定的數學規律，同時也存在許多不規則的變化，因此我透過程序化建模搭配隨機參數，讓花朵在一定的規律下產生不同的形態。這個過程也讓我學會如何在多種形態變化下進行物理模擬，以及處理不同模擬之間的交互作用。',
           '第二部分是煙霧模擬，這是我第一次嘗試煙霧模擬，也藉由這次經驗學會如何在維持煙霧質感的同時優化模擬效能，例如縮小模擬區域、先進行低解析度模擬，再透過解析度增強補足煙霧細節，以減少運算時間與資源消耗。'],
-    hero: vid('p4-final.jpg'),
+    hero: vid('p4-final.jpg','16/9','FPA%202023/Final%20Noblack.mp4'),
     grid:[ ['repeat(4,minmax(0,1fr))',
             {fill:im('p4-tall.jpg','697/1186')},
-            {stack:[vid('p4-r1.jpg'), im('p4-r2.jpg'), vid('p4-r3.jpg')]},
-            {stack:[im('p4-a.jpg'), im('p4-c.jpg'), vid('p4-e.jpg')]},
-            {stack:[vid('p4-b.jpg'), vid('p4-d.jpg'), {row:'1fr 1fr', items:[im('p4-n1.jpg','171.25/194.91'), im('p4-n2.jpg','171.25/194.91')]}]} ] ] },
+            {stack:[vid('p4-r1.jpg','16/9','FPA%202023/c14-c15_1108.mp4'), im('p4-r2.jpg'), vid('p4-r3.jpg','16/9','FPA%202023/c15_v01_smoke_v2.mp4')]},
+            {stack:[im('p4-a.jpg'), im('p4-c.jpg'), vid('p4-e.jpg','16/9','FPA%202023/Phacelia_v01.mp4')]},
+            {stack:[vid('p4-b.jpg','16/9','FPA%202023/plant2_v04.mp4'), vid('p4-d.jpg','16/9','FPA%202023/Phacelia_v17.mp4'), {row:'1fr 1fr', items:[im('p4-n1.jpg','171.25/194.91'), im('p4-n2.jpg','171.25/194.91')]}]} ] ] },
   { key:'xstep', title:'Xstep Pro', head:'b', gap:4, cols:'712fr 682fr',
     text:['主要負責雲霧特效、像素特效及泡棉特效的製作。',
           '由於客戶希望透過泡棉材質呈現鞋底的柔軟與彈性，我嘗試了多種視覺呈現方式，讓泡棉的動態表現更貼近鞋底實際的延展性與回彈效果。',
           '在技術層面上，為了將雲霧轉換為 3D 像素，我將涉及複雜體積計算的 VDB 轉換為 Polygon，再透過 Scatter 進行點位分布與像素模型配置。初期採用整體散布的方式，但由於算圖負擔過大，後續改為僅在表面進行 Scatter，並針對像素模型的尾端進行透明度處理，在維持視覺效果的同時，也大幅縮短了算圖時間。'],
-    hero: vid('p5-final.jpg'),
+    hero: vid('p5-final.jpg','16/9','Xstep%20Pro/Xstep_5_Pro_Final_SUPER_3840x2160.mp4'),
     // o: 手機版的排列順序
-    grid:[ ['repeat(4,minmax(0,1fr))', {...im('p5-a.jpg','346.5/208.98'),o:3}, {...im('p5-b.jpg','346.5/208.98'),o:4,mar:'358/209'}, {...vid('p5-c.jpg'),o:2}, {...im('p5-d.jpg'),o:1}],
-           ['repeat(4,minmax(0,1fr))', {...im('p5-e.jpg','346.5/196.59'),o:5}, {...vid('p5-g.jpg','346.5/196.59'),o:7}, {...vid('p5-f.jpg','346.5/196.59'),o:6}, {...vid('p5-h.jpg','346.5/196.59'),o:8}] ] },
+    grid:[ ['repeat(4,minmax(0,1fr))', {...im('p5-a.jpg','346.5/208.98'),o:3}, {...im('p5-b.jpg','346.5/208.98'),o:4,mar:'358/209'}, {...vid('p5-c.jpg','16/9','Xstep%20Pro/c12_v7.mp4'),o:2}, {...im('p5-d.jpg'),o:1}],
+           ['repeat(4,minmax(0,1fr))', {...im('p5-e.jpg','346.5/196.59'),o:5}, {...im('p5-g.jpg','346.5/196.59'),o:7}, {...vid('p5-f.jpg','346.5/196.59','Xstep%20Pro/c06_v06.mp4'),o:6}, {...vid('p5-h.jpg','346.5/196.59','Xstep%20Pro/c07_v04_B.mp4'),o:8}] ] },
 ];
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const media = m => m.v
-  ? `<video class="media-el" src="${esc(m.v)}" poster="${esc(m.img)}" autoplay muted loop playsinline preload="metadata"></video>`
+  ? `<video class="media-el lazyv" src="${esc(m.v)}" poster="${esc(m.img)}" muted loop playsinline preload="none"></video>`
   : `<img class="media-el" src="${esc(m.img)}" alt="" loading="lazy">`;
 const cell = (m, cls='', w) => {
   const st = [w ? `width:${w}px` : '', m.ar && m.ar!=='auto' ? `--ar:${m.ar}` : '', m.mar ? `--mar:${m.mar}` : '', m.o ? `--o:${m.o}` : ''].filter(Boolean).join(';');
@@ -338,13 +338,19 @@ document.getElementById('proj').addEventListener('click', e => {
 /* ---------- Router (#about, #work, #work-2 … , #contact) ---------- */
 const sections = [...document.querySelectorAll('section')];
 let diffT, first = true, dir = 0, anim = [];
-function renderProject(i){ document.getElementById('proj').innerHTML = `<div class="pg">${projectHTML(i)}</div>`; }
+/* project videos only load and play while they are on screen (saves data on phones) */
+const vio = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+}), { threshold: 0.15 });
+const watchVideos = root => root.querySelectorAll('video.lazyv').forEach(v => vio.observe(v));
+function renderProject(i){ const pj = document.getElementById('proj'); pj.innerHTML = `<div class="pg">${projectHTML(i)}</div>`; watchVideos(pj); }
 /* slide old project out and new one in, sideways */
 function slideTo(i, d){
   const wp = document.getElementById('work-panel'), pj = document.getElementById('proj');
   anim.forEach(a => a.finish());
   const old = pj.lastElementChild, nu = document.createElement('div');
-  nu.className = 'pg'; nu.innerHTML = projectHTML(i);
+  nu.className = 'pg'; nu.innerHTML = projectHTML(i); watchVideos(nu);
   nu.style.cssText = `position:absolute;left:0;width:100%;top:${wp.scrollTop}px`;
   pj.append(nu);
   const o = {duration:450, easing:'cubic-bezier(.55,0,.15,1)'};
