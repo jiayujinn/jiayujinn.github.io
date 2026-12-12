@@ -91,11 +91,12 @@ section.open .panel{visibility:visible;transition:none}
 .skill{padding:30px var(--pad) 20px;border-right:var(--line);display:flex;flex-direction:column;gap:10px}
 .skill:last-child{border-right:0}
 .skill i{display:block;width:50px;height:50px;border:var(--line)}
+.skill i img{display:block;width:100%;height:100%;image-rendering:auto}
 .skill .dash{font-weight:200;font-size:24px;line-height:30px}
 .skill h3{font-weight:500;font-size:24px;line-height:30px}
 .skill p{padding:10px 0}
 .exp{padding:20px 0}
-.exp img{display:block;width:100%;height:auto}
+.exp img{display:block;width:100%;max-width:1398px;height:auto}
 </style>
       <div class="intro">
         <h1><span>金家羽</span><span>JIAYUJIN</span></h1>
@@ -185,8 +186,8 @@ const SKILLS = [
   ['Physical Simulation','運用 Houdini 進行物理模擬與動態特效製作。透過物理參數調整，控制物件運動及模擬結果。'],
   ['Visual Programming','運用 Node-based 工作流程與 VEX，將複雜製作需求轉化為可重複使用的程序化系統，並應用於資產生成及自動化製作。'],
 ];
-document.getElementById('skills').innerHTML = SKILLS.map(([t,d]) =>
-  `<div class="skill"><i></i><span class="dash">-</span><h3>${t}</h3><p>${d}</p></div>`).join('');
+document.getElementById('skills').innerHTML = SKILLS.map(([t,d], i) =>
+  `<div class="skill"><i><img src="assets/skill-${i+1}.png" alt=""></i><span class="dash">-</span><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 /* ---------- Work: projects ----------
    媒體格式：{img:'預覽圖', v:'影片網址(.mp4)', ar:'寬/高'}。v 留空就只顯示圖片；
