@@ -126,6 +126,9 @@ section.open .panel{visibility:visible;transition:none}
 .ph .txt{padding:20px 80px 0 0}
 .ph.b .l{padding-bottom:30px}
 .ph .hero{flex:none;width:840px;aspect-ratio:840/473}
+/* half: text and hero split 50/50 */
+.ph.half{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ph.half .hero{width:auto;aspect-ratio:16/9;align-self:start}
 .ph .duo{flex:none;width:679px;display:flex;gap:4px;align-items:flex-start}
 .ph .duo>:first-child{flex:1;height:334.5px}.ph .duo>:last-child{width:334.5px;height:334.5px}
 /* gen 1 header: text + stats left, square right */
@@ -212,7 +215,7 @@ const PROJECTS = [
           '玩家也可以在官網透過開源 Mocap 動作預覽角色的動態表現。後續我們也在 ASUS 的元宇宙平台舉辦線上聚會，讓玩家實際使用角色進行社交互動。'],
     duo:[vid('p2-v1.jpg','auto'), vid('p2-v2.jpg','auto')],
     grid:[ ['1fr 1fr', {stack:[im('p2-eshell.jpg','697/402.56'), im('p2-colors.jpg','1')]}, im('p2-parts.jpg','697/1103.56')] ] },
-  { key:'rivon', title:'Rivon', head:'b',
+  { key:'rivon', title:'Rivon', head:'b', half:true,
     text:['主要負責開頭的花朵動態、金漆流體模擬，以及最後包裝紙飄散的效果。',
           '由於金漆與一般透明液體的視覺質感不同，除了模擬液體的黏稠度與流動變化，我也為流體模型建立 UV 資訊，讓材質能夠隨著液體動態產生變化，使金漆的質感更加真實。',
           '比較特別的部分是金漆的擴散與包覆效果。為了讓液體包覆與後續包裝紙飄散的動畫自然銜接，我使用扭曲 UV 貼圖的方式模擬液體覆蓋的過程。這個方法不僅節省了模擬運算時間，也提高了對液體流動速度、形態與視覺張力的控制度。'],
@@ -254,7 +257,7 @@ function projectHTML(i){
   const pad = k => String(k+1).padStart(2,'0');
   const body = p.head === 'a'
     ? `<div class="ph a">${intro(p)}${cell(p.hero,'sq')}</div>${grid(p.grid)}`
-    : `<div class="pb"><div class="ph b">${intro(p)}${p.duo
+    : `<div class="pb"><div class="ph b${p.half ? ' half' : ''}">${intro(p)}${p.duo
         ? `<div class="duo">${p.duo.map(m=>cell(m)).join('')}</div>` : cell(p.hero,'hero')}</div>${grid(p.grid)}</div>`;
   return body + `
     <div class="pager">
