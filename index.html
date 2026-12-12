@@ -86,7 +86,8 @@ section.open .panel{visibility:visible;transition:none}
     <div class="panel">
 <style>
 .intro{padding:30px var(--pad) 20px;border-bottom:var(--line)}
-.intro h1{font-weight:500;font-size:48px;line-height:normal;padding:20px 0;display:flex;gap:20px;align-items:baseline}
+.intro h1{font-weight:500;font-size:48px;line-height:normal;padding:20px 0;display:flex;flex-wrap:wrap;column-gap:20px;align-items:baseline}
+.intro h1 span{white-space:nowrap}
 .intro .txt{padding:10px 0}
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:var(--line)}
 .skill{padding:35px var(--pad) 15px;border-right:var(--line);display:flex;flex-direction:column;gap:10px}
@@ -281,9 +282,9 @@ const PROJECTS = [
     hero: vid('p4-final.jpg','16/9','FPA%202023/Final%20Noblack.mp4'),
     grid:[ ['repeat(4,minmax(0,1fr))',
             {fill:im('p4-tall.jpg','697/1186')},
-            {stack:[vid('p4-r1.jpg','16/9','FPA%202023/c14-c15_1108.mp4'), im('p4-r2.jpg'), vid('p4-r3.jpg','16/9','FPA%202023/c15_v01_smoke_v2.mp4')]},
+            {stack:[vid('p4-r1.jpg','16/9','FPA%202023/c15_v01_smoke_v2.mp4'), im('p4-r2.jpg'), vid('p4-r3.jpg','16/9','FPA%202023/c14-c15_1108.mp4')]},
             {stack:[im('p4-a.jpg'), im('p4-c.jpg'), vid('p4-e.jpg','16/9','FPA%202023/Phacelia_v01.mp4')]},
-            {stack:[vid('p4-b.jpg','16/9','FPA%202023/plant2_v04.mp4'), vid('p4-d.jpg','16/9','FPA%202023/Phacelia_v17.mp4'), {row:'1fr 1fr', items:[im('p4-n1.jpg','171.25/194.91'), im('p4-n2.jpg','171.25/194.91')]}]} ] ] },
+            {stack:[vid('p4-b.jpg','16/9','FPA%202023/Phacelia_v17.mp4'), vid('p4-d.jpg','16/9','FPA%202023/plant2_v04.mp4'), {row:'1fr 1fr', items:[im('p4-n1.jpg','171.25/194.91'), im('p4-n2.jpg','171.25/194.91')]}]} ] ] },
   { key:'xstep', title:'Xstep Pro', head:'b', gap:4, cols:'712fr 682fr',
     text:['主要負責雲霧特效、像素特效及泡棉特效的製作。',
           '由於客戶希望透過泡棉材質呈現鞋底的柔軟與彈性，我嘗試了多種視覺呈現方式，讓泡棉的動態表現更貼近鞋底實際的延展性與回彈效果。',
@@ -291,7 +292,7 @@ const PROJECTS = [
     hero: vid('p5-final.jpg','16/9','Xstep%20Pro/Xstep_5_Pro_Final_SUPER_3840x2160.mp4'),
     // o: 手機版的排列順序
     grid:[ ['repeat(4,minmax(0,1fr))', {...im('p5-a.jpg','346.5/208.98'),o:3}, {...im('p5-b.jpg','346.5/208.98'),o:4,mar:'358/209'}, {...vid('p5-c.jpg','16/9','Xstep%20Pro/c12_v7.mp4'),o:2}, {...im('p5-d.jpg'),o:1}],
-           ['repeat(4,minmax(0,1fr))', {...im('p5-e.jpg','346.5/196.59'),o:5}, {...im('p5-g.jpg','346.5/196.59'),o:7}, {...vid('p5-f.jpg','346.5/196.59','Xstep%20Pro/c06_v06.mp4'),o:6}, {...vid('p5-h.jpg','346.5/196.59','Xstep%20Pro/c07_v04_B.mp4'),o:8}] ] },
+           ['repeat(4,minmax(0,1fr))', {...im('p5-e.jpg','346.5/196.59'),o:5}, {...vid('p5-g.jpg','346.5/196.59','Xstep%20Pro/c05_v08.mp4'),o:7}, {...vid('p5-f.jpg','346.5/196.59','Xstep%20Pro/c06_v06.mp4'),o:6}, {...vid('p5-h.jpg','346.5/196.59','Xstep%20Pro/c07_v04_B.mp4'),o:8}] ] },
 ];
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
