@@ -181,7 +181,7 @@ section.open .panel{visibility:visible;transition:none}
 /* fullscreen viewer: double-click / double-tap to zoom, drag to move, pinch or wheel to zoom */
 /* pull to refresh (touch screens) */
 #ptr{position:fixed;left:50%;top:0;width:26px;height:26px;margin-left:-13px;z-index:40;opacity:0;pointer-events:none;color:#000}
-body.home #ptr{color:#fff}
+body.home #ptr{color:#fff;mix-blend-mode:difference}
 #ptr svg{width:100%;height:100%;display:block}
 #ptr.spin svg{animation:ptrspin .7s linear infinite}
 @keyframes ptrspin{to{transform:rotate(360deg)}}
