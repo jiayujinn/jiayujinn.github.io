@@ -122,24 +122,33 @@ section.open .panel{visibility:visible;transition:none}
 /* project header */
 .ph{display:grid;grid-template-columns:var(--cols,1fr 1fr);gap:var(--g,10px);align-items:start;padding-top:20px;border-bottom:var(--line)}
 .ph .l{display:flex;flex-direction:column;padding-left:var(--pad)}
-.ph h1{font-weight:500;font-size:48px;line-height:60px;white-space:nowrap}
+.ph h1{font-weight:500;font-size:48px;line-height:60px;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none}
 .ph .txt{padding:20px 80px 0 0}
 .ph.b .l{padding-bottom:30px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;align-items:start}
 /* gen 1 header: text + stats left, square right */
 .ph.a{padding-top:50px;align-items:stretch}
 .ph.a .l{padding-right:var(--pad)}
-.stats{margin-top:auto;padding:100px 0 30px}
-.stats>div{display:grid;grid-template-columns:minmax(0,1fr) 221px 220px;border:var(--line)}
-.stats>div>div{height:192px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;border-right:var(--line)}
+.ph.a>.c{align-self:start}
+.stats{padding:15px 0 0;container-type:inline-size}
+.stats>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:var(--line)}
+.stats>div>div{height:200px;padding:20px 12px;display:flex;flex-direction:column;justify-content:space-between;border-right:var(--line)}
 .stats>div>div:last-child{border-right:0}
 .stats b{font-weight:300;font-size:20px;line-height:1.1}
 .stats strong{font-weight:100;font-size:68px;line-height:.85;letter-spacing:-.05em;white-space:nowrap}
+/* narrow column: stack the three stats like the mobile design */
+@container (max-width:600px){
+  .stats>div{width:224px;grid-template-columns:1fr}
+  .stats>div>div{padding:20px 25px 20px 20px;border-right:0;border-bottom:var(--line)}
+  .stats>div>div:last-child{border-bottom:0}
+}
 /* media grid: full bleed, 4px gutters */
-.pb{padding:30px 0;border-bottom:var(--line)}
+.pb{padding:30px 0 0;border-bottom:var(--line)}
 .mg{padding-top:30px;display:flex;flex-direction:column;gap:4px}
+.ph.a~.mg{border-bottom:var(--line)}
 .gr{display:grid;gap:4px}
 .stk{display:flex;flex-direction:column;gap:4px}
+.c.grow{flex:1;min-height:0}
 /* wrap: fixed-width tiles in a horizontal row that wraps (Figma: horizontal auto layout + wrap) */
 .wr{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
 .wr>.c{flex:none;max-width:100%}
@@ -207,6 +216,7 @@ section.open .panel{visibility:visible;transition:none}
   .gr.nest{display:grid}
   .c{order:var(--o,0);aspect-ratio:var(--mar,var(--ar,auto))}
   .c.fill{height:auto}
+  .c.grow{flex:none}
   .pager{padding:30px 0;gap:8px}
   .pager button{gap:6px}
   .pager .arr{font-size:60px;line-height:40px;top:-8px}
@@ -256,7 +266,7 @@ const PROJECTS = [
           '當玩家在官網連接錢包並發出兌換請求後，本機的 Unity 程式會自動提取對應物件、完成角色組裝並輸出 VRM 檔案，接續自動上鏈流程，玩家約在 3–5 分鐘內即可取得新角色。',
           '玩家也可以在官網透過開源 Mocap 動作預覽角色的動態表現。後續我們也在 ASUS 的元宇宙平台舉辦線上聚會，讓玩家實際使用角色進行社交互動。'],
     duo:[vid('p2-v1.jpg','1'), vid('p2-v2.jpg','1')],
-    grid:[ ['387.5fr 615fr 387.5fr', {stack:[im('p2-eshell.jpg','387.5/297.13'), im('p2-mech.jpg','387.5/306.4')], gap:10},
+    grid:[ ['387.5fr 615fr 387.5fr', {stack:[{...im('p2-eshell.jpg','auto'), grow:1, mar:'387.5/303.13'}, im('p2-mech.jpg','387.5/306.4')]},
             im('p2-colors.jpg','615/613.53'), im('p2-parts.jpg','387.5/613.53')] ] },
   { key:'rivon', title:'Rivon', head:'b', gap:4,
     text:['主要負責開頭的花朵動態、金漆流體模擬，以及最後包裝紙飄散的效果。',
@@ -294,7 +304,7 @@ const cell = (m, cls='', w) => {
 };
 const item = x => x.stack ? `<div class="stk"${x.gap ? ` style="gap:${x.gap}px"` : ''}>${x.stack.map(item).join('')}</div>`
   : x.row ? `<div class="gr nest" style="grid-template-columns:${x.row}">${x.items.map(item).join('')}</div>`
-  : x.fill ? cell(x.fill,'fill') : cell(x);
+  : x.fill ? cell(x.fill,'fill') : cell(x, x.grow ? 'grow' : '');
 const grid = rows => `<div class="mg">${rows.map(r => r.wrap
   ? `<div class="wr">${r.items.map(m => cell(m, '', r.wrap)).join('')}</div>`
   : (([cols,...xs]) => `<div class="gr" style="grid-template-columns:${cols}">${xs.map(item).join('')}</div>`)(r)).join('')}</div>`;
