@@ -422,10 +422,12 @@ const pos = {};
   }, {passive: true});
   addEventListener('touchmove', e => {
     if (!s) return;
-    if (e.touches.length !== 1) { end(); return; }
+    if (e.touches.length !== 1) { end(); s = null; return; }
     const T = e.touches[0], dx = T.clientX - s.x, dy = T.clientY - s.y;
     if (!s.on) {
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (s.home && -dy > Math.abs(dx) * 1.2) { s.up = true; return; }   // home: swipe up opens ABOUT (on release)
+      if (s.up) return;
       if (dy <= Math.abs(dx) * 1.2 || (!s.home && s.el.scrollTop > 0)) { s = null; return; }
       s.on = true; s.y = T.clientY;
     }
@@ -433,7 +435,12 @@ const pos = {};
     s.d = Math.min(MAX, Math.max(0, T.clientY - s.y) * 0.5);
     paint(s.d);
   }, {passive: false});
-  const end = () => {
+  const end = e => {
+    if (s && s.up && !s.on) {
+      const T = e && e.changedTouches && e.changedTouches[0];
+      if (T && s.y - T.clientY > 50) location.hash = 'about';
+      s = null; return;
+    }
     if (!s || !s.on) { s = null; return; }
     const c = s; s = null;
     c.el.style.transition = 'transform .25s var(--ease)';
