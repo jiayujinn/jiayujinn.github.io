@@ -383,7 +383,7 @@ function slideTo(i, d){
   const target = pos[i] || 0;
   nu.style.cssText = `position:absolute;left:0;width:100%;top:${wp.scrollTop - target}px`;
   pj.append(nu);
-  const o = {duration:450, easing:'cubic-bezier(.55,0,.15,1)'};
+  const o = {duration:300, easing:'cubic-bezier(.55,0,.15,1)'};
   anim = [
     old.animate([{transform:'translateX(0)'},{transform:`translateX(${-d*100}%)`}], o),
     nu.animate([{transform:`translateX(${d*100}%)`},{transform:'translateX(0)'}], o)
