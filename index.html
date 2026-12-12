@@ -157,7 +157,7 @@ section.open .panel{visibility:visible;transition:none}
 /* wrap: fixed-width tiles in a horizontal row that wraps (Figma: horizontal auto layout + wrap) */
 .wr{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
 .wr>.c{flex:none;max-width:100%}
-.c{position:relative;overflow:hidden;background:#000;aspect-ratio:var(--ar,auto)}
+.c{position:relative;overflow:hidden;background:#000;aspect-ratio:var(--ar,auto);transform:translateZ(0)}
 .c.fill{height:100%}
 /* media overfill the tile by 1px on each side so sub-pixel rounding never shows the tile's black background */
 .media-el{display:block;position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);max-width:none;object-fit:cover}
@@ -217,7 +217,10 @@ section.open .panel{visibility:visible;transition:none}
   .stats>div>div:last-child{border-bottom:0}
   .duo{grid-template-columns:1fr}
   /* media: one column, full width */
-  .mg{padding-top:4px;border-bottom:var(--line)}
+  .mg,.ph.a~.mg{padding-top:4px;border-bottom:0}
+  .pb{border-bottom:0}
+  /* one line between the last picture and PREV / NEXT, drawn by the pager itself */
+  .pager{border-top:var(--line)}
   .mg>.gr,.mg .stk{display:contents}
   .gr.nest{display:grid}
   .c{order:var(--o,0);aspect-ratio:var(--mar,var(--ar,auto))}
