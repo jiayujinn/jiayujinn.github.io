@@ -34,7 +34,7 @@ a{color:inherit;text-decoration:none}
 body.dark #cover{opacity:0}
 
 /* ---------- Frame ---------- */
-#frame{position:relative;height:calc(100% - 40px);margin:20px;border:var(--line);display:flex;flex-direction:column}
+#frame{position:relative;height:calc(100% - 40px);height:calc(100dvh - 40px);margin:20px;border:var(--line);display:flex;flex-direction:column}
 /* white + difference over white looks identical to black, so switching modes over the opaque cover is invisible */
 body.diff #frame{--ink:#fff;color:#fff;mix-blend-mode:difference}
 /* panels stay readable while the frame is in difference mode: invert + difference over white = original */
@@ -143,7 +143,7 @@ section.open .panel{visibility:visible;transition:none}
 /* wrap: fixed-width tiles in a horizontal row that wraps (Figma: horizontal auto layout + wrap) */
 .wr{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
 .wr>.c{flex:none;max-width:100%}
-.c{position:relative;overflow:hidden;background:#000}
+.c{position:relative;overflow:hidden;background:#000;aspect-ratio:var(--ar,auto)}
 .c.fill{height:100%}
 .media-el{display:block;width:100%;height:100%;object-fit:cover}
 /* pager */
@@ -170,9 +170,52 @@ section.open .panel{visibility:visible;transition:none}
 .mail:hover{font-style:italic}
 .copied{font:400 16px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:center;padding-bottom:16px;opacity:0;transition:opacity .2s}
 .copied.on{opacity:1}
+
+/* ================= MOBILE (Figma: 390 wide) ================= */
+@media (max-width:600px){
+  #frame{margin:15px;height:calc(100% - 30px);height:calc(100dvh - 30px)}
+  nav{height:50px}
+  nav .links{display:none}
+  nav .logo{padding:0 20px}
+  section{flex-basis:51px}
+  .row{height:50px;padding:0 20px;font-size:16px}
+  .row span{width:50%}
+  /* about */
+  .intro{padding:20px}
+  .intro h1{font-size:32px;padding:10px 0;gap:20px}
+  .intro .txt{padding:10px 0 0;font-size:14px;line-height:20px}
+  .skills{grid-template-columns:1fr}
+  .skill{padding:25px 20px;border-right:0;border-bottom:var(--line)}
+  .skill:last-child{border-bottom:0}
+  .skill p{padding:10px 0 0;font-size:14px;line-height:20px}
+  .exp{display:none}
+  /* project header */
+  .pb{padding:0}
+  .ph,.ph.a{display:block;padding:0;border:0}
+  .ph .l{padding:20px;gap:10px}
+  .ph h1{font-size:32px;line-height:normal;padding:10px 0;white-space:normal}
+  .ph .txt{padding:0;font-size:14px;line-height:20px}
+  .ph.b .l{padding-bottom:20px}
+  .stats{margin:0;padding:15px 0 0}
+  .stats>div{width:224px;grid-template-columns:1fr}
+  .stats>div>div{height:200px;padding:20px 25px 20px 20px;border-right:0;border-bottom:var(--line)}
+  .stats>div>div:last-child{border-bottom:0}
+  .duo{grid-template-columns:1fr}
+  /* media: one column, full width */
+  .mg{padding-top:4px;border-bottom:var(--line)}
+  .mg>.gr,.mg .stk{display:contents}
+  .gr.nest{display:grid}
+  .c{order:var(--o,0);aspect-ratio:var(--mar,var(--ar,auto))}
+  .c.fill{height:auto}
+  .pager{padding:30px 0}
+  /* contact: stacked email */
+  .mail{font-size:120px;line-height:95px;letter-spacing:-6px;text-align:left;white-space:normal;padding:0}
+  .mail span{display:block}
+}
+@media (min-width:601px){br.mb{display:none}}
 </style>
       <div class="copied" id="copied" role="status" aria-live="polite">COPIED</div>
-      <button class="mail" id="mail" type="button" aria-label="Copy email address jiayujinn@gmail.com">JIAYUJINN@GMAIL.COM</button>
+      <button class="mail" id="mail" type="button" aria-label="Copy email address jiayujinn@gmail.com"><span>JIAYU</span><span>JINN</span><span>@GM</span><span>AIL.</span><span>COM</span></button>
     </div>
   </section>
 </div>
@@ -203,7 +246,7 @@ const PROJECTS = [
           '這次經驗讓我了解，在多人協作與自動化產出的專案中，前期資產規範對製作效率與品質控管的重要性。'],
     stats:[['3D<br>Artists','20+'],['3D<br>Models','182'],['Generated<br>Characters','10,000']],
     hero: im('p1-cover.jpg','1',`${R2}/Work%20-%20Elysium%20System%20Gen%201/Gen1.mp4`),
-    grid:[ ['444.125fr 275.216fr 670.659fr', im('p1-rarity.jpg','444.125/333.094'), im('p1-cook.jpg','275.216/333.094'), vid('p1-elysium.jpg','670.659/333.094')] ] },
+    grid:[ ['444.125fr 275.216fr 670.659fr', im('p1-rarity.jpg','444.125/333.094'), {...im('p1-cook.jpg','275.216/333.094'), mar:'380/370'}, vid('p1-elysium.jpg','670.659/333.094')] ] },
   { key:'gen2', title:'Elysium System Gen 2', head:'b',
     text:['延續第一階段的 NFT 專案，第二階段的目標是讓玩家透過官網兌換 Gen 1 角色，取得全新的 VRM 機器人模型，並在元宇宙中使用獨一無二的角色與他人互動。',
           '我主要負責 3D 資產遊戲化，以及與 Unity 工程師共同開發自動化兌換系統。針對原始模型面數過高、破面及結構不完整等問題，與外部 3D 工作室協作進行修整，並制定模型面數、比例及骨架綁定規範。',
@@ -224,7 +267,7 @@ const PROJECTS = [
           '第二部分是煙霧模擬，這是我第一次嘗試煙霧模擬，也藉由這次經驗學會如何在維持煙霧質感的同時優化模擬效能，例如縮小模擬區域、先進行低解析度模擬，再透過解析度增強補足煙霧細節，以減少運算時間與資源消耗。'],
     hero: vid('p4-final.jpg'),
     grid:[ ['repeat(4,minmax(0,1fr))',
-            {fill:im('p4-tall.jpg','auto')},
+            {fill:im('p4-tall.jpg','697/1186')},
             {stack:[vid('p4-r1.jpg'), im('p4-r2.jpg'), vid('p4-r3.jpg')]},
             {stack:[im('p4-a.jpg'), im('p4-c.jpg'), vid('p4-e.jpg')]},
             {stack:[vid('p4-b.jpg'), vid('p4-d.jpg'), {row:'1fr 1fr', items:[im('p4-n1.jpg','171.25/194.91'), im('p4-n2.jpg','171.25/194.91')]}]} ] ] },
@@ -233,8 +276,9 @@ const PROJECTS = [
           '由於客戶希望透過泡棉材質呈現鞋底的柔軟與彈性，我嘗試了多種視覺呈現方式，讓泡棉的動態表現更貼近鞋底實際的延展性與回彈效果。',
           '在技術層面上，為了將雲霧轉換為 3D 像素，我將涉及複雜體積計算的 VDB 轉換為 Polygon，再透過 Scatter 進行點位分布與像素模型配置。初期採用整體散布的方式，但由於算圖負擔過大，後續改為僅在表面進行 Scatter，並針對像素模型的尾端進行透明度處理，在維持視覺效果的同時，也大幅縮短了算圖時間。'],
     hero: vid('p5-final.jpg'),
-    grid:[ ['repeat(4,minmax(0,1fr))', im('p5-a.jpg','346.5/208.98'), im('p5-b.jpg','346.5/208.98'), vid('p5-c.jpg'), im('p5-d.jpg')],
-           ['repeat(4,minmax(0,1fr))', im('p5-e.jpg','346.5/196.59'), vid('p5-g.jpg','346.5/196.59'), vid('p5-f.jpg','346.5/196.59'), vid('p5-h.jpg','346.5/196.59')] ] },
+    // o: 手機版的排列順序
+    grid:[ ['repeat(4,minmax(0,1fr))', {...im('p5-a.jpg','346.5/208.98'),o:3}, {...im('p5-b.jpg','346.5/208.98'),o:4,mar:'358/209'}, {...vid('p5-c.jpg'),o:2}, {...im('p5-d.jpg'),o:1}],
+           ['repeat(4,minmax(0,1fr))', {...im('p5-e.jpg','346.5/196.59'),o:5}, {...vid('p5-g.jpg','346.5/196.59'),o:7}, {...vid('p5-f.jpg','346.5/196.59'),o:6}, {...vid('p5-h.jpg','346.5/196.59'),o:8}] ] },
 ];
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -242,16 +286,16 @@ const media = m => m.v
   ? `<video class="media-el" src="${esc(m.v)}" poster="${esc(m.img)}" autoplay muted loop playsinline preload="metadata"></video>`
   : `<img class="media-el" src="${esc(m.img)}" alt="" loading="lazy">`;
 const cell = (m, cls='', w) => {
-  const st = [w ? `width:${w}px` : '', m.ar && m.ar!=='auto' ? `aspect-ratio:${m.ar}` : ''].filter(Boolean).join(';');
+  const st = [w ? `width:${w}px` : '', m.ar && m.ar!=='auto' ? `--ar:${m.ar}` : '', m.mar ? `--mar:${m.mar}` : '', m.o ? `--o:${m.o}` : ''].filter(Boolean).join(';');
   return `<div class="c ${cls}"${st ? ` style="${st}"` : ''}>${media(m)}</div>`;
 };
 const item = x => x.stack ? `<div class="stk"${x.gap ? ` style="gap:${x.gap}px"` : ''}>${x.stack.map(item).join('')}</div>`
-  : x.row ? `<div class="gr" style="grid-template-columns:${x.row}">${x.items.map(item).join('')}</div>`
+  : x.row ? `<div class="gr nest" style="grid-template-columns:${x.row}">${x.items.map(item).join('')}</div>`
   : x.fill ? cell(x.fill,'fill') : cell(x);
 const grid = rows => `<div class="mg">${rows.map(r => r.wrap
   ? `<div class="wr">${r.items.map(m => cell(m, '', r.wrap)).join('')}</div>`
   : (([cols,...xs]) => `<div class="gr" style="grid-template-columns:${cols}">${xs.map(item).join('')}</div>`)(r)).join('')}</div>`;
-const intro = p => `<div class="l"><h1>${esc(p.title)}</h1><div class="txt">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>${
+const intro = p => `<div class="l"><h1>${esc(p.title).replace('Elysium System ', 'Elysium System<br class="mb"> ')}</h1><div class="txt">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>${
   p.stats ? `<div class="stats"><div>${p.stats.map(([k,v])=>`<div><b>${k}</b><strong>${esc(v)}</strong></div>`).join('')}</div></div>` : ''}</div>`;
 
 let cur = 0;
