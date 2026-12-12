@@ -171,7 +171,7 @@ section.open .panel{visibility:visible;transition:none}
 /* wrap: fixed-width tiles in a horizontal row that wraps (Figma: horizontal auto layout + wrap) */
 .wr{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
 .wr>.c{flex:none;max-width:100%}
-.c{position:relative;overflow:hidden;background:#000;aspect-ratio:var(--ar,auto);transform:translateZ(0)}
+.c{position:relative;overflow:hidden;background:#000;aspect-ratio:var(--ar,auto);transform:translateZ(0);touch-action:manipulation}
 /* fullscreen button on video tiles: hover on desktop, tap-then-fade on touch */
 .fs{position:absolute;right:10px;bottom:10px;z-index:2;width:36px;height:36px;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;border:0;border-radius:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
 .fs svg{width:18px;height:18px;display:block}
@@ -179,9 +179,11 @@ section.open .panel{visibility:visible;transition:none}
 .c.fade .fs{opacity:0;transition:opacity .8s}
 @media (hover:hover){.c.vid:hover .fs,.fs:focus-visible{opacity:1;pointer-events:auto}}
 /* fullscreen viewer: double-click / double-tap to zoom, drag to move, pinch or wheel to zoom */
-#lb{position:fixed;inset:0;z-index:50;background:#000;display:none;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-#lb.on{display:block}
-#lb video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0;will-change:transform;pointer-events:none}
+#lb{position:fixed;inset:0;z-index:50;background:#000;display:none;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .25s}
+#lb.on{display:block}#lb.vis{opacity:1}
+#lb.pic{background:rgba(0,0,0,.85)}
+#lb img,#lb video{display:none}#lb.pic img,#lb:not(.pic) video{display:block}
+#lb img,#lb video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0;will-change:transform;pointer-events:none}
 #lb.zoomed{cursor:grab}#lb.drag{cursor:grabbing}
 #lb .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;width:44px;height:44px;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;border:0;cursor:pointer}
 #lb .x svg{width:18px;height:18px}
@@ -276,7 +278,7 @@ section.open .panel{visibility:visible;transition:none}
   </section>
 </div>
 
-<div id="lb" role="dialog" aria-label="Video viewer"><video muted loop playsinline></video><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5"><path d="M2 2l14 14M16 2L2 16"/></svg></button></div>
+<div id="lb" role="dialog" aria-label="Viewer"><video muted loop playsinline></video><img alt="" draggable="false"><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5"><path d="M2 2l14 14M16 2L2 16"/></svg></button></div>
 <script>
 {
 /* ---------- About: skills ---------- */
@@ -407,17 +409,20 @@ const pos = {};
   });
 }
 /* ---------- fullscreen viewer ---------- */
-const lb = document.getElementById('lb'), lv = lb.querySelector('video');
-let z = {s:1, x:0, y:0}, box = {L:0, T:0, w:1, h:1}, crop = null;
-/* the video element is sized to the picture (or to the square crop) and centred; zoom/pan move that box */
+const lb = document.getElementById('lb'), lv = lb.querySelector('video'), li = lb.querySelector('img');
+let el = lv, z = {s:1, x:0, y:0}, box = {L:0, T:0, w:1, h:1}, crop = null;
+const isOpen = () => lb.classList.contains('on');
+/* the shown element is sized to the picture (or the square crop) and centred; zoom/pan move that box */
+const natural = () => el === li ? [li.naturalWidth, li.naturalHeight] : [lv.videoWidth, lv.videoHeight];
 const layout = () => {
-  const W = lb.clientWidth, H = lb.clientHeight;
-  const ar = crop ? 1 : ((lv.videoWidth && lv.videoHeight) ? lv.videoWidth / lv.videoHeight : 16/9);
-  const w = Math.min(W, H * ar), h = w / ar;
+  const W = lb.clientWidth, H = lb.clientHeight, [nw, nh] = natural();
+  const ar = crop ? 1 : (nw && nh ? nw / nh : 16/9);
+  const pad = el === li ? 0.92 : 1;              // pictures float with a little dark margin around them
+  const w = Math.min(W * pad, H * pad * ar), h = w / ar;
   box = {L:(W - w) / 2, T:(H - h) / 2, w, h};
-  Object.assign(lv.style, {left: box.L + 'px', top: box.T + 'px', width: w + 'px', height: h + 'px'});
+  Object.assign(el.style, {left: box.L + 'px', top: box.T + 'px', width: w + 'px', height: h + 'px'});
 };
-const apply = () => { lv.style.transform = `translate(${z.x}px,${z.y}px) scale(${z.s})`; lb.classList.toggle('zoomed', z.s > 1.01); };
+const apply = () => { el.style.transform = `translate(${z.x}px,${z.y}px) scale(${z.s})`; lb.classList.toggle('zoomed', z.s > 1.01); };
 const clamp = () => {
   const W = lb.clientWidth, H = lb.clientHeight;
   z.s = Math.min(6, Math.max(1, z.s));
@@ -429,44 +434,66 @@ const zoomAt = (px, py, ns) => {
   const u = (px - box.L - z.x) / z.s, v = (py - box.T - z.y) / z.s;
   z.s = ns; z.x = px - box.L - u * ns; z.y = py - box.T - v * ns; clamp(); apply();
 };
-const toggleZoom = (px, py) => { lv.style.transition = 'transform .25s'; zoomAt(px, py, z.s > 1.01 ? 1 : 2.5); setTimeout(() => lv.style.transition = '', 260); };
-function openViewer(v){
+const toggleZoom = (px, py) => { el.style.transition = 'transform .25s'; zoomAt(px, py, z.s > 1.01 ? 1 : 2.5); setTimeout(() => el.style.transition = '', 260); };
+const fit = () => { layout(); if (crop && lv.videoWidth) applyShift(lv); z = {s:1, x:0, y:0}; clamp(); apply(); };
+const show = () => { lb.classList.add('on'); requestAnimationFrame(() => lb.classList.add('vis')); };
+function openViewer(v){                         // video: real fullscreen on computers
+  el = lv; lb.classList.remove('pic');
   crop = v.dataset.shift ? true : null;
   if (crop) lv.dataset.shift = v.dataset.shift; else delete lv.dataset.shift;
   lv.style.objectPosition = v.style.objectPosition || '50% 50%';
   lv.src = v.currentSrc || v.src; lv.poster = v.poster;
   lv.currentTime = v.currentTime || 0; lv.play().catch(() => {});
-  lb.classList.add('on');
-  const fit = () => { layout(); if (crop && lv.videoWidth) applyShift(lv); z = {s:1, x:0, y:0}; clamp(); apply(); };
-  fit(); lv.addEventListener('loadedmetadata', fit, {once:true});
+  show(); fit(); lv.addEventListener('loadedmetadata', fit, {once:true});
   if (lb.requestFullscreen) lb.requestFullscreen().then(fit).catch(() => {});
 }
+function openPicture(img){                      // picture: dimmed overlay on the page
+  el = li; crop = null; lb.classList.add('pic');
+  li.src = img.currentSrc || img.src;
+  show(); fit(); if (!li.complete) li.addEventListener('load', fit, {once:true});
+}
 function closeViewer(){
-  lb.classList.remove('on'); lv.pause(); lv.removeAttribute('src'); lv.load();
+  lb.classList.remove('vis');
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  setTimeout(() => { lb.classList.remove('on', 'pic'); lv.pause(); lv.removeAttribute('src'); lv.load(); li.removeAttribute('src'); }, 250);
 }
 lb.querySelector('.x').addEventListener('click', closeViewer);
-addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('on')) closeViewer(); });
-document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && lb.classList.contains('on')) closeViewer(); });
-addEventListener('resize', () => { if (lb.classList.contains('on')) { layout(); clamp(); apply(); } });
-/* mouse: double-click zoom, drag to move, wheel to zoom */
-lb.addEventListener('dblclick', e => toggleZoom(e.clientX, e.clientY));
+addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) closeViewer(); });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && isOpen() && el === lv) closeViewer(); });
+addEventListener('resize', () => { if (isOpen()) { layout(); clamp(); apply(); } });
+/* open a picture: double-click (mouse) or double-tap (touch) on an image tile */
+{
+  const proj = document.getElementById('proj');
+  proj.addEventListener('dblclick', e => { const t = e.target.closest('.c:not(.vid)'); if (t) openPicture(t.querySelector('img')); });
+  let lt = 0, lx = 0, ly = 0;
+  proj.addEventListener('pointerup', e => {
+    if (e.pointerType === 'mouse') return;
+    const t = e.target.closest('.c:not(.vid)'); if (!t) return;
+    const now = Date.now();
+    if (now - lt < 320 && Math.hypot(e.clientX - lx, e.clientY - ly) < 30) { openPicture(t.querySelector('img')); lt = 0; }
+    else { lt = now; lx = e.clientX; ly = e.clientY; }
+  });
+}
+/* inside the viewer: double-click zoom, drag to move, wheel / pinch zoom, click outside the picture to close */
+const inside = (x, y) => { const sx = box.L + z.x, sy = box.T + z.y; return x >= sx && x <= sx + box.w * z.s && y >= sy && y <= sy + box.h * z.s; };
+lb.addEventListener('dblclick', e => { if (inside(e.clientX, e.clientY)) toggleZoom(e.clientX, e.clientY); });
 lb.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, z.s * Math.exp(-e.deltaY * 0.0015)); }, {passive:false});
-/* pointers: drag with one finger/mouse, pinch with two, double-tap to zoom */
-const pts = new Map(); let pinch = null, lastTap = 0;
+const pts = new Map(); let pinch = null, lastTap = 0, start = null, moved = false;
 lb.addEventListener('pointerdown', e => {
   if (e.target.closest('.x')) return;
   try { lb.setPointerCapture(e.pointerId); } catch (err) {}
   pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
-  if (pts.size === 2) { const [p, q] = [...pts.values()]; pinch = {d: Math.hypot(p.x-q.x, p.y-q.y), s: z.s}; }
-  if (e.pointerType !== 'mouse' && pts.size === 1) {
+  if (pts.size === 1) { start = {x:e.clientX, y:e.clientY}; moved = false; }
+  if (pts.size === 2) { moved = true; const [p, q] = [...pts.values()]; pinch = {d: Math.hypot(p.x-q.x, p.y-q.y), s: z.s}; }
+  if (e.pointerType !== 'mouse' && pts.size === 1 && inside(e.clientX, e.clientY)) {
     const now = Date.now();
-    if (now - lastTap < 300) { toggleZoom(e.clientX, e.clientY); lastTap = 0; } else lastTap = now;
+    if (now - lastTap < 300) { toggleZoom(e.clientX, e.clientY); lastTap = 0; moved = true; } else lastTap = now;
   }
 });
 lb.addEventListener('pointermove', e => {
   const prev = pts.get(e.pointerId); if (!prev) return;
   const cur = {x:e.clientX, y:e.clientY}; pts.set(e.pointerId, cur);
+  if (start && Math.hypot(cur.x - start.x, cur.y - start.y) > 6) moved = true;
   if (pts.size === 2 && pinch) {
     const [p, q] = [...pts.values()];
     zoomAt((p.x+q.x)/2, (p.y+q.y)/2, pinch.s * Math.hypot(p.x-q.x, p.y-q.y) / pinch.d);
@@ -474,7 +501,11 @@ lb.addEventListener('pointermove', e => {
     lb.classList.add('drag'); z.x += cur.x - prev.x; z.y += cur.y - prev.y; clamp(); apply();
   }
 });
-const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) lb.classList.remove('drag'); };
+const up = e => {
+  const single = pts.size === 1 && pts.has(e.pointerId);
+  pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) lb.classList.remove('drag');
+  if (e.type === 'pointerup' && single && !moved && !e.target.closest('.x') && !inside(e.clientX, e.clientY)) closeViewer();
+};
 lb.addEventListener('pointerup', up); lb.addEventListener('pointercancel', up);
 function goProject(i){
   dir = i > cur ? 1 : -1;
