@@ -152,7 +152,8 @@ section.open .panel{visibility:visible;transition:none}
 .c.grow{flex:1;min-height:0}
 /* every tile in a row fills the row height and the last tile of a stack fills the column,
    so rounding never leaves a 1-2px gap under a picture */
-.gr>.c{align-self:stretch}
+.gr{align-items:start}
+.gr>*{min-height:100%}
 .stk>.c:last-child{flex-grow:1}
 /* wrap: fixed-width tiles in a horizontal row that wraps (Figma: horizontal auto layout + wrap) */
 .wr{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
