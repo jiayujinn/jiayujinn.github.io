@@ -6,6 +6,8 @@
 <title>JIAYUJINN — Technical Artist Portfolio</title>
 <meta name="claude:search" content="A minimal black-and-white portfolio website for a technical artist, with an accordion layout: About, Work and Contact rows expand inside a thin bordered frame. The home screen shows a full-bleed photo of blue flower buds. Work pages show a procedural character-generation project with images and video placeholders.">
 <style>
+@font-face{font-family:Inter;font-weight:100;font-display:swap;src:url(assets/fonts/inter-latin-100-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:300;font-display:swap;src:url(assets/fonts/inter-latin-300-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:200;font-display:swap;src:url(assets/fonts/inter-latin-200-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
@@ -116,32 +118,42 @@ section.open .panel{visibility:visible;transition:none}
     <button class="row" data-go="work"><span>02</span><span>WORK</span></button>
     <div class="panel" id="work-panel">
 <style>
-.top{padding:30px var(--pad) 20px;border-bottom:var(--line);display:flex;gap:10px;align-items:flex-start}
-.proj .l{flex:1;padding-bottom:10px}
-.proj h1{font-weight:500;font-size:48px;line-height:60px;padding:20px 0;margin-bottom:10px}
-.proj .txt{padding-right:80px}
-.media-el{display:block;width:100%;height:100%;object-fit:cover;background:#111}
-.sq{width:500px;height:500px;flex:none}
-.g1{padding:20px 0;display:flex;flex-direction:column;gap:10px}
-.g1 .r1{display:grid;grid-template-columns:784fr 604fr;gap:10px}
-.g1 .r1>*{aspect-ratio:784/588}.g1 .r1>:last-child{aspect-ratio:604/588}
-.g1 .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.g1 .r2>*{aspect-ratio:16/9}
-.g2{padding:30px var(--pad) 20px;border-bottom:var(--line);display:flex;flex-direction:column;gap:10px}
-.g2 .hd{display:flex;gap:10px;align-items:flex-start}
-.g2 .vids{display:flex;gap:10px;flex:none}
-.g2 .v1{width:376px;height:355px}.g2 .v2{width:353px;height:354px;margin-top:1px}
-.g2 .bot{display:grid;grid-template-columns:728fr 600fr;gap:10px}
-.g2 .bot>:first-child{aspect-ratio:728/1153}
-.g2 .side{display:flex;flex-direction:column;justify-content:flex-end}
-.g2 .side>*{aspect-ratio:600/420}
-.pager{display:grid;grid-template-columns:1fr 1fr;padding:50px 0 30px}
-.pager button{display:flex;flex-direction:column;gap:30px}
-.pager button:last-child{align-items:flex-end;text-align:right}
-.pager .arr{font-weight:200;font-size:96px;line-height:60px;transition:transform .25s}
-.pager .lbl{font-weight:500;font-size:20px;line-height:20px;padding:0 var(--pad)}
-.pager .count{display:block;font-weight:400;font-size:14px;margin-top:8px}
-.pager button:hover .arr{transform:translateX(-8px)}.pager button:last-child:hover .arr{transform:translateX(8px)}
+/* project header */
+.ph{display:flex;gap:10px;padding-top:20px;border-bottom:var(--line)}
+.ph .l{flex:1;display:flex;flex-direction:column;padding-left:var(--pad)}
+.ph h1{font-weight:500;font-size:48px;line-height:60px;white-space:nowrap}
+.ph .txt{padding:20px 80px 0 0}
+.ph.b .l{padding-bottom:30px}
+.ph .hero{flex:none;width:840px;aspect-ratio:840/473}
+.ph .duo{flex:none;width:679px;display:flex;gap:4px;align-items:flex-start}
+.ph .duo>:first-child{flex:1;height:334.5px}.ph .duo>:last-child{width:334.5px;height:334.5px}
+/* gen 1 header: text + stats left, square right */
+.ph.a{padding-top:50px}
+.ph.a .l{padding-right:var(--pad)}
+.ph.a .sq{flex:1;aspect-ratio:1}
+.stats{margin-top:auto;padding:100px 0 30px}
+.stats>div{display:grid;grid-template-columns:minmax(0,1fr) 221px 220px;border:var(--line)}
+.stats>div>div{padding:20px;display:flex;flex-direction:column;gap:30px;border-right:var(--line)}
+.stats>div>div:last-child{border-right:0}
+.stats b{font-weight:300;font-size:20px;line-height:1.1}
+.stats strong{font-weight:100;font-size:68px;line-height:.85;letter-spacing:-.05em;white-space:nowrap}
+/* media grid: full bleed, 4px gutters */
+.pb{padding:30px 0;border-bottom:var(--line)}
+.mg{padding-top:30px;display:flex;flex-direction:column;gap:4px}
+.gr{display:grid;gap:4px}
+.stk{display:flex;flex-direction:column;gap:4px}
+.c{position:relative;overflow:hidden;background:#000}
+.c.fill{height:100%}
+.media-el{display:block;width:100%;height:100%;object-fit:cover}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;padding:30px 0}
+.pager button{display:flex;align-items:center;gap:10px}
+.pager button:last-child{justify-content:flex-end}
+.pager .arr{font-weight:200;font-size:96px;line-height:60px;transition:transform .25s;position:relative;top:-14px}
+.pager .lbl{height:70px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.pager .lbl span:first-child{font-weight:500;font-size:20px;line-height:17.5px;text-align:right}
+.pager .lbl span:last-child{font-weight:300;font-size:16px;line-height:12px;align-self:center;white-space:nowrap}
+.pager button:first-child:hover .arr{transform:translateX(-8px)}.pager button:last-child:hover .arr{transform:translateX(8px)}
 </style>
       <div id="proj" class="proj"></div>
     </div>
@@ -177,55 +189,76 @@ document.getElementById('skills').innerHTML = SKILLS.map(([t,d]) =>
   `<div class="skill"><i></i><span class="dash">-</span><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 /* ---------- Work: projects ----------
-   每個媒體位置：v = 影片網址（R2 的 .mp4），img = 圖片或影片載入前的預覽圖。
-   v 留空就只顯示圖片。 */
+   媒體格式：{img:'預覽圖', v:'影片網址(.mp4)', ar:'寬/高'}。v 留空就只顯示圖片；
+   標了「影片待補」的格子在 Figma 是影片，之後把 R2 網址填進 v 即可。 */
 const R2 = 'https://pub-333d55e9895d43b5981b3467ef8c0bd5.r2.dev';
-const TEXT = [
-  '整合約 20 位 3D 藝術家製作的 140 個角色配件，生成 10,000 組不同組合的角色影像。',
-  '主要負責運用 Houdini、VEX 與 PDG 建立程序化生成及自動化渲染流程，整合大量 3D 資產，並處理不同配件間的相容性、穿模及其他技術問題。',
-  '專案後期延伸至遊戲化 3D 資產生成，與 Python、Unity 工程師協作，進行生成規則、資產規格及跨平台製作流程的技術討論與整合。'
-];
+const im = (img, ar='16/9', v='') => ({img:`assets/${img}`, ar, v});
+const vid = (img, ar='16/9') => im(img, ar);            // 影片待補
 const PROJECTS = [
-  { layout:'g1', title:'Elysium System Gen 1', text:TEXT, media:{
-      cover:  {v:`${R2}/Work%20-%20Elysium%20System%20Gen%201/Gen1.mp4`, img:'assets/gen1.png', alt:'Elysium System Gen 1 角色'},
-      rarity: {img:'assets/gen1-rarity.jpg', alt:'Elysium Shell 稀有度分布'},
-      cook:   {img:'assets/gen1-pdg-cook.jpg', alt:'Houdini PDG 批次處理畫面'},
-      lineup: {img:'assets/gen1-lineup.jpg', alt:'Elysium Shell 角色群像'},
-      elysium:{v:'', img:'assets/gen1-elysium-poster.jpg', alt:'Elysium 角色展示'} } },
-  { layout:'g2', title:'Elysium System Gen 2', text:TEXT, media:{
-      v1:     {v:'', img:'assets/gen2-video1-poster.jpg', alt:'Gen 2 角色展示'},
-      v2:     {v:'', img:'assets/gen2-video2-poster.jpg', alt:'Gen 2 Unity 展示'},
-      parts:  {img:'assets/gen2-accessories.jpg', alt:'角色配件總覽'},
-      eshell: {img:'assets/gen2-eshell.jpg', alt:'E-CODE 與 E-SHELL 流程'} } },
+  { key:'gen1', title:'Elysium System Gen 1', head:'a',
+    text:['這是一個 NFT 區塊鏈專案，我負責整合 20 多位 3D 藝術家製作的模型，依照稀有度機制進行隨機搭配，產出 10,000 組不同角色的全身與半身照。',
+          '將模型統整、分類後，依照稀有度規則生成 10,000 組搭配參數並匯出 CSV。在 Houdini 中完成模型、材質、燈光及攝影機設定，透過 Switch 節點讀取 CSV 參數進行角色自動化組裝，最後使用 TOPs 建立批次算圖流程。',
+          '專案初期為了保留藝術家的創作自由度，未設定各物件的 Bounding Box 規範，導致後期出現大量穿模問題。考量模型完整性與算圖品質，最終採用逐一檢查並手動排除不相容組合的方式處理。',
+          '這次經驗讓我了解，在多人協作與自動化產出的專案中，前期資產規範對製作效率與品質控管的重要性。'],
+    stats:[['3D<br>Artists','20+'],['3D<br>Models','182'],['Generated<br>Characters','10,000']],
+    hero: im('p1-cover.jpg','1',`${R2}/Work%20-%20Elysium%20System%20Gen%201/Gen1.mp4`),
+    grid:[ ['784fr 610fr', im('p1-rarity.jpg','784/588'), im('p1-cook.jpg','610/588')],
+           ['1fr 1fr', im('p1-lineup.jpg'), vid('p1-elysium.jpg')] ] },
+  { key:'gen2', title:'Elysium System Gen 2', head:'b',
+    text:['延續第一階段的 NFT 專案，第二階段的目標是讓玩家透過官網兌換 Gen 1 角色，取得全新的 VRM 機器人模型，並在元宇宙中使用獨一無二的角色與他人互動。',
+          '我主要負責 3D 資產遊戲化，以及與 Unity 工程師共同開發自動化兌換系統。針對原始模型面數過高、破面及結構不完整等問題，與外部 3D 工作室協作進行修整，並制定模型面數、比例及骨架綁定規範。',
+          '當玩家在官網連接錢包並發出兌換請求後，本機的 Unity 程式會自動提取對應物件、完成角色組裝並輸出 VRM 檔案，接續自動上鏈流程，玩家約在 3–5 分鐘內即可取得新角色。',
+          '玩家也可以在官網透過開源 Mocap 動作預覽角色的動態表現。後續我們也在 ASUS 的元宇宙平台舉辦線上聚會，讓玩家實際使用角色進行社交互動。'],
+    duo:[vid('p2-v1.jpg','auto'), vid('p2-v2.jpg','auto')],
+    grid:[ ['1fr 1fr', {stack:[im('p2-eshell.jpg','697/402.56'), im('p2-colors.jpg','1')]}, im('p2-parts.jpg','697/1103.56')] ] },
+  { key:'rivon', title:'Rivon', head:'b',
+    text:['主要負責開頭的花朵動態、金漆流體模擬，以及最後包裝紙飄散的效果。',
+          '由於金漆與一般透明液體的視覺質感不同，除了模擬液體的黏稠度與流動變化，我也為流體模型建立 UV 資訊，讓材質能夠隨著液體動態產生變化，使金漆的質感更加真實。',
+          '比較特別的部分是金漆的擴散與包覆效果。為了讓液體包覆與後續包裝紙飄散的動畫自然銜接，我使用扭曲 UV 貼圖的方式模擬液體覆蓋的過程。這個方法不僅節省了模擬運算時間，也提高了對液體流動速度、形態與視覺張力的控制度。'],
+    hero: vid('p3-final.jpg','840/473'),
+    grid:[ ['1fr 1fr', im('p3-a.jpg'), vid('p3-b.jpg')], ['1fr 1fr', vid('p3-c.jpg'), vid('p3-d.jpg')] ] },
+  { key:'fpa', title:'FPA 2023', head:'b',
+    text:['這是一支與其他藝術家共同創作的作品，我主要負責花朵生成與煙霧模擬兩個部分。',
+          '第一部分是花朵生成，這是我自己提出的創作題材，因為一直想嘗試有機生物的設計。大自然有一定的數學規律，同時也存在許多不規則的變化，因此我透過程序化建模搭配隨機參數，讓花朵在一定的規律下產生不同的形態。這個過程也讓我學會如何在多種形態變化下進行物理模擬，以及處理不同模擬之間的交互作用。',
+          '第二部分是煙霧模擬，這是我第一次嘗試煙霧模擬，也藉由這次經驗學會如何在維持煙霧質感的同時優化模擬效能，例如縮小模擬區域、先進行低解析度模擬，再透過解析度增強補足煙霧細節，以減少運算時間與資源消耗。'],
+    hero: vid('p4-final.jpg','840/473'),
+    grid:[ ['1fr 1fr', {fill:im('p4-tall.jpg','auto')}, {stack:[vid('p4-r1.jpg'), im('p4-r2.jpg'), vid('p4-r3.jpg')]}],
+           ['1fr 1fr', im('p4-a.jpg'), vid('p4-b.jpg')], ['1fr 1fr', im('p4-c.jpg'), vid('p4-d.jpg')],
+           ['2fr 1fr 1fr', vid('p4-e.jpg'), im('p4-n1.jpg','346.5/392.06'), im('p4-n2.jpg','346.5/392.06')] ] },
+  { key:'xstep', title:'Xstep Pro', head:'b',
+    text:['主要負責雲霧特效、像素特效及泡棉特效的製作。',
+          '由於客戶希望透過泡棉材質呈現鞋底的柔軟與彈性，我嘗試了多種視覺呈現方式，讓泡棉的動態表現更貼近鞋底實際的延展性與回彈效果。',
+          '在技術層面上，為了將雲霧轉換為 3D 像素，我將涉及複雜體積計算的 VDB 轉換為 Polygon，再透過 Scatter 進行點位分布與像素模型配置。初期採用整體散布的方式，但由於算圖負擔過大，後續改為僅在表面進行 Scatter，並針對像素模型的尾端進行透明度處理，在維持視覺效果的同時，也大幅縮短了算圖時間。'],
+    hero: vid('p5-final.jpg','840/473'),
+    grid:[ ['1fr 1fr', im('p5-a.jpg','697/420.37'), im('p5-b.jpg','697/420.37')],
+           ['1fr 1fr', vid('p5-c.jpg'), im('p5-d.jpg')],
+           ['1fr 1fr', im('p5-e.jpg'), vid('p5-f.jpg')], ['1fr 1fr', vid('p5-g.jpg'), vid('p5-h.jpg')] ] },
 ];
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const M = (m, cls='') => `<div class="${cls}">${m.v
-  ? `<video class="media-el" src="${esc(m.v)}" poster="${esc(m.img)}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(m.alt)}"></video>`
-  : `<img class="media-el" src="${esc(m.img)}" alt="${esc(m.alt||'')}">`}</div>`;
-const intro = p => `<div class="l"><h1>${esc(p.title)}</h1><div class="txt">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div></div>`;
-const LAYOUTS = {
-  g1: (p, m) => `
-    <div class="top">${intro(p)}${M(m.cover,'sq')}</div>
-    <div class="g1">
-      <div class="r1">${M(m.rarity)}${M(m.cook)}</div>
-      <div class="r2">${M(m.lineup)}${M(m.elysium)}</div>
-    </div>`,
-  g2: (p, m) => `
-    <div class="g2">
-      <div class="hd">${intro(p)}<div class="vids">${M(m.v1,'v1')}${M(m.v2,'v2')}</div></div>
-      <div class="bot">${M(m.parts)}<div class="side">${M(m.eshell)}</div></div>
-    </div>`
-};
+const media = m => m.v
+  ? `<video class="media-el" src="${esc(m.v)}" poster="${esc(m.img)}" autoplay muted loop playsinline preload="metadata"></video>`
+  : `<img class="media-el" src="${esc(m.img)}" alt="" loading="lazy">`;
+const cell = (m, cls='') => `<div class="c ${cls}"${m.ar && m.ar!=='auto' ? ` style="aspect-ratio:${m.ar}"` : ''}>${media(m)}</div>`;
+const item = x => x.stack ? `<div class="stk">${x.stack.map(m=>cell(m)).join('')}</div>`
+                : x.fill ? cell(x.fill,'fill') : cell(x);
+const grid = rows => `<div class="mg">${rows.map(([cols,...xs]) =>
+  `<div class="gr" style="grid-template-columns:${cols}">${xs.map(item).join('')}</div>`).join('')}</div>`;
+const intro = p => `<div class="l"><h1>${esc(p.title)}</h1><div class="txt">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>${
+  p.stats ? `<div class="stats"><div>${p.stats.map(([k,v])=>`<div><b>${k}</b><strong>${esc(v)}</strong></div>`).join('')}</div></div>` : ''}</div>`;
 
 let cur = 0;
 function projectHTML(i){
   const p = PROJECTS[i], n = PROJECTS.length;
   const pad = k => String(k+1).padStart(2,'0');
-  return LAYOUTS[p.layout](p, p.media) + `
+  const body = p.head === 'a'
+    ? `<div class="ph a">${intro(p)}${cell(p.hero,'sq')}</div>${grid(p.grid)}`
+    : `<div class="pb"><div class="ph b">${intro(p)}${p.duo
+        ? `<div class="duo">${p.duo.map(m=>cell(m)).join('')}</div>` : cell(p.hero,'hero')}</div>${grid(p.grid)}</div>`;
+  return body + `
     <div class="pager">
-      <button data-step="-1"><span class="arr">←</span><span class="lbl">PREV<br>PROJ<span class="count">${pad((i-1+n)%n)} / ${pad(n-1)}</span></span></button>
-      <button data-step="1"><span class="arr">→</span><span class="lbl">NEXT<br>PROJ<span class="count">${pad((i+1)%n)} / ${pad(n-1)}</span></span></button>
+      <button data-step="-1" aria-label="Previous project"><span class="arr">←</span><span class="lbl"><span>PREV<br>PROJ</span><span>${pad((i-1+n)%n)} / ${pad(n-1)}</span></span></button>
+      <button data-step="1" aria-label="Next project"><span class="lbl"><span>NEXT<br>PROJ</span><span>${pad((i+1)%n)} / ${pad(n-1)}</span></span><span class="arr">→</span></button>
     </div>`;
 }
 function goProject(i){
