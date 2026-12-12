@@ -146,6 +146,9 @@ section.open .panel{visibility:visible;transition:none}
 .mg{padding-top:30px;display:flex;flex-direction:column;gap:4px}
 .gr{display:grid;gap:4px}
 .stk{display:flex;flex-direction:column;gap:4px}
+/* wrap: fixed-width tiles in a horizontal row that wraps (Figma: horizontal auto layout + wrap) */
+.wr{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
+.wr>.c{flex:none;max-width:100%}
 .c{position:relative;overflow:hidden;background:#000}
 .c.fill{height:100%}
 .media-el{display:block;width:100%;height:100%;object-fit:cover}
@@ -220,7 +223,7 @@ const PROJECTS = [
           '由於金漆與一般透明液體的視覺質感不同，除了模擬液體的黏稠度與流動變化，我也為流體模型建立 UV 資訊，讓材質能夠隨著液體動態產生變化，使金漆的質感更加真實。',
           '比較特別的部分是金漆的擴散與包覆效果。為了讓液體包覆與後續包裝紙飄散的動畫自然銜接，我使用扭曲 UV 貼圖的方式模擬液體覆蓋的過程。這個方法不僅節省了模擬運算時間，也提高了對液體流動速度、形態與視覺張力的控制度。'],
     hero: vid('p3-final.jpg','840/473'),
-    grid:[ ['1fr 1fr', im('p3-a.jpg'), vid('p3-b.jpg')], ['1fr 1fr', vid('p3-c.jpg'), vid('p3-d.jpg')] ] },
+    grid:[ {wrap:697, items:[im('p3-a.jpg'), vid('p3-b.jpg'), vid('p3-c.jpg'), vid('p3-d.jpg')]} ] },
   { key:'fpa', title:'FPA 2023', head:'b',
     text:['這是一支與其他藝術家共同創作的作品，我主要負責花朵生成與煙霧模擬兩個部分。',
           '第一部分是花朵生成，這是我自己提出的創作題材，因為一直想嘗試有機生物的設計。大自然有一定的數學規律，同時也存在許多不規則的變化，因此我透過程序化建模搭配隨機參數，讓花朵在一定的規律下產生不同的形態。這個過程也讓我學會如何在多種形態變化下進行物理模擬，以及處理不同模擬之間的交互作用。',
@@ -243,11 +246,15 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const media = m => m.v
   ? `<video class="media-el" src="${esc(m.v)}" poster="${esc(m.img)}" autoplay muted loop playsinline preload="metadata"></video>`
   : `<img class="media-el" src="${esc(m.img)}" alt="" loading="lazy">`;
-const cell = (m, cls='') => `<div class="c ${cls}"${m.ar && m.ar!=='auto' ? ` style="aspect-ratio:${m.ar}"` : ''}>${media(m)}</div>`;
+const cell = (m, cls='', w) => {
+  const st = [w ? `width:${w}px` : '', m.ar && m.ar!=='auto' ? `aspect-ratio:${m.ar}` : ''].filter(Boolean).join(';');
+  return `<div class="c ${cls}"${st ? ` style="${st}"` : ''}>${media(m)}</div>`;
+};
 const item = x => x.stack ? `<div class="stk">${x.stack.map(m=>cell(m)).join('')}</div>`
                 : x.fill ? cell(x.fill,'fill') : cell(x);
-const grid = rows => `<div class="mg">${rows.map(([cols,...xs]) =>
-  `<div class="gr" style="grid-template-columns:${cols}">${xs.map(item).join('')}</div>`).join('')}</div>`;
+const grid = rows => `<div class="mg">${rows.map(r => r.wrap
+  ? `<div class="wr">${r.items.map(m => cell(m, '', r.wrap)).join('')}</div>`
+  : (([cols,...xs]) => `<div class="gr" style="grid-template-columns:${cols}">${xs.map(item).join('')}</div>`)(r)).join('')}</div>`;
 const intro = p => `<div class="l"><h1>${esc(p.title)}</h1><div class="txt">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>${
   p.stats ? `<div class="stats"><div>${p.stats.map(([k,v])=>`<div><b>${k}</b><strong>${esc(v)}</strong></div>`).join('')}</div></div>` : ''}</div>`;
 
