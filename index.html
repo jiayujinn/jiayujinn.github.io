@@ -331,10 +331,26 @@ function projectHTML(i){
       <button data-step="1" aria-label="Next project"><span class="lbl"><span>NEXT<br>PROJ</span><span>${pad((i+1)%n)} / ${pad(n-1)}</span></span><span class="arr">→</span></button>
     </div>`;
 }
+/* remember where each project was scrolled to */
+const pos = {};
+{
+  const wp = document.getElementById('work-panel');
+  wp.addEventListener('scroll', () => {
+    if (document.getElementById('s-work').classList.contains('open') && !anim.length) pos[cur] = wp.scrollTop;
+  }, {passive:true});
+  /* swipe left / right to change project (touch screens) */
+  let sx = 0, sy = 0, st = 0;
+  wp.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, {passive:true});
+  wp.addEventListener('touchend', e => {
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - st < 800 && !anim.length)
+      goProject(cur + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+}
 function goProject(i){
   dir = i > cur ? 1 : -1;
   const k = (i + PROJECTS.length) % PROJECTS.length;
-  location.hash = k ? `work-${k+1}` : 'work';
+  location.hash = `work-${k+1}`;
 }
 document.getElementById('proj').addEventListener('click', e => {
   const b = e.target.closest('[data-step]'); if (b) goProject(cur + +b.dataset.step);
@@ -364,21 +380,22 @@ function slideTo(i, d){
   anim.forEach(a => a.finish());
   const old = pj.lastElementChild, nu = document.createElement('div');
   nu.className = 'pg'; nu.innerHTML = projectHTML(i); watchVideos(nu);
-  nu.style.cssText = `position:absolute;left:0;width:100%;top:${wp.scrollTop}px`;
+  const target = pos[i] || 0;
+  nu.style.cssText = `position:absolute;left:0;width:100%;top:${wp.scrollTop - target}px`;
   pj.append(nu);
   const o = {duration:450, easing:'cubic-bezier(.55,0,.15,1)'};
   anim = [
     old.animate([{transform:'translateX(0)'},{transform:`translateX(${-d*100}%)`}], o),
     nu.animate([{transform:`translateX(${d*100}%)`},{transform:'translateX(0)'}], o)
   ];
-  anim[1].onfinish = () => { old.remove(); nu.style.cssText = ''; wp.scrollTop = 0; anim = []; };
+  anim[1].onfinish = () => { old.remove(); nu.style.cssText = ''; wp.scrollTop = target; anim = []; };
 }
 function route(){
   const h = location.hash.slice(1);
   const m = h.match(/^work-(\d+)$/);
   const key = m ? 'work' : (['about','work','contact'].includes(h) ? h : '');
   if (key === 'work'){
-    const i = m ? Math.min(Math.max(+m[1]-1,0),PROJECTS.length-1) : 0;
+    const i = m ? Math.min(Math.max(+m[1]-1,0),PROJECTS.length-1) : cur;
     const wp = document.getElementById('work-panel'), pj = document.getElementById('proj');
     const switching = document.getElementById('s-work').classList.contains('open') && i !== cur;
     if (switching){
@@ -386,7 +403,8 @@ function route(){
       cur = i; slideTo(i, d);
     } else {
       if (i !== cur || !pj.innerHTML){ cur = i; renderProject(i); }
-      wp.scrollTop = 0;
+      const y = pos[i] || 0;
+      requestAnimationFrame(() => { wp.scrollTop = y; });
     }
     dir = 0;
   }
