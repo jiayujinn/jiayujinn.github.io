@@ -179,6 +179,12 @@ section.open .panel{visibility:visible;transition:none}
 .c.fade .fs{opacity:0;transition:opacity .8s}
 @media (hover:hover){.c.vid:hover .fs,.fs:focus-visible{opacity:1;pointer-events:auto}}
 /* fullscreen viewer: double-click / double-tap to zoom, drag to move, pinch or wheel to zoom */
+/* pull to refresh (touch screens) */
+#ptr{position:fixed;left:50%;top:0;width:26px;height:26px;margin-left:-13px;z-index:40;opacity:0;pointer-events:none;color:#000}
+body.home #ptr{color:#fff}
+#ptr svg{width:100%;height:100%;display:block}
+#ptr.spin svg{animation:ptrspin .7s linear infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
 #lb{position:fixed;inset:0;z-index:50;background:#000;display:none;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .25s}
 #lb.on{display:block}#lb.vis{opacity:1}
 #lb.pic{background:rgba(0,0,0,.85)}
@@ -278,6 +284,7 @@ section.open .panel{visibility:visible;transition:none}
   </section>
 </div>
 
+<div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg></div>
 <div id="lb" role="dialog" aria-label="Viewer"><video muted loop playsinline></video><img alt="" draggable="false"><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5"><path d="M2 2l14 14M16 2L2 16"/></svg></button></div>
 <script>
 {
@@ -388,6 +395,58 @@ const pos = {};
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - st < 800 && !anim.length)
       goProject(cur + (dx < 0 ? 1 : -1));
   }, {passive:true});
+}
+/* pull to refresh: home pulls the whole frame down, other pages pull only the open panel's content */
+{
+  const ptr = document.getElementById('ptr'), icon = ptr.firstElementChild, TH = 64, MAX = 110;
+  let s = null;
+  const pick = e => {
+    if (lb.classList.contains('on')) return null;
+    if (document.body.classList.contains('home')) return {el: document.getElementById('frame'), home: true};
+    const p = e.target.closest && e.target.closest('section.open .panel');
+    return p && p.scrollTop <= 0 ? {el: p, home: false} : null;
+  };
+  const paint = d => {
+    s.el.style.transform = d ? `translateY(${d}px)` : '';
+    const top = s.home ? (s.top + d) / 2 - 13 : s.top + d / 2 - 13;
+    ptr.style.top = top + 'px';
+    ptr.style.opacity = Math.min(1, d / TH);
+    icon.style.transform = `rotate(${d / TH * 300}deg)`;
+  };
+  addEventListener('touchstart', e => {
+    s = null; if (e.touches.length !== 1) return;
+    const t = pick(e); if (!t) return;
+    const T = e.touches[0];
+    s = {...t, x: T.clientX, y: T.clientY, d: 0, on: false, top: t.el.getBoundingClientRect().top};
+    s.el.style.transition = ''; ptr.style.transition = '';
+  }, {passive: true});
+  addEventListener('touchmove', e => {
+    if (!s) return;
+    if (e.touches.length !== 1) { end(); return; }
+    const T = e.touches[0], dx = T.clientX - s.x, dy = T.clientY - s.y;
+    if (!s.on) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (dy <= Math.abs(dx) * 1.2 || (!s.home && s.el.scrollTop > 0)) { s = null; return; }
+      s.on = true; s.y = T.clientY;
+    }
+    e.preventDefault();
+    s.d = Math.min(MAX, Math.max(0, T.clientY - s.y) * 0.5);
+    paint(s.d);
+  }, {passive: false});
+  const end = () => {
+    if (!s || !s.on) { s = null; return; }
+    const c = s; s = null;
+    c.el.style.transition = 'transform .25s var(--ease)';
+    if (c.d >= TH) {
+      c.el.style.transform = `translateY(${TH}px)`;
+      ptr.classList.add('spin'); icon.style.transform = '';
+      setTimeout(() => location.reload(), 250);
+    } else {
+      c.el.style.transform = ''; ptr.style.transition = 'opacity .2s'; ptr.style.opacity = 0;
+      setTimeout(() => { c.el.style.transition = ''; }, 260);
+    }
+  };
+  addEventListener('touchend', end); addEventListener('touchcancel', end);
 }
 /* fullscreen: button opens the tile's video full screen (iPhone uses its own player) */
 {
