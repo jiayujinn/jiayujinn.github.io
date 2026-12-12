@@ -266,7 +266,7 @@ const PROJECTS = [
           '我主要負責 3D 資產遊戲化，以及與 Unity 工程師共同開發自動化兌換系統。針對原始模型面數過高、破面及結構不完整等問題，與外部 3D 工作室協作進行修整，並制定模型面數、比例及骨架綁定規範。',
           '當玩家在官網連接錢包並發出兌換請求後，本機的 Unity 程式會自動提取對應物件、完成角色組裝並輸出 VRM 檔案，接續自動上鏈流程，玩家約在 3–5 分鐘內即可取得新角色。',
           '玩家也可以在官網透過開源 Mocap 動作預覽角色的動態表現。後續我們也在 ASUS 的元宇宙平台舉辦線上聚會，讓玩家實際使用角色進行社交互動。'],
-    duo:[vid('p2-v1.jpg','1','Work%20-%20Elysium%20System%20Gen%202/video.mp4'), vid('p2-v2.jpg','1','Work%20-%20Elysium%20System%20Gen%202/%E9%8C%84%E8%A3%BD%E5%85%A7%E5%AE%B9%202026-12-12%20015007.mp4')],
+    duo:[vid('p2-v1.jpg','1','Work%20-%20Elysium%20System%20Gen%202/video.mp4'), {...vid('p2-v2.jpg','1','Work%20-%20Elysium%20System%20Gen%202/%E9%8C%84%E8%A3%BD%E5%85%A7%E5%AE%B9%202026-12-12%20015007.mp4'), shift:0.103}],
     grid:[ ['387.5fr 615fr 387.5fr', {stack:[{...im('p2-eshell.jpg','auto'), grow:1, mar:'387.5/303.13'}, im('p2-mech.jpg','387.5/306.4')]},
             im('p2-colors.jpg','615/613.53'), im('p2-parts.jpg','387.5/613.53')] ] },
   { key:'rivon', title:'Rivon', head:'b', gap:4,
@@ -297,7 +297,7 @@ const PROJECTS = [
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const media = m => m.v
-  ? `<video class="media-el lazyv" src="${esc(m.v)}" poster="${esc(m.img)}" muted loop playsinline preload="none"></video>`
+  ? `<video class="media-el lazyv" src="${esc(m.v)}" poster="${esc(m.img)}"${m.shift ? ` data-shift="${m.shift}"` : ''} muted loop playsinline preload="none"></video>`
   : `<img class="media-el" src="${esc(m.img)}" alt="" loading="lazy">`;
 const cell = (m, cls='', w) => {
   const st = [w ? `width:${w}px` : '', m.ar && m.ar!=='auto' ? `--ar:${m.ar}` : '', m.mar ? `--mar:${m.mar}` : '', m.o ? `--o:${m.o}` : ''].filter(Boolean).join(';');
@@ -344,7 +344,15 @@ const vio = new IntersectionObserver(es => es.forEach(e => {
   const v = e.target;
   if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
 }), { threshold: 0.15 });
-const watchVideos = root => root.querySelectorAll('video.lazyv').forEach(v => vio.observe(v));
+/* data-shift: move the visible square to the right by this share of its width (crop like Figma) */
+const applyShift = v => {
+  const r = v.videoWidth / v.videoHeight, k = +v.dataset.shift;
+  if (r > 1) v.style.objectPosition = `${Math.min(100, (0.5 + k / (r - 1)) * 100)}% 50%`;
+};
+const watchVideos = root => root.querySelectorAll('video.lazyv').forEach(v => {
+  if (v.dataset.shift) v.addEventListener('loadedmetadata', () => applyShift(v));
+  vio.observe(v);
+});
 function renderProject(i){ const pj = document.getElementById('proj'); pj.innerHTML = `<div class="pg">${projectHTML(i)}</div>`; watchVideos(pj); }
 /* slide old project out and new one in, sideways */
 function slideTo(i, d){
