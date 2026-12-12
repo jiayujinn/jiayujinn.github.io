@@ -226,7 +226,7 @@ body.home #ptr{color:#fff}
   #frame{margin:15px;height:calc(100% - 30px);height:calc(100dvh - 30px)}
   nav{height:50px}
   nav .links{display:none}
-  nav .logo{padding:0 20px}
+  nav .logo{padding:0 20px;flex:1}
   section{flex-basis:51px}
   .row{height:50px;padding:0 20px;font-size:16px}
   .row span{width:50%}
@@ -641,8 +641,12 @@ function route(){
   document.querySelectorAll('nav .links a').forEach(a => a.classList.toggle('on', a.dataset.k === key));
 }
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
-  const k = b.dataset.go;
-  location.hash = document.getElementById('s-'+k).classList.contains('open') ? '' : k;
+  const k = b.dataset.go, sec = document.getElementById('s-'+k), pn = sec.querySelector('.panel');
+  /* phone: tapping the open section's title first scrolls its content back to the top */
+  if (sec.classList.contains('open') && matchMedia('(max-width:600px)').matches && pn.scrollTop > 0) {
+    pn.scrollTo({top: 0, behavior: 'smooth'}); return;
+  }
+  location.hash = sec.classList.contains('open') ? '' : k;
 }));
 addEventListener('hashchange', route);
 addEventListener('keydown', e => {
