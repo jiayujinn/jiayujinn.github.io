@@ -231,6 +231,13 @@ section.open .panel{visibility:visible;transition:none}
   .mail span{display:block}
 }
 @media (min-width:601px){br.mb{display:none}}
+/* desktop home only: menu + logo one weight lighter (trial) */
+@media (min-width:601px){
+  body.home nav .logo{font-weight:400}
+  body.home nav .links a{font-weight:300}
+  body.home .row span:first-child{font-weight:200}
+  body.home .row span:last-child{font-weight:300}
+}
 </style>
       <div class="copied" id="copied" role="status" aria-live="polite">COPIED</div>
       <button class="mail" id="mail" type="button" aria-label="Copy email address jiayujinn@gmail.com"><span>JIAYU</span><span>JINN</span><span>@GM</span><span>AIL.</span><span>COM</span></button>
