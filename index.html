@@ -531,13 +531,12 @@ const pos = {};
       openViewer(tile.querySelector('video'));
       return;
     }
-    if (tile && !touch.matches) {              // computer: click toggles pause / play
+    if (tile) {                                // click / tap toggles pause and play
       const v = tile.querySelector('video');
       if (tile.classList.contains('paused')) { tile.classList.remove('paused'); v.play().catch(() => {}); }
       else { tile.classList.add('paused'); v.pause(); }
-      return;
     }
-    if (tile && touch.matches) {               // tap a video: show the button, then fade it out
+    if (tile && touch.matches) {               // phone: also show the fullscreen button, then fade it out
       proj.querySelectorAll('.c.show').forEach(c => c !== tile && c.classList.remove('show','fade'));
       tile.classList.remove('fade'); tile.classList.add('show');
       clearTimeout(hideT);
