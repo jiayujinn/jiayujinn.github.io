@@ -204,6 +204,11 @@ section.open .panel{visibility:visible;transition:none}
 .c.show .fs{opacity:1;pointer-events:auto;transition:opacity .15s}
 .c.fade .fs{opacity:0;transition:opacity .8s}
 @media (hover:hover){.c.vid:hover .fs,.fs:focus-visible{opacity:1;pointer-events:auto}}
+/* desktop: click a video to pause it; a play sign sits in the middle until it plays again */
+@media (hover:hover){.c.vid{cursor:pointer}}
+.pp{position:absolute;left:50%;top:50%;z-index:1;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.pp svg{width:22px;height:22px;margin-left:4px;display:block}
+.c.paused .pp{opacity:1}
 /* fullscreen viewer: double-click / double-tap to zoom, drag to move, pinch or wheel to zoom */
 /* pull to refresh (touch screens) */
 #ptr{position:fixed;left:50%;top:0;width:26px;height:26px;margin-left:-13px;z-index:40;opacity:0;pointer-events:none;color:#000}
@@ -406,7 +411,8 @@ const media = m => m.v
 const cell = (m, cls='', w) => {
   const st = [w ? `width:${w}px` : '', m.ar && m.ar!=='auto' ? `--ar:${m.ar}` : '', m.mar ? `--mar:${m.mar}` : '', m.o ? `--o:${m.o}` : ''].filter(Boolean).join(';');
   const fs = m.v ? `<button class="fs" type="button" aria-label="Play fullscreen"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6V1h5M12 1h5v5M17 12v5h-5M6 17H1v-5"/></svg></button>` : '';
-  return `<div class="c ${cls}${m.v ? ' vid' : ''}${m.desk ? ' desk' : ''}"${st ? ` style="${st}"` : ''}>${media(m)}${fs}</div>`;
+  const pp = m.v ? `<span class="pp" aria-hidden="true"><svg viewBox="0 0 22 22" fill="#fff"><path d="M3 1.5v19L20 11z"/></svg></span>` : '';
+  return `<div class="c ${cls}${m.v ? ' vid' : ''}${m.desk ? ' desk' : ''}"${st ? ` style="${st}"` : ''}>${media(m)}${pp}${fs}</div>`;
 };
 const item = x => x.stack ? `<div class="stk"${x.gap ? ` style="gap:${x.gap}px"` : ''}>${x.stack.map(item).join('')}</div>`
   : x.row ? `<div class="gr nest" style="grid-template-columns:${x.row}">${x.items.map(item).join('')}</div>`
@@ -523,6 +529,12 @@ const pos = {};
     const btn = e.target.closest('.fs'), tile = e.target.closest('.c.vid');
     if (btn) {
       openViewer(tile.querySelector('video'));
+      return;
+    }
+    if (tile && !touch.matches) {              // computer: click toggles pause / play
+      const v = tile.querySelector('video');
+      if (tile.classList.contains('paused')) { tile.classList.remove('paused'); v.play().catch(() => {}); }
+      else { tile.classList.add('paused'); v.pause(); }
       return;
     }
     if (tile && touch.matches) {               // tap a video: show the button, then fade it out
@@ -647,7 +659,7 @@ let diffT, first = true, dir = 0, anim = [];
 /* project videos only load and play while they are on screen (saves data on phones) */
 const vio = new IntersectionObserver(es => es.forEach(e => {
   const v = e.target;
-  if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+  if (e.isIntersecting) { if (!v.closest('.paused')) v.play().catch(() => {}); } else { v.pause(); }
 }), { threshold: 0.15 });
 /* data-shift: move the visible square to the right by this share of its width (crop like Figma) */
 const applyShift = v => {
