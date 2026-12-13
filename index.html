@@ -228,6 +228,9 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 .c.fill{height:100%}
 /* media overfill the tile by 1px on each side so sub-pixel rounding never shows the tile's black background */
 .media-el{display:block;position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);max-width:none;object-fit:cover}
+/* the still frame stays on top until the video has really drawn its first picture (no black flash) */
+.pst{pointer-events:none;transition:opacity .25s}
+.c.live .pst{opacity:0}
 /* pager */
 .pager{display:grid;grid-template-columns:1fr 1fr;padding:30px 0}
 .pager button{display:flex;align-items:center;gap:10px}
@@ -406,7 +409,7 @@ const PROJECTS = [
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const media = m => m.v
-  ? `<video class="media-el lazyv" src="${esc(m.v)}" poster="${esc(m.img)}"${m.shift ? ` data-shift="${m.shift}"` : ''} muted loop playsinline preload="none"></video>`
+  ? `<video class="media-el lazyv" src="${esc(m.v)}" poster="${esc(m.img)}"${m.shift ? ` data-shift="${m.shift}"` : ''} muted loop playsinline preload="none"></video><img class="media-el pst" src="${esc(m.img)}" alt="">`
   : `<img class="media-el" src="${esc(m.img)}" alt="" loading="lazy"${m.pos ? ` style="object-position:${m.pos}"` : ''}>`;
 const cell = (m, cls='', w) => {
   const st = [w ? `width:${w}px` : '', m.ar && m.ar!=='auto' ? `--ar:${m.ar}` : '', m.mar ? `--mar:${m.mar}` : '', m.o ? `--o:${m.o}` : ''].filter(Boolean).join(';');
@@ -667,6 +670,11 @@ const applyShift = v => {
 };
 const watchVideos = root => root.querySelectorAll('video.lazyv').forEach(v => {
   if (v.dataset.shift) v.addEventListener('loadedmetadata', () => applyShift(v));
+  const reveal = () => v.parentElement.classList.add('live');
+  v.addEventListener('playing', () => {
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(reveal);
+    else { const t = () => v.currentTime > 0 ? reveal() : requestAnimationFrame(t); t(); }
+  }, {once: true});
   vio.observe(v);
 });
 function renderProject(i){ const pj = document.getElementById('proj'); pj.innerHTML = `<div class="pg">${projectHTML(i)}</div>`; watchVideos(pj); }
