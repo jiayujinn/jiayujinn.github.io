@@ -193,7 +193,7 @@ section.open .panel{visibility:visible;transition:none}
 /* every tile in a row fills the row height and the last tile of a stack fills the column,
    so rounding never leaves a 1-2px gap under a picture */
 .gr{align-items:start}
-.gr>*{min-height:100%}
+.gr>*{min-height:100%;justify-self:stretch;min-width:0}
 .stk>.c:last-child{flex-grow:1}
 /* wrap: fixed-width tiles in a horizontal row that wraps (Figma: horizontal auto layout + wrap) */
 .wr{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
@@ -467,8 +467,11 @@ const pos = {};
   const pick = e => {
     if (lb.classList.contains('on')) return null;
     if (document.body.classList.contains('home')) return {el: document.getElementById('frame'), home: true};
-    const p = e.target.closest && e.target.closest('section.open .panel');
-    return p && p.scrollTop <= 0 ? {el: p, home: false} : null;
+    const p = e.target.closest && e.target.closest('section.open .panel'); if (!p) return null;
+    const atTop = p.scrollTop <= 0;
+    // ABOUT only: at the very bottom, pushing further up opens WORK
+    const atBottom = !!p.closest('#s-about') && p.scrollTop + p.clientHeight >= p.scrollHeight - 2;
+    return atTop || atBottom ? {el: p, home: false, atTop, atBottom} : null;
   };
   const selecting = () => { const g = getSelection(); return g && !g.isCollapsed && String(g).length > 0; };
   const paint = d => {
@@ -493,9 +496,9 @@ const pos = {};
     if (!s.on) {
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
       if (Date.now() - s.t0 > 350 || selecting()) { s = null; return; }   // long press = selecting text, leave it alone
-      if (s.home && -dy > Math.abs(dx) * 1.2) { s.up = true; return; }   // home: swipe up opens ABOUT (on release)
+      if ((s.home || s.atBottom) && -dy > Math.abs(dx) * 1.2) { s.up = true; return; }   // home: swipe up opens ABOUT; ABOUT bottom: opens WORK (on release)
       if (s.up) return;
-      if (dy <= Math.abs(dx) * 1.2 || (!s.home && s.el.scrollTop > 0)) { s = null; return; }
+      if (dy <= Math.abs(dx) * 1.2 || (!s.home && (!s.atTop || s.el.scrollTop > 0))) { s = null; return; }
       s.on = true; s.y = T.clientY;
     }
     if (selecting()) { s.el.style.transform = ''; ptr.style.opacity = 0; s = null; return; }
@@ -506,7 +509,7 @@ const pos = {};
   const end = e => {
     if (s && s.up && !s.on) {
       const T = e && e.changedTouches && e.changedTouches[0];
-      if (T && s.y - T.clientY > 50) location.hash = 'about';
+      if (T && s.y - T.clientY > (s.home ? 50 : 70)) location.hash = s.home ? 'about' : 'work';
       s = null; return;
     }
     if (!s || !s.on) { s = null; return; }
@@ -727,11 +730,16 @@ function route(){
 }
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
   const k = b.dataset.go, sec = document.getElementById('s-'+k), pn = sec.querySelector('.panel');
-  /* phone: tapping the open section's title first scrolls its content back to the top */
-  if (sec.classList.contains('open') && matchMedia('(max-width:600px)').matches && pn.scrollTop > 0) {
+  /* tapping / clicking the open section's title first scrolls its content back to the top */
+  if (sec.classList.contains('open') && pn.scrollTop > 0) {
     pn.scrollTo({top: 0, behavior: 'smooth'}); return;
   }
   location.hash = sec.classList.contains('open') ? '' : k;
+}));
+/* top bar links: clicking the section that is already open scrolls it back to the top */
+document.querySelectorAll('nav .links a').forEach(a => a.addEventListener('click', e => {
+  const sec = document.getElementById('s-' + a.dataset.k), pn = sec && sec.querySelector('.panel');
+  if (sec && sec.classList.contains('open') && pn.scrollTop > 0) { e.preventDefault(); pn.scrollTo({top: 0, behavior: 'smooth'}); }
 }));
 addEventListener('hashchange', route);
 addEventListener('keydown', e => {
