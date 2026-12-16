@@ -84,7 +84,6 @@ section.open{flex-grow:1}
 .cnt{position:absolute;top:0;right:var(--pad);height:50px;display:flex;align-items:center;font:400 12px/1 var(--mono);visibility:hidden}
 .cnt button{height:100%;padding:0 8px;font:inherit}
 .cnt button:last-child{padding-right:0}
-.cnt button:hover{text-decoration:underline;text-underline-offset:3px}
 #s-work.open .cnt{visibility:visible}
 .cats button{border:var(--line);padding:5px 10px;font:400 12px/20px var(--mono);white-space:nowrap}
 .cats button:hover,.cats button.on{background:var(--ink);color:#fff}
@@ -249,7 +248,7 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 .pager{display:grid;grid-template-columns:1fr 1fr;padding:30px 0}
 .pager button{display:flex;align-items:center;gap:10px}
 .pager button:last-child{justify-content:flex-end}
-.pager .arr{font-weight:200;font-size:96px;line-height:60px;transition:transform .25s;position:relative;top:-14px}
+.pager .arr{display:block;flex:none;width:36px;height:31px;transition:transform .25s}
 .pager .lbl{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
 .pager .lbl span:first-child{font-weight:500;font-size:20px;line-height:17.5px;text-align:right}
 .pager button:first-child:hover .arr{transform:translateX(-8px)}.pager button:last-child:hover .arr{transform:translateX(8px)}
@@ -322,7 +321,6 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   .steps+.pager{border-top:0}
   .pager{padding:30px 0;gap:8px}
   .pager button{gap:6px}
-  .pager .arr{font-size:60px;line-height:40px;top:-8px}
   /* contact: stacked email */
   .mail{font-size:min(120px,28vw,calc((100dvh - 250px) / 4.1));line-height:.79;letter-spacing:-.05em;text-align:left;white-space:normal;padding:0}
   .mail span{display:block}
@@ -460,8 +458,8 @@ function projectHTML(i){
     + (p.steps ? steps(p.steps) : `<h2 class="tbar">WORK IN PROGRESS</h2>${grid(p.grid, p.mt)}`);
   return body + `
     <div class="pager">
-      <button data-step="-1" aria-label="Previous project"><span class="arr">←</span><span class="lbl"><span>PREV<br>PROJ</span></span></button>
-      <button data-step="1" aria-label="Next project"><span class="lbl"><span>NEXT<br>PROJ</span></span><span class="arr">→</span></button>
+      <button data-step="-1" aria-label="Previous project"><svg class="arr" viewBox="0 0 37 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M37 16H1M17 .5 1 16l16 15.5"/></svg><span class="lbl"><span>PREV<br>PROJ</span></span></button>
+      <button data-step="1" aria-label="Next project"><span class="lbl"><span>NEXT<br>PROJ</span></span><svg class="arr" viewBox="0 0 37 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 16h36M20 .5 36 16 20 31.5"/></svg></button>
     </div>`;
 }
 /* remember where each project was scrolled to */
