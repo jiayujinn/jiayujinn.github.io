@@ -372,7 +372,7 @@ const vid = (img, ar='16/9', v='') => im(img, ar, v ? (v.startsWith('assets/') ?
 /* pipeline step: {n, t:'標題', d:'說明', m:[['數字','單位'],...], sq:{...媒體, bg:'方框底色', cov:true=填滿方框}} */
 const step = (t, d, m, sq) => ({t, d, m, sq});
 const PROJECTS = [
-  { key:'gen1', cat:'tech', title:'Elysium System Gen 1', head:'a',
+  { key:'gen1', slug:'elysium-gen1', cat:'tech', title:'Elysium System Gen 1', head:'a',
     text:['依稀有度規則，將 20 多位 3D 藝術家製作的模型自動組裝成 10,000 組不重複的角色，並批次輸出全身與半身算圖。本專案為 NFT 角色發行計畫。',
           '將模型統整、分類後，依照稀有度規則生成 10,000 組搭配參數並匯出 CSV。在 Houdini 中完成模型、材質、燈光及攝影機設定，透過 Switch 節點讀取 CSV 參數進行角色自動化組裝，最後使用 PDG 建立批次算圖流程。',
           '專案初期為了保留藝術家的創作自由度，未設定各物件的 Bounding Box 規範，導致後期出現大量穿模問題。考量模型完整性與算圖品質，最終採用逐一檢查並手動排除不相容組合的方式處理。',
@@ -384,7 +384,7 @@ const PROJECTS = [
       step('參數生成','與 Python 工程師協作，依我設定的稀有度規則生成 10,000 組搭配參數（CSV）；再在 Houdini 以 Switch 節點讀取參數並自動組裝角色。',[['10,000','Rows']], {...im('p1-s3.jpg','1'), cov:true, bg:'#fff'}),
       step('PDG 批次算圖','統一材質、燈光與攝影機設定，以 PDG 建立批次算圖流程。',[['PDG','Batch']], {...im('p1-s4.jpg','1'), cov:true, bg:'#0c0c0a'}),
       step('品管與輸出','排除穿模組合，輸出每個角色的全身與半身照。',[['20,000','Images']], {...vid('p1-elysium.jpg','600/298','assets/v/gen1-elysium.mp4'), bg:'#0c0c0a'}) ] },
-  { key:'gen2', cat:'tech', title:'Elysium System Gen 2', head:'b',
+  { key:'gen2', slug:'elysium-gen2', cat:'tech', title:'Elysium System Gen 2', head:'b',
     text:['延續第一階段的 NFT 專案，第二階段的目標是讓玩家透過官網兌換 Gen 1 角色，取得全新的 VRM 機器人模型，並在元宇宙中使用獨一無二的角色與他人互動。',
           '我主要負責 3D 資產遊戲化，以及與 Unity 工程師共同開發自動化兌換系統。針對原始模型面數過高、破面及結構不完整等問題，與外部 3D 工作室協作進行修整，並制定模型面數、比例及骨架綁定規範。',
           '當玩家在官網連接錢包並發出兌換請求後，本機的 Unity 程式會自動提取對應物件、完成角色組裝並輸出 VRM 檔案，接續自動上鏈流程，玩家約在 3–5 分鐘內即可取得新角色。',
@@ -396,7 +396,7 @@ const PROJECTS = [
       step('參數規則設定','設計新的參數規則，讓每個 Gen 1 角色都對應到一組機器人參數。',[['3','Races'],['5','Parts']], {...im('p2-s3.jpg','740/555'), bg:'#fff'}),
       step('模型自動重組','與 Unity 工程師協作：玩家兌換後，Unity 程式依對應參數自動提取部件、組裝機器人，並輸出 VRM。',[['VRM','Output']], {...im('p2-colors.jpg','1'), cov:true, bg:'#fff'}),
       step('交付','大約 3-5 分鐘，玩家就能拿到專屬的機器人 VRM 模型。',[['3-5','Mins']], {...im('p2-eshell.jpg','600/420'), bg:'#0c0c0a'}) ] },
-  { key:'fpa', cat:'anim', title:'FPA 2023', head:'w', gap:4,
+  { key:'fpa', slug:'fpa2023', cat:'anim', title:'FPA 2023', head:'w', gap:4,
     text:['這是一支與其他藝術家共同創作的作品，我負責花朵生成與煙霧模擬。',
           '花朵生成是我提出的題材，透過觀察植物生長的數學規律，例如花瓣排列角度與分枝結構，再加上受控的隨機參數，建立能生成多種形態花朵的程序化模型，並處理不同形態之間的物理模擬交互作用。',
           '煙霧模擬方面，我透過縮小模擬區域、先以低解析度模擬再提升細節的方式，在維持煙霧質感的同時減少運算時間與資源消耗。'],
@@ -406,7 +406,7 @@ const PROJECTS = [
             {stack:[vid('p4-r1.jpg','16/9','assets/v/fpa-c15-v01-smoke-v2.mp4'), im('p4-r2.jpg'), vid('p4-r3.jpg','16/9','assets/v/fpa-c14-c15-1108.mp4')]},
             {stack:[im('p4-a.jpg'), im('p4-c.jpg'), vid('p4-e.jpg','16/9','assets/v/fpa-plant2-v04.mp4')]},
             {stack:[vid('p4-b.jpg','16/9','assets/v/fpa-phacelia-v17.mp4'), vid('p4-d.jpg','16/9','assets/v/fpa-phacelia-v01.mp4'), {row:'1fr 1fr', items:[im('p4-n1.jpg','171.25/194.91'), im('p4-n2.jpg','171.25/194.91')]}]} ] ] },
-  { key:'xstep', cat:'anim', title:'Xstep Pro', head:'w', gap:4, mt:30,
+  { key:'xstep', slug:'xstep', cat:'anim', title:'Xstep Pro', head:'w', gap:4, mt:30,
     text:['我負責雲霧、像素與泡棉特效。',
           '客戶希望透過泡棉呈現鞋底的柔軟與彈性，我反覆調整模擬參數並嘗試多種呈現方式，讓動態表現貼近鞋底材料實際的延展與回彈特性。',
           '像素化雲霧方面，我將 VDB 體積轉為 Polygon，再以 Scatter 分布像素模型。初期整體散布造成算圖負擔過大，改為僅在表面散布並對像素尾端做透明度處理後，在維持視覺效果的同時大幅縮短了算圖時間。'],
@@ -414,7 +414,7 @@ const PROJECTS = [
     // o: 手機版的排列順序
     grid:[ ['repeat(4,minmax(0,1fr))', {...im('p5-a.jpg','346.5/208.98'),o:3}, {...im('p5-b.jpg','346.5/208.98'),o:4,mar:'358/209'}, {...vid('p5-c.jpg','16/9','assets/v/xstep-c12-v7.mp4'),o:2}, {...im('p5-d.jpg'),o:1}],
            ['repeat(4,minmax(0,1fr))', {...im('p5-e.jpg','346.5/196.59'),o:5}, {...vid('p5-g.jpg','346.5/196.59','assets/v/xstep-c05-v08.mp4'),o:7}, {...vid('p5-f.jpg','346.5/196.59','assets/v/xstep-c06-v06.mp4'),o:6}, {...vid('p5-h.jpg','346.5/196.59','assets/v/xstep-c07-v04-b.mp4'),o:8}] ] },
-  { key:'rivon', cat:'anim', title:'Rivon', head:'w', gap:4,
+  { key:'rivon', slug:'rivon', cat:'anim', title:'Rivon', head:'w', gap:4,
     text:['主要負責開頭的花朵動態、金漆流體模擬，以及最後包裝紙飄散的效果。',
           '由於金漆與一般透明液體的視覺質感不同，除了模擬液體的黏稠度與流動變化，我也為流體模型建立 UV 資訊，讓材質能夠隨著液體動態產生變化，使金漆的質感更加真實。',
           '比較特別的部分是金漆的擴散與包覆效果。為了讓液體包覆與後續包裝紙飄散的動畫自然銜接，我使用扭曲 UV 貼圖的方式模擬液體覆蓋的過程。這個方法不僅節省了模擬運算時間，也提高了對液體流動速度、形態與視覺張力的控制度。'],
@@ -422,6 +422,14 @@ const PROJECTS = [
     grid:[ ['repeat(4,minmax(0,1fr))', im('p3-a.jpg'), vid('p3-b.jpg','16/9','assets/v/rivon-flower-v11.mp4'), vid('p3-c.jpg','16/9','assets/v/rivon-c01-flower-v01.mp4'), vid('p3-d.jpg','16/9','assets/v/rivon-c03-peel-.mp4')] ] },
 ];
 
+/* project address: #work-<slug>. Old numbered links (#work-1 … #work-5) keep pointing at the projects they meant. */
+const LEGACY = ['elysium-gen1','elysium-gen2','fpa2023','xstep','rivon'];
+const hashOf = k => `work-${PROJECTS[k].slug}`;
+const indexOfHash = h => {
+  const m = h.match(/^work-(.+)$/); if (!m) return -1;
+  const sl = /^\d+$/.test(m[1]) ? LEGACY[+m[1]-1] : m[1];
+  return PROJECTS.findIndex(p => p.slug === sl);
+};
 /* project indexes by category, in PROJECTS order */
 const CATS = {tech:[], anim:[]};
 PROJECTS.forEach((p, k) => CATS[p.cat].push(k));
@@ -672,24 +680,24 @@ function stepProject(d){
   const L = CATS[PROJECTS[cur].cat], m = L.length;
   if (m < 2) return;
   dir = d;
-  location.hash = `work-${L[(L.indexOf(cur) + d + m) % m] + 1}`;
+  location.hash = hashOf(L[(L.indexOf(cur) + d + m) % m]);
 }
 document.querySelectorAll('[data-cs]').forEach(b => b.addEventListener('click', () => stepProject(+b.dataset.cs)));
 /* category buttons: open that category's first project */
 document.querySelectorAll('.cats button').forEach(b => b.addEventListener('click', () => {
   const k = CATS[b.dataset.cat][0];
-  if (location.hash === `#work-${k+1}`) route(); else location.hash = `work-${k+1}`;
+  if (location.hash === '#' + hashOf(k)) route(); else location.hash = hashOf(k);
 }));
 function goProject(i){
   dir = i > cur ? 1 : -1;
   const k = (i + PROJECTS.length) % PROJECTS.length;
-  location.hash = `work-${k+1}`;
+  location.hash = hashOf(k);
 }
 document.getElementById('proj').addEventListener('click', e => {
   const b = e.target.closest('[data-step]'); if (b) stepProject(+b.dataset.step);
 });
 
-/* ---------- Router (#about, #work, #work-2 … , #contact) ---------- */
+/* ---------- Router (#about, #work, #work-<slug>, #contact) ---------- */
 const sections = [...document.querySelectorAll('section')];
 let diffT, first = true, dir = 0, anim = [];
 /* project videos only load and play while they are on screen (saves data on phones) */
@@ -730,10 +738,12 @@ function slideTo(i, d){
 }
 function route(){
   const h = location.hash.slice(1);
-  const m = h.match(/^work-(\d+)$/);
-  const key = m ? 'work' : (['about','work','contact'].includes(h) ? h : '');
+  const pi = indexOfHash(h);
+  /* an old numbered link: show the new address without adding a history step */
+  if (pi >= 0 && h !== hashOf(pi)) history.replaceState(null, '', '#' + hashOf(pi));
+  const key = pi >= 0 ? 'work' : (['about','work','contact'].includes(h) ? h : '');
   if (key === 'work'){
-    const i = m ? Math.min(Math.max(+m[1]-1,0),PROJECTS.length-1) : cur;
+    const i = pi >= 0 ? pi : cur;
     const wp = document.getElementById('work-panel'), pj = document.getElementById('proj');
     const switching = document.getElementById('s-work').classList.contains('open') && i !== cur;
     if (switching){
