@@ -80,6 +80,9 @@ section.open{flex-grow:1}
 #s-work{position:relative}
 .cats{position:absolute;top:0;left:calc(var(--pad) + 300px);height:50px;display:flex;align-items:center;gap:10px;visibility:hidden}
 #s-work.open .cats{visibility:visible}
+/* position inside the current category, at the right end of the WORK row */
+.cnt{position:absolute;top:0;right:var(--pad);height:50px;display:flex;align-items:center;font:300 24px/1 var(--mono);visibility:hidden;pointer-events:none}
+#s-work.open .cnt{visibility:visible}
 .cats button{border:var(--line);padding:5px 10px;font:400 12px/20px var(--mono);white-space:nowrap}
 .cats button:hover,.cats button.on{background:var(--ink);color:#fff}
 .panel{flex:1;overflow-y:auto;overflow-x:hidden;visibility:hidden;transition:visibility 0s var(--dur)}
@@ -157,6 +160,7 @@ section.open .panel{visibility:visible;transition:none}
   <section id="s-work" data-k="work">
     <button class="row" data-go="work"><span>02</span><span>WORK</span></button>
     <div class="cats" role="group" aria-label="Work categories"><button type="button" data-cat="tech" aria-label="Technical Work">TECH</button><button type="button" data-cat="anim" aria-label="Animation Work">ANIM</button></div>
+    <span class="cnt" id="cnt" aria-hidden="true"></span>
     <div class="panel" id="work-panel">
 <style>
 /* project header: text left, media right */
@@ -272,7 +276,8 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   section{flex-basis:41px}
   .row{height:40px;padding:0 20px;font-size:16px}
   .row span{width:50%}
-  .cats{left:auto;right:20px;height:40px;gap:6px}
+  .cats{left:auto;right:calc(50% + 10px);height:40px;gap:6px}
+  .cnt{right:20px;height:40px;font-size:16px}
   .cats button{padding:2px 6px;font-size:10px;line-height:18px}
   .tbar{font-size:20px;padding:5px 20px}
   /* about */
@@ -752,6 +757,8 @@ function route(){
   sections.forEach(s => s.classList.toggle('open', s.dataset.k === key));
   document.querySelectorAll('nav .links a').forEach(a => a.classList.toggle('on', a.dataset.k === key));
   document.querySelectorAll('.cats button').forEach(b => b.classList.toggle('on', key === 'work' && PROJECTS[cur].cat === b.dataset.cat));
+  { const L = CATS[PROJECTS[cur].cat], two = n => String(n).padStart(2,'0');
+    document.getElementById('cnt').textContent = `${two(L.indexOf(cur)+1)}/${two(L.length)}`; }
 }
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
   const k = b.dataset.go, sec = document.getElementById('s-'+k), pn = sec.querySelector('.panel');
