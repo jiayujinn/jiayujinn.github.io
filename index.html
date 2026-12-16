@@ -250,9 +250,8 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 .pager button{display:flex;align-items:center;gap:10px}
 .pager button:last-child{justify-content:flex-end}
 .pager .arr{font-weight:200;font-size:96px;line-height:60px;transition:transform .25s;position:relative;top:-14px}
-.pager .lbl{height:70px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.pager .lbl{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
 .pager .lbl span:first-child{font-weight:500;font-size:20px;line-height:17.5px;text-align:right}
-.pager .lbl span:last-child{font-family:var(--mono);font-weight:300;font-size:16px;line-height:12px;align-self:center;white-space:nowrap}
 .pager button:first-child:hover .arr{transform:translateX(-8px)}.pager button:last-child:hover .arr{transform:translateX(8px)}
 </style>
       <div id="proj" class="proj"></div>
@@ -324,7 +323,6 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   .pager{padding:30px 0;gap:8px}
   .pager button{gap:6px}
   .pager .arr{font-size:60px;line-height:40px;top:-8px}
-  .pager .lbl{height:56px}
   /* contact: stacked email */
   .mail{font-size:min(120px,28vw,calc((100dvh - 250px) / 4.1));line-height:.79;letter-spacing:-.05em;text-align:left;white-space:normal;padding:0}
   .mail span{display:block}
@@ -462,8 +460,8 @@ function projectHTML(i){
     + (p.steps ? steps(p.steps) : `<h2 class="tbar">WORK IN PROGRESS</h2>${grid(p.grid, p.mt)}`);
   return body + `
     <div class="pager">
-      <button data-step="-1" aria-label="Previous project"><span class="arr">←</span><span class="lbl"><span>PREV<br>PROJ</span><span>${pad((j-1+n)%n)}/${pad(n-1)}</span></span></button>
-      <button data-step="1" aria-label="Next project"><span class="lbl"><span>NEXT<br>PROJ</span><span>${pad((j+1)%n)}/${pad(n-1)}</span></span><span class="arr">→</span></button>
+      <button data-step="-1" aria-label="Previous project"><span class="arr">←</span><span class="lbl"><span>PREV<br>PROJ</span></span></button>
+      <button data-step="1" aria-label="Next project"><span class="lbl"><span>NEXT<br>PROJ</span></span><span class="arr">→</span></button>
     </div>`;
 }
 /* remember where each project was scrolled to */
