@@ -278,9 +278,8 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   .row span{width:50%}
   .cats{left:auto;right:calc(50% + 10px);height:40px;gap:6px}
   .cnt{right:20px;height:40px;font-size:10px}
-  /* open: WORK sits centred between the TECH/ANIM buttons and the counter */
-  #s-work .row span:last-child{position:relative;left:0;transition:left var(--dur) var(--ease)}
-  #s-work.open .row span:last-child{left:calc(25% - 44px)}
+  /* row labels sit where WORK is centred between the TECH/ANIM buttons and the counter */
+  .row span:last-child{position:relative;left:calc(25% - 44px)}
   .cats button{padding:2px 6px;font-size:10px;line-height:18px}
   .tbar{font-size:20px;padding:5px 20px}
   /* about */
