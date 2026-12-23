@@ -182,8 +182,8 @@ section.open .panel{visibility:visible;transition:none}
 .ph.r.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* fit: two pictures side by side, never taller than the visible area (--r = width / height) */
 .ph.r.tri.fit{--w:min(calc((100% - 8px) / 3),max(160px,calc((100dvh - 304px)*var(--r))));grid-template-columns:minmax(0,1fr) var(--w) var(--w)}
-/* the text keeps one third of the page, whatever the pictures do */
-@media (min-width:601px){.ph.r.wide .l,.ph.r.fit .l{max-width:calc((100vw - 50px)/3)}}
+/* every project: the text keeps one third of the page, whatever the pictures do */
+@media (min-width:601px){.ph .l{max-width:calc((100vw - 50px)/3)}}
 .ph.r+.mg{padding-bottom:10px}
 /* inset tile: small margin and rounded corners, in proportion with the tiles that have them in the footage */
 .ins{padding:1.148%;display:flex;flex-direction:column;justify-content:center}
