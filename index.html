@@ -182,14 +182,10 @@ section.open .panel{visibility:visible;transition:none}
 .ph.r.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* fit: two pictures side by side, never taller than the visible area (--r = width / height) */
 .ph.r.tri.fit{--w:min(calc((100vw - 50px)/3),max(160px,calc((100dvh - 304px)*var(--r))));grid-template-columns:var(--w) var(--w) minmax(0,1fr)}
-/* these keep the pictures on the left; the text starts on the centre line, or 30px after the pictures when they reach past it */
-@media (min-width:601px){
-  .ph.r.wide .l,.ph.r.fit .l{order:9;padding-left:0;margin-left:max(26px,calc((100vw - 42px)/2 + 2px - var(--used)))}
-  .ph.r.wide{--used:calc(var(--w) + 4px)}
-  .ph.r.fit{--used:calc(var(--w)*2 + 8px)}
-}
+/* these keep the pictures on the left; the text follows 60px after them (4px grid gap + 56px) */
+@media (min-width:601px){.ph.r.wide .l,.ph.r.fit .l,.ph.m.a .l{order:9;padding-left:0;margin-left:56px}}
 /* every project: the text keeps one third of the page, whatever the pictures do */
-@media (min-width:601px){.ph .l{max-width:calc((100vw - 50px)/3)}.ph.r.wide .l,.ph.r.fit .l{max-width:calc((100vw - 50px)/3 - 30px)}}
+@media (min-width:601px){.ph .l{max-width:calc((100vw - 50px)/3 - 30px)}.ph.m:not(.a) .l{padding-left:60px;max-width:calc((100vw - 50px)/3 + 30px)}}
 /* main picture of the other projects: its bottom sits right on the CONTACT line.
    --H visible height, --r width/height, --k how much of the width must stay visible (the rest may be trimmed at the sides),
    --W / --T the picture's width / height. It starts on the centre line and only reaches left past it when it has to. */
@@ -199,7 +195,7 @@ section.open .panel{visibility:visible;transition:none}
     --W:min(var(--cap),max(min(var(--half),calc(var(--H)*var(--r))),calc(var(--H)*var(--r)*var(--k))));
     --T:min(var(--H),calc(var(--W)/(var(--r)*var(--k))));
     grid-template-columns:minmax(0,calc(50% - 2px)) var(--W);column-gap:4px}
-  .ph.m.a{--r:1}
+  .ph.m.a{--r:1;--k:1;grid-template-columns:var(--W) minmax(0,1fr)}   /* Gen 1: picture on the left */
   .ph.m.b{--r:2;--k:.85}
   .ph.m>.c,.ph.m>.ins,.ph.m>.duo{height:var(--T);aspect-ratio:auto}
   .ph.m>.duo{align-self:start}
