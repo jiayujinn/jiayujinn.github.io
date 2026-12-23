@@ -177,7 +177,8 @@ section.open .panel{visibility:visible;transition:none}
 .ph.w .l{padding-bottom:20px}
 /* 2D projects: text on the left, media on the right; phones show the text on top */
 .ph.r.end{border-bottom:var(--line)}
-.ph.r.wide{grid-template-columns:908fr 480fr}
+/* Moonbeam: the picture is never taller than the visible area, so its bottom is not cut */
+.ph.r.wide{grid-template-columns:minmax(0,1fr) min(34.335%,max(240px,calc((100dvh - 304px)*.8)))}
 .ph.r.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ph.r+.mg{padding-bottom:10px}
 /* inset tile: small margin and rounded corners, in proportion with the tiles that have them in the footage */
