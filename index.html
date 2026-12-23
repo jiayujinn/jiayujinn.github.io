@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JIAYUJINN</title>
-<meta name="claude:search" content="A minimal black-and-white portfolio website for a technical artist, with an accordion layout: About, Work and Contact rows expand inside a thin bordered frame. The home screen shows a full-bleed photo of blue flower buds. Work pages show a procedural character-generation project with images and video placeholders.">
-<meta name="description" content="Technical Artist Portfolio">
+<meta name="claude:search" content="A minimal black-and-white portfolio website for an FX artist, with an accordion layout: About, Work and Contact rows expand inside a thin bordered frame. The home screen shows a full-bleed photo of blue flower buds. Work pages show a procedural character-generation project with images and video placeholders.">
+<meta name="description" content="FX Artist Portfolio">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jiayujinn.github.io/">
 <meta property="og:title" content="JIAYUJINN">
-<meta property="og:description" content="Technical Artist Portfolio">
+<meta property="og:description" content="FX Artist Portfolio">
 <meta property="og:image" content="https://jiayujinn.github.io/thumbnail.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="JIAYUJINN">
-<meta name="twitter:description" content="Technical Artist Portfolio">
+<meta name="twitter:description" content="FX Artist Portfolio">
 <meta name="twitter:image" content="https://jiayujinn.github.io/thumbnail.jpg">
 <link rel="artifact-thumbnail" href="thumbnail.jpg">
 <style>
@@ -61,7 +61,9 @@ body.home .panel{visibility:hidden!important;transition:none!important}
 nav{flex:none;height:60px;display:flex;justify-content:space-between;border-bottom:var(--line);font-size:16px;line-height:1}
 nav a{display:flex;align-items:center;padding:0 24px;border-left:var(--line)}
 nav .logo{border:0;padding:0 var(--pad);font-weight:500}
-nav .links{display:flex}
+nav .links{display:flex;margin-left:auto}
+nav .lang{display:flex;align-items:center;justify-content:center;width:48px;font-size:12px;text-align:center}
+@media (hover:hover){nav .lang:hover{background:var(--ink);color:#fff}body.diff nav .lang:hover{color:#000}}
 nav .links a:hover,nav .links a.on{background:var(--ink);color:#fff}
 body.diff nav .links a:hover{color:#000}
 body.diff nav .links a.on:not(:hover){background:none;color:inherit}
@@ -104,6 +106,7 @@ section.open .panel{visibility:visible;transition:none}
       <a href="#work" data-k="work">WORK</a>
       <a href="#contact" data-k="contact">CONTACT</a>
     </div>
+    <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
   </nav>
   <div id="spacer"></div>
 
@@ -115,7 +118,7 @@ section.open .panel{visibility:visible;transition:none}
 /* section title bar: SKILLS / EXPERIENCES / Pipeline / WORK IN PROGRESS */
 .tbar{border-top:var(--line);border-bottom:var(--line);padding:10px 20px;font:italic 500 24px/30px Inter,sans-serif}
 .intro{padding:30px var(--pad)}
-.intro h1{font-weight:500;font-size:48px;line-height:normal;padding:20px 0;display:flex;flex-wrap:wrap;column-gap:20px;align-items:baseline}
+.intro h1{font-weight:500;font-size:48px;line-height:70px;padding:20px 0;display:flex;flex-wrap:wrap;column-gap:20px;align-items:baseline}
 .intro h1 span{white-space:nowrap}
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .skill{padding:35px var(--pad) 15px;border-right:var(--line);display:flex;flex-direction:column;gap:10px}
@@ -138,9 +141,9 @@ section.open .panel{visibility:visible;transition:none}
 .edu p{font-size:14px;line-height:20px;padding:0 20px 5px 0}
 </style>
       <div class="intro">
-        <h1><span>金家羽</span><span>JIAYUJIN</span></h1>
+        <h1><span lang="zh-Hant">金家羽</span><span>JIAYUJIN</span></h1>
         <div class="txt">
-          <p>3D Artist，擁有約 10 年動畫與 3D 製作經驗，其中超過 6 年為全職。相較於單純的視覺創作，我更熱衷於探索技術與解決問題，擅長拆解需求、梳理背後的邏輯與規律，並將其轉化為具體可行的製作流程與工具。期望將過往累積的技術與經驗延伸至數位孿生領域，在不同的應用場景中探索新的可能性與挑戰。</p>
+          <p id="bio">FX Artist，擁有 10 年動畫與 3D 製作經驗，其中超過 6 年為全職，長期以 Houdini 製作流體、煙霧與粒子等物理模擬及程序化流程製作。</p>
         </div>
       </div>
       <h2 class="tbar">SKILLS</h2>
@@ -150,8 +153,8 @@ section.open .panel{visibility:visible;transition:none}
       <h2 class="tbar">EDUCATION</h2>
       <div class="ex edu">
         <time>2008.09 - 2013.06</time>
-        <h3>實踐大學 Shih Chien University</h3>
-        <p>媒體傳達設計學系 3D動畫設計組 學士</p>
+        <h3 id="edu1">實踐大學 Shih Chien University</h3>
+        <p id="edu2">媒體傳達設計學系 3D動畫設計組 學士</p>
       </div>
     </div>
   </section>
@@ -159,7 +162,7 @@ section.open .panel{visibility:visible;transition:none}
   <!-- ================= WORK ================= -->
   <section id="s-work" data-k="work">
     <button class="row" data-go="work"><span>02</span><span>WORK</span></button>
-    <div class="cats" role="group" aria-label="Work categories"><button type="button" data-cat="tech" aria-label="Technical Work">TECH</button><button type="button" data-cat="anim" aria-label="Animation Work">ANIM</button></div>
+    <div class="cats" role="group" aria-label="Work categories"><button type="button" data-cat="anim" aria-label="3D Work">3D</button><button type="button" data-cat="2d" aria-label="2D Work">2D</button></div>
     <div class="cnt"><button type="button" data-cs="-1" aria-label="Previous project">&lt;</button><span id="cnt"></span><button type="button" data-cs="1" aria-label="Next project">&gt;</button></div>
     <div class="panel" id="work-panel">
 <style>
@@ -272,6 +275,7 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   nav{height:40px}
   nav .links{display:none}
   nav .logo{padding:0 20px;flex:1}
+  nav .lang{width:40px;font-size:11px}
   section{flex-basis:41px}
   .row{height:40px;padding:0 20px;font-size:16px}
   .row span{width:50%}
@@ -283,7 +287,7 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   .tbar{font-size:20px;padding:5px 20px}
   /* about */
   .intro{padding:20px}
-  .intro h1{font-size:32px;padding:10px 0;gap:20px}
+  .intro h1{font-size:32px;line-height:46px;padding:10px 0;gap:20px}
   .intro .txt{padding:10px 0 0;font-size:14px;line-height:20px}
   .skills,.exps{grid-template-columns:1fr}
   .skill{padding:25px 20px 15px;border-right:0;border-bottom:var(--line)}
@@ -344,13 +348,11 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 {
 /* ---------- About: skills ---------- */
 const SKILLS = [
-  ['Procedural Modeling','將物件的結構規律拆解為參數，以 Houdini 與 VEX 建立能產生大量變體的程序化模型。'],
-  ['Pipeline Automation','以 Houdini PDG 與外部參數資料驅動資產組裝與批次算圖，讓大量產出流程可重複、可追蹤。'],
-  ['Physical Simulation','以 Houdini 進行物理模擬，透過參數控制物件，並在效果與運算成本間取得平衡。'],
-  ['Shading & Lighting','依物件材質特性建立材質與燈光配置，具備產品視覺化與寫實影像製作經驗。'],
+  ['FX Simulation','製作流體、煙霧與粒子等物理模擬，在視覺效果與運算成本之間取得平衡。'],
+  ['Procedural Process','以節點式的非破壞性流程，依畫面需求建立專屬工具，優化創作效率、擴展創作空間，並能層層疊加變化，做出獨一無二的效果。'],
+  ['Shading & Lighting','依物件材質特性建立材質與燈光配置，讓特效與畫面整體質感融合。'],
+  ['Visual Programming','以 VEX 撰寫自訂邏輯，精準控制粒子、幾何與屬性，實現節點難以達成的效果。'],
 ];
-document.getElementById('skills').innerHTML = SKILLS.map(([t,d]) =>
-  `<div class="skill"><h3><i></i>${t.replace('&','&amp;')}</h3><p>${d}</p></div>`).join('');
 const EXPS = [
   ['2023.07 - 2024.12','FX Artist',['3D 動畫與視覺特效製作','流體、煙霧與粒子等物理模擬'],['Houdini','After Effects']],
   ['2021.07 - 2023.06','Technical Artist',['建立大規模 3D 資產生成與自動化算圖流程','資產整合，處理資產相容性與穿模等技術問題','參與跨平台 3D 資產生成流程規劃，與 Python、Unity 工程師協作'],['Houdini','PDG','VEX']],
@@ -358,8 +360,75 @@ const EXPS = [
   ['2016.11 - 2017.11','3D Generalist',['3D 動畫與視覺特效製作'],['Houdini','After Effects']],
   ['2015.07 - 2026.03','Freelance 3D Artist',['動畫與視覺特效接案'],['Houdini','After Effects']],
 ];
-document.getElementById('exps').innerHTML = EXPS.map(([d,r,li,tg]) =>
-  `<div class="ex"><div class="top"><time>${d}</time><h3>${r}</h3><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="tags">${tg.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+/* ---------- English version ---------- */
+const EN = {
+  bio:'FX Artist with 10 years of experience in animation and 3D production, including over 6 years full-time. I specialize in physics-based simulations of fluids, smoke and particles in Houdini, built with procedural workflows.',
+  skills:[
+    'Physics-based simulations of fluids, smoke and particles, balancing visual quality against computational cost.',
+    'Node-based, non-destructive workflows with custom tools built for each shot, streamlining production, opening up creative room, and layering variations into one-of-a-kind effects.',
+    'Material and lighting setups matched to each object\u2019s surface properties, so effects blend seamlessly into the shot.',
+    'Custom logic written in VEX for precise control over particles, geometry and attributes, achieving effects that nodes alone can\u2019t.',
+  ],
+  exps:[
+    ['3D animation and visual effects production','Physics simulations including fluids, smoke and particles'],
+    ['Built large-scale 3D asset generation and automated rendering pipelines','Asset integration, resolving compatibility and interpenetration issues','Helped plan a cross-platform 3D asset generation pipeline, working with Python and Unity engineers'],
+    ['3D animation and visual effects production','2D commercial production and compositing of CG effects with live-action footage','On-set shooting and directing actors for post-production VFX'],
+    ['3D animation and visual effects production'],
+    ['Freelance animation and visual effects projects'],
+  ],
+  edu:['Shih Chien University','B.A. in Communications Design, 3D Animation Design Program'],
+  projects:{
+    gen1:{ text:[
+      'Automatically assembled models created by 20+ 3D artists into 10,000 unique characters based on rarity rules, then batch-rendered full-body and half-body images. This project was an NFT character launch.',
+      'After consolidating and categorizing the models, I generated 10,000 sets of trait parameters based on the rarity rules and exported them as CSV. Models, materials, lighting and cameras were set up in Houdini; Switch nodes read the CSV parameters to assemble each character automatically, and PDG handled batch rendering.',
+      'To preserve the artists\u2019 creative freedom early on, no bounding-box guidelines were set for each part, which led to widespread interpenetration later. To protect model integrity and render quality, we ultimately checked combinations one by one and removed incompatible ones by hand.',
+      'This taught me how critical upfront asset guidelines are for efficiency and quality control in collaborative, automated production. If I planned it again, I would automatically compare each part\u2019s bounding box before assembly to filter out clashing combinations, replacing manual checks with programmatic ones.'],
+      steps:[
+      ['Asset Consolidation','Consolidated models and material designs from 20+ artists and sorted them into interchangeable parts.'],
+      ['Rarity Rules','Designed the rarity system and the probability of each Trait appearing on each body part.'],
+      ['Parameter Generation','Worked with a Python engineer to generate 10,000 parameter sets (CSV) from my rarity rules, then used Switch nodes in Houdini to read them and assemble characters automatically.'],
+      ['PDG Batch Rendering','Unified material, lighting and camera setups, and built a batch rendering pipeline with PDG.'],
+      ['QC & Output','Removed clashing combinations and output full-body and half-body images of every character.']] },
+    gen2:{ text:[
+      'Following the first phase of the NFT project, Phase 2 let players redeem their Gen 1 characters on the official website for brand-new VRM robot models, and use these one-of-a-kind characters to interact with others in the metaverse.',
+      'I was mainly responsible for making the 3D assets game-ready and co-developing the automated redemption system with Unity engineers. To fix high poly counts, broken faces and incomplete structures in the original models, I worked with an external 3D studio on cleanup and set guidelines for poly count, proportions and rigging.',
+      'Once a player connects their wallet and submits a redemption request on the website, a local Unity program extracts the matching parts, assembles the character and exports a VRM file, followed by an automated on-chain process. Players receive their new character in about 3\u20135 minutes.',
+      'Players can also preview their character in motion on the website using open-source mocap. We later hosted an online meetup on ASUS\u2019s metaverse platform, where players socialized using their characters.'],
+      steps:[
+      ['Guidelines','Building on Gen 1, we set part proportion guidelines first, then had artists create 182 robot parts.'],
+      ['Studio Collaboration','Worked with a 3D studio to set poly count and rigging standards so the parts could run in a real-time engine.'],
+      ['Parameter Rules','Designed new parameter rules so every Gen 1 character maps to a set of robot parameters.'],
+      ['Automated Reassembly','With Unity engineers: after redemption, a Unity program extracts parts by the mapped parameters, assembles the robot and exports a VRM.'],
+      ['Delivery','In about 3\u20135 minutes, players receive their own robot VRM model.']] },
+    fpa:{ text:[
+      'A collaborative piece created with other artists, where I was responsible for flower generation and smoke simulation.',
+      'Flower generation was the theme I proposed. By studying the mathematical patterns of plant growth, such as petal arrangement angles and branching structures, and adding controlled random parameters, I built a procedural model that generates flowers in many forms, and handled the physical simulation interactions between them.',
+      'For the smoke, I reduced the simulation domain and ran a low-resolution pass before adding detail, keeping the look of the smoke while cutting simulation time and resource usage.'] },
+    xstep:{ text:[
+      'I was responsible for the cloud, pixel and foam effects.',
+      'The client wanted foam to convey the softness and elasticity of the sole. I repeatedly tuned the simulation parameters and tried multiple approaches so the motion matched the real stretch and rebound of the sole material.',
+      'For the pixelated clouds, I converted VDB volumes into polygons and scattered pixel models across them. Scattering through the whole volume made rendering too heavy at first; switching to surface-only scattering with transparency falloff on the pixel tails kept the look while greatly reducing render time.'] },
+    rivon:{ text:[
+      'I was mainly responsible for the opening flower animation, the gold paint fluid simulation, and the wrapping paper scattering at the end.',
+      'Because gold paint looks very different from ordinary clear liquids, beyond simulating its viscosity and flow, I also built UV data for the fluid mesh so the material could change with the liquid\u2019s motion, making the gold paint more convincing.',
+      'The most distinctive part was the gold paint spreading over and coating the product. To make the coating flow naturally into the wrapping paper animation, I simulated the coverage by distorting UV textures. This saved simulation time and gave more control over the liquid\u2019s flow speed, shape and visual impact.'] },
+  },
+};
+
+/* language: ?lang=zh in the address, else the visitor's last choice, else English */
+let LANG = 'en';
+try { LANG = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || 'en'; } catch (e) {}
+if (LANG !== 'zh') LANG = 'en';
+const isEN = () => LANG === 'en';
+const ZH = { bio: document.getElementById('bio').textContent, edu:[document.getElementById('edu1').textContent, document.getElementById('edu2').textContent] };
+function renderAbout(){
+  document.getElementById('bio').textContent = isEN() ? EN.bio : ZH.bio;
+  [0,1].forEach(k => document.getElementById('edu'+(k+1)).textContent = (isEN() ? EN.edu : ZH.edu)[k]);
+  document.getElementById('skills').innerHTML = SKILLS.map(([t,d], k) =>
+    `<div class="skill"><h3><i></i>${t.replace('&','&amp;')}</h3><p>${isEN() ? EN.skills[k] : d}</p></div>`).join('');
+  document.getElementById('exps').innerHTML = EXPS.map(([d,r,li,tg], k) => (li = isEN() ? EN.exps[k] : li,
+    `<div class="ex"><div class="top"><time>${d}</time><h3>${r}</h3><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="tags">${tg.map(x=>`<span>${x}</span>`).join('')}</div></div>`)).join('');
+}
 
 /* ---------- Work: projects ----------
    媒體格式：{img:'預覽圖', v:'影片網址(.mp4)', ar:'寬/高'}。v 留空就只顯示圖片；
@@ -370,30 +439,6 @@ const vid = (img, ar='16/9', v='') => im(img, ar, v ? (v.startsWith('assets/') ?
 /* pipeline step: {n, t:'標題', d:'說明', m:[['數字','單位'],...], sq:{...媒體, bg:'方框底色', cov:true=填滿方框}} */
 const step = (t, d, m, sq) => ({t, d, m, sq});
 const PROJECTS = [
-  { key:'gen1', slug:'elysium-gen1', cat:'tech', title:'Elysium System Gen 1', head:'a',
-    text:['依稀有度規則，將 20 多位 3D 藝術家製作的模型自動組裝成 10,000 組不重複的角色，並批次輸出全身與半身算圖。本專案為 NFT 角色發行計畫。',
-          '將模型統整、分類後，依照稀有度規則生成 10,000 組搭配參數並匯出 CSV。在 Houdini 中完成模型、材質、燈光及攝影機設定，透過 Switch 節點讀取 CSV 參數進行角色自動化組裝，最後使用 PDG 建立批次算圖流程。',
-          '專案初期為了保留藝術家的創作自由度，未設定各物件的 Bounding Box 規範，導致後期出現大量穿模問題。考量模型完整性與算圖品質，最終採用逐一檢查並手動排除不相容組合的方式處理。',
-          '這次經驗讓我了解，在多人協作與自動化產出的專案中，前期資產規範對製作效率與品質控管的重要性。若重新規劃，我會在組裝前自動比對各部件的 Bounding Box，先篩除會穿模的組合，以程式檢查取代人工排除。'],
-    hero: im('p1-cover.jpg','1',`${R2}/Work%20-%20Elysium%20System%20Gen%201/Gen1.mp4`),
-    steps:[
-      step('資源整合','統整 20 多位藝術家的模型與材質設計，分類成可互換的部件。',[['212','Models'],['104','Textures']], {...im('p1-s1.jpg','1'), cov:true}),
-      step('稀有度規則','由我設計稀有度搭配各部位不同的 Traits 的出現機率。',[['12','Races'],['22','Traits']], {...im('p1-rarity.jpg','740/555'), bg:'#0c0c0a'}),
-      step('參數生成','與 Python 工程師協作，依我設定的稀有度規則生成 10,000 組搭配參數（CSV）；再在 Houdini 以 Switch 節點讀取參數並自動組裝角色。',[['10,000','Rows']], {...im('p1-s3.jpg','1'), cov:true, bg:'#fff'}),
-      step('PDG 批次算圖','統一材質、燈光與攝影機設定，以 PDG 建立批次算圖流程。',[['PDG','Batch']], {...im('p1-s4.jpg','1'), cov:true, bg:'#0c0c0a'}),
-      step('品管與輸出','排除穿模組合，輸出每個角色的全身與半身照。',[['20,000','Images']], {...vid('p1-elysium.jpg','600/298','assets/v/gen1-elysium.mp4'), bg:'#0c0c0a'}) ] },
-  { key:'gen2', slug:'elysium-gen2', cat:'tech', title:'Elysium System Gen 2', head:'b',
-    text:['延續第一階段的 NFT 專案，第二階段的目標是讓玩家透過官網兌換 Gen 1 角色，取得全新的 VRM 機器人模型，並在元宇宙中使用獨一無二的角色與他人互動。',
-          '我主要負責 3D 資產遊戲化，以及與 Unity 工程師共同開發自動化兌換系統。針對原始模型面數過高、破面及結構不完整等問題，與外部 3D 工作室協作進行修整，並制定模型面數、比例及骨架綁定規範。',
-          '當玩家在官網連接錢包並發出兌換請求後，本機的 Unity 程式會自動提取對應物件、完成角色組裝並輸出 VRM 檔案，接續自動上鏈流程，玩家約在 3–5 分鐘內即可取得新角色。',
-          '玩家也可以在官網透過開源 Mocap 動作預覽角色的動態表現。後續我們也在 ASUS 的元宇宙平台舉辦線上聚會，讓玩家實際使用角色進行社交互動。'],
-    duo:[vid('p2-v1.jpg','1','Work%20-%20Elysium%20System%20Gen%202/video.mp4'), {...vid('p2-v2.jpg','1','Work%20-%20Elysium%20System%20Gen%202/%E9%8C%84%E8%A3%BD%E5%85%A7%E5%AE%B9%202026-12-12%20015007.mp4'), shift:0.103, desk:true}],
-    steps:[
-      step('規範制定','有了 Gen 1 的經驗，這次先訂好部件比例規範，再交給藝術家製作 182 個機器人部件。',[['182','Models']], {...im('p2-s1.jpg','1'), cov:true}),
-      step('對接 3D 工作室','和 3D 工作室對接，制定模型面數與骨架綁定標準，讓部件能在即時引擎中使用。',[], {...im('p2-s2.jpg','928/382'), bg:'#000'}),
-      step('參數規則設定','設計新的參數規則，讓每個 Gen 1 角色都對應到一組機器人參數。',[['3','Races'],['5','Parts']], {...im('p2-s3.jpg','740/555'), bg:'#fff'}),
-      step('模型自動重組','與 Unity 工程師協作：玩家兌換後，Unity 程式依對應參數自動提取部件、組裝機器人，並輸出 VRM。',[['VRM','Output']], {...im('p2-colors.jpg','1'), cov:true, bg:'#fff'}),
-      step('交付','大約 3-5 分鐘，玩家就能拿到專屬的機器人 VRM 模型。',[['3-5','Mins']], {...im('p2-eshell.jpg','600/420'), bg:'#0c0c0a'}) ] },
   { key:'fpa', slug:'fpa2023', cat:'anim', title:'FPA 2023', head:'w', gap:4,
     text:['這是一支與其他藝術家共同創作的作品，我負責花朵生成與煙霧模擬。',
           '花朵生成是我提出的題材，透過觀察植物生長的數學規律，例如花瓣排列角度與分枝結構，再加上受控的隨機參數，建立能生成多種形態花朵的程序化模型，並處理不同形態之間的物理模擬交互作用。',
@@ -418,6 +463,30 @@ const PROJECTS = [
           '比較特別的部分是金漆的擴散與包覆效果。為了讓液體包覆與後續包裝紙飄散的動畫自然銜接，我使用扭曲 UV 貼圖的方式模擬液體覆蓋的過程。這個方法不僅節省了模擬運算時間，也提高了對液體流動速度、形態與視覺張力的控制度。'],
     hero: vid('p3-final.jpg','16/9','assets/v/rivon-final.mp4'),
     grid:[ ['repeat(4,minmax(0,1fr))', im('p3-a.jpg'), vid('p3-b.jpg','16/9','assets/v/rivon-flower-v11.mp4'), vid('p3-c.jpg','16/9','assets/v/rivon-c01-flower-v01.mp4'), vid('p3-d.jpg','16/9','assets/v/rivon-c03-peel-.mp4')] ] },
+  { key:'gen1', slug:'elysium-gen1', cat:'anim', title:'Elysium System Gen 1', head:'a',
+    text:['依稀有度規則，將 20 多位 3D 藝術家製作的模型自動組裝成 10,000 組不重複的角色，並批次輸出全身與半身算圖。本專案為 NFT 角色發行計畫。',
+          '將模型統整、分類後，依照稀有度規則生成 10,000 組搭配參數並匯出 CSV。在 Houdini 中完成模型、材質、燈光及攝影機設定，透過 Switch 節點讀取 CSV 參數進行角色自動化組裝，最後使用 PDG 建立批次算圖流程。',
+          '專案初期為了保留藝術家的創作自由度，未設定各物件的 Bounding Box 規範，導致後期出現大量穿模問題。考量模型完整性與算圖品質，最終採用逐一檢查並手動排除不相容組合的方式處理。',
+          '這次經驗讓我了解，在多人協作與自動化產出的專案中，前期資產規範對製作效率與品質控管的重要性。若重新規劃，我會在組裝前自動比對各部件的 Bounding Box，先篩除會穿模的組合，以程式檢查取代人工排除。'],
+    hero: im('p1-cover.jpg','1',`${R2}/Work%20-%20Elysium%20System%20Gen%201/Gen1.mp4`),
+    steps:[
+      step('資源整合','統整 20 多位藝術家的模型與材質設計，分類成可互換的部件。',[['212','Models'],['104','Textures']], {...im('p1-s1.jpg','1'), cov:true}),
+      step('稀有度規則','由我設計稀有度搭配各部位不同的 Traits 的出現機率。',[['12','Races'],['22','Traits']], {...im('p1-rarity.jpg','740/555'), bg:'#0c0c0a'}),
+      step('參數生成','與 Python 工程師協作，依我設定的稀有度規則生成 10,000 組搭配參數（CSV）；再在 Houdini 以 Switch 節點讀取參數並自動組裝角色。',[['10,000','Rows']], {...im('p1-s3.jpg','1'), cov:true, bg:'#fff'}),
+      step('PDG 批次算圖','統一材質、燈光與攝影機設定，以 PDG 建立批次算圖流程。',[['PDG','Batch']], {...im('p1-s4.jpg','1'), cov:true, bg:'#0c0c0a'}),
+      step('品管與輸出','排除穿模組合，輸出每個角色的全身與半身照。',[['20,000','Images']], {...vid('p1-elysium.jpg','600/298','assets/v/gen1-elysium.mp4'), bg:'#0c0c0a'}) ] },
+  { key:'gen2', slug:'elysium-gen2', cat:'anim', title:'Elysium System Gen 2', head:'b',
+    text:['延續第一階段的 NFT 專案，第二階段的目標是讓玩家透過官網兌換 Gen 1 角色，取得全新的 VRM 機器人模型，並在元宇宙中使用獨一無二的角色與他人互動。',
+          '我主要負責 3D 資產遊戲化，以及與 Unity 工程師共同開發自動化兌換系統。針對原始模型面數過高、破面及結構不完整等問題，與外部 3D 工作室協作進行修整，並制定模型面數、比例及骨架綁定規範。',
+          '當玩家在官網連接錢包並發出兌換請求後，本機的 Unity 程式會自動提取對應物件、完成角色組裝並輸出 VRM 檔案，接續自動上鏈流程，玩家約在 3–5 分鐘內即可取得新角色。',
+          '玩家也可以在官網透過開源 Mocap 動作預覽角色的動態表現。後續我們也在 ASUS 的元宇宙平台舉辦線上聚會，讓玩家實際使用角色進行社交互動。'],
+    duo:[vid('p2-v1.jpg','1','Work%20-%20Elysium%20System%20Gen%202/video.mp4'), {...vid('p2-v2.jpg','1','Work%20-%20Elysium%20System%20Gen%202/%E9%8C%84%E8%A3%BD%E5%85%A7%E5%AE%B9%202026-12-12%20015007.mp4'), shift:0.103, desk:true}],
+    steps:[
+      step('規範制定','有了 Gen 1 的經驗，這次先訂好部件比例規範，再交給藝術家製作 182 個機器人部件。',[['182','Models']], {...im('p2-s1.jpg','1'), cov:true}),
+      step('對接 3D 工作室','和 3D 工作室對接，制定模型面數與骨架綁定標準，讓部件能在即時引擎中使用。',[], {...im('p2-s2.jpg','928/382'), bg:'#000'}),
+      step('參數規則設定','設計新的參數規則，讓每個 Gen 1 角色都對應到一組機器人參數。',[['3','Races'],['5','Parts']], {...im('p2-s3.jpg','740/555'), bg:'#fff'}),
+      step('模型自動重組','與 Unity 工程師協作：玩家兌換後，Unity 程式依對應參數自動提取部件、組裝機器人，並輸出 VRM。',[['VRM','Output']], {...im('p2-colors.jpg','1'), cov:true, bg:'#fff'}),
+      step('交付','大約 3-5 分鐘，玩家就能拿到專屬的機器人 VRM 模型。',[['3-5','Mins']], {...im('p2-eshell.jpg','600/420'), bg:'#0c0c0a'}) ] },
 ];
 
 /* project address: #work-<slug>. Old numbered links (#work-1 … #work-5) keep pointing at the projects they meant. */
@@ -429,8 +498,10 @@ const indexOfHash = h => {
   return PROJECTS.findIndex(p => p.slug === sl);
 };
 /* project indexes by category, in PROJECTS order */
-const CATS = {tech:[], anim:[]};
+const CATS = {anim:[], '2d':[]};
 PROJECTS.forEach((p, k) => CATS[p.cat].push(k));
+/* a category with no projects yet keeps its button hidden */
+document.querySelectorAll('.cats button').forEach(b => { if (!CATS[b.dataset.cat].length) b.hidden = true; });
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const media = m => m.v
   ? `<video class="media-el lazyv" src="${esc(m.v)}" poster="${esc(m.img)}"${m.shift ? ` data-shift="${m.shift}"` : ''} muted loop playsinline preload="none"></video><img class="media-el pst" src="${esc(m.img)}" alt="">`
@@ -448,10 +519,10 @@ const grid = (rows, mt) => `<div class="mg"${mt ? ` style="--mt:${mt}px"` : ''}>
   ? `<div class="wr">${r.items.map(m => cell(m, '', r.wrap)).join('')}</div>`
   : (([cols,...xs]) => `<div class="gr" style="grid-template-columns:${cols}">${xs.map(item).join('')}</div>`)(r)).join('')}</div>`;
 const metric = m => m.length ? `<div class="mt">${m.map(([v,u]) => `<span><b>${esc(v)}</b><i>${esc(u)}</i></span>`).join('')}</div>` : '';
-const steps = list => `<h2 class="tbar">Pipeline</h2><div class="steps">${list.map((x, k) => `<div class="st">
+const steps = (list, key) => `<h2 class="tbar">Pipeline</h2><div class="steps">${list.map((x, k) => (x = isEN() && EN.projects[key].steps ? {...x, t:EN.projects[key].steps[k][0], d:EN.projects[key].steps[k][1]} : x, `<div class="st">
     <div class="sq"${x.sq.bg ? ` style="--bg:${x.sq.bg}"` : ''}>${cell(x.sq, x.sq.cov ? 'cov' : '')}</div>
-    <div class="tx"><div><span class="n">${String(k+1).padStart(2,'0')}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div>${metric(x.m)}</div></div>`).join('')}</div>`;
-const intro = p => `<div class="l"><h1>${esc(p.title).replace('Elysium System ', 'Elysium System<br class="mb"> ')}</h1><div class="txt">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>${
+    <div class="tx"><div><span class="n">${String(k+1).padStart(2,'0')}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div>${metric(x.m)}</div></div>`)).join('')}</div>`;
+const intro = p => `<div class="l"><h1>${esc(p.title).replace('Elysium System ', 'Elysium System<br class="mb"> ')}</h1><div class="txt">${(isEN() ? EN.projects[p.key].text : p.text).map(t=>`<p>${esc(t)}</p>`).join('')}</div>${
   p.stats ? `<div class="stats"><div>${p.stats.map(([k,v])=>`<div><b>${k}</b><strong>${esc(v)}</strong></div>`).join('')}</div></div>` : ''}</div>`;
 
 let cur = 0;
@@ -461,7 +532,7 @@ function projectHTML(i){
   const vars = p.gap ? ` style="--g:${p.gap}px"` : '';
   const right = p.duo ? `<div class="duo">${p.duo.map(m=>cell(m)).join('')}</div>` : cell(p.hero);
   const body = `<div class="ph ${p.head}"${vars}>${intro(p)}${right}</div>`
-    + (p.steps ? steps(p.steps) : `<h2 class="tbar">WORK IN PROGRESS</h2>${grid(p.grid, p.mt)}`);
+    + (p.steps ? steps(p.steps, p.key) : `<h2 class="tbar">WORK IN PROGRESS</h2>${grid(p.grid, p.mt)}`);
   return body + `
     <div class="pager">
       <button data-step="-1" aria-label="Previous project"><svg class="arr" viewBox="0 0 37 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M37 16H1M17 .5 1 16l16 15.5"/></svg><span class="lbl"><span>PREV<br>PROJ</span></span></button>
@@ -807,6 +878,22 @@ mail.addEventListener('click', async () => {
   mailT = setTimeout(() => c.classList.remove('on'), 1500);
 });
 
+/* ---------- Language switch ---------- */
+const langBtn = document.getElementById('lang');
+function applyLang(){
+  document.documentElement.lang = isEN() ? 'en' : 'zh-Hant';
+  langBtn.textContent = isEN() ? '中' : 'EN';
+  langBtn.setAttribute('aria-label', isEN() ? '切換為中文' : 'Switch to English');
+  renderAbout();
+}
+langBtn.addEventListener('click', () => {
+  LANG = isEN() ? 'zh' : 'en';
+  try { localStorage.setItem('lang', LANG); } catch (e) {}
+  try { const u = new URL(location.href); if (isEN()) u.searchParams.delete('lang'); else u.searchParams.set('lang','zh'); history.replaceState(null, '', u); } catch (e) {}
+  const wp = document.getElementById('work-panel'), y = wp.scrollTop;
+  applyLang(); renderProject(cur); wp.scrollTop = y;
+});
+applyLang();
 renderProject(0);
 route();
 }
