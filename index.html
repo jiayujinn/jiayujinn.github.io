@@ -162,7 +162,7 @@ section.open .panel{visibility:visible;transition:none}
   <!-- ================= WORK ================= -->
   <section id="s-work" data-k="work">
     <button class="row" data-go="work"><span>02</span><span>WORK</span></button>
-    <div class="cats" role="group" aria-label="Work categories"><button type="button" data-cat="anim" aria-label="3D Work">3D</button><button type="button" data-cat="2d" aria-label="2D Work">2D</button></div>
+    <div class="cats" role="group" aria-label="Work categories"><button type="button" data-cat="anim" aria-label="3D Work">3D</button><button type="button" data-cat="2d" aria-label="2D Work">2D</button><button type="button" data-cat="tech" aria-label="Technical Work">TECH</button></div>
     <div class="cnt"><button type="button" data-cs="-1" aria-label="Previous project">&lt;</button><span id="cnt"></span><button type="button" data-cs="1" aria-label="Next project">&gt;</button></div>
     <div class="panel" id="work-panel">
 <style>
@@ -463,7 +463,7 @@ const PROJECTS = [
           '比較特別的部分是金漆的擴散與包覆效果。為了讓液體包覆與後續包裝紙飄散的動畫自然銜接，我使用扭曲 UV 貼圖的方式模擬液體覆蓋的過程。這個方法不僅節省了模擬運算時間，也提高了對液體流動速度、形態與視覺張力的控制度。'],
     hero: vid('p3-final.jpg','16/9','assets/v/rivon-final.mp4'),
     grid:[ ['repeat(4,minmax(0,1fr))', im('p3-a.jpg'), vid('p3-b.jpg','16/9','assets/v/rivon-flower-v11.mp4'), vid('p3-c.jpg','16/9','assets/v/rivon-c01-flower-v01.mp4'), vid('p3-d.jpg','16/9','assets/v/rivon-c03-peel-.mp4')] ] },
-  { key:'gen1', slug:'elysium-gen1', cat:'anim', title:'Elysium System Gen 1', head:'a',
+  { key:'gen1', slug:'elysium-gen1', cat:'tech', title:'Elysium System Gen 1', head:'a',
     text:['依稀有度規則，將 20 多位 3D 藝術家製作的模型自動組裝成 10,000 組不重複的角色，並批次輸出全身與半身算圖。本專案為 NFT 角色發行計畫。',
           '將模型統整、分類後，依照稀有度規則生成 10,000 組搭配參數並匯出 CSV。在 Houdini 中完成模型、材質、燈光及攝影機設定，透過 Switch 節點讀取 CSV 參數進行角色自動化組裝，最後使用 PDG 建立批次算圖流程。',
           '專案初期為了保留藝術家的創作自由度，未設定各物件的 Bounding Box 規範，導致後期出現大量穿模問題。考量模型完整性與算圖品質，最終採用逐一檢查並手動排除不相容組合的方式處理。',
@@ -475,7 +475,7 @@ const PROJECTS = [
       step('參數生成','與 Python 工程師協作，依我設定的稀有度規則生成 10,000 組搭配參數（CSV）；再在 Houdini 以 Switch 節點讀取參數並自動組裝角色。',[['10,000','Rows']], {...im('p1-s3.jpg','1'), cov:true, bg:'#fff'}),
       step('PDG 批次算圖','統一材質、燈光與攝影機設定，以 PDG 建立批次算圖流程。',[['PDG','Batch']], {...im('p1-s4.jpg','1'), cov:true, bg:'#0c0c0a'}),
       step('品管與輸出','排除穿模組合，輸出每個角色的全身與半身照。',[['20,000','Images']], {...vid('p1-elysium.jpg','600/298','assets/v/gen1-elysium.mp4'), bg:'#0c0c0a'}) ] },
-  { key:'gen2', slug:'elysium-gen2', cat:'anim', title:'Elysium System Gen 2', head:'b',
+  { key:'gen2', slug:'elysium-gen2', cat:'tech', title:'Elysium System Gen 2', head:'b',
     text:['延續第一階段的 NFT 專案，第二階段的目標是讓玩家透過官網兌換 Gen 1 角色，取得全新的 VRM 機器人模型，並在元宇宙中使用獨一無二的角色與他人互動。',
           '我主要負責 3D 資產遊戲化，以及與 Unity 工程師共同開發自動化兌換系統。針對原始模型面數過高、破面及結構不完整等問題，與外部 3D 工作室協作進行修整，並制定模型面數、比例及骨架綁定規範。',
           '當玩家在官網連接錢包並發出兌換請求後，本機的 Unity 程式會自動提取對應物件、完成角色組裝並輸出 VRM 檔案，接續自動上鏈流程，玩家約在 3–5 分鐘內即可取得新角色。',
@@ -498,7 +498,7 @@ const indexOfHash = h => {
   return PROJECTS.findIndex(p => p.slug === sl);
 };
 /* project indexes by category, in PROJECTS order */
-const CATS = {anim:[], '2d':[]};
+const CATS = {anim:[], '2d':[], tech:[]};
 PROJECTS.forEach((p, k) => CATS[p.cat].push(k));
 /* a category with no projects yet keeps its button hidden */
 document.querySelectorAll('.cats button').forEach(b => { if (!CATS[b.dataset.cat].length) b.hidden = true; });
