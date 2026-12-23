@@ -178,10 +178,11 @@ section.open .panel{visibility:visible;transition:none}
 /* 2D projects: text on the left, media on the right; phones show the text on top */
 .ph.r.end{border-bottom:var(--line)}
 /* Moonbeam: the picture is never taller than the visible area, so its bottom is not cut */
-.ph.r.wide{grid-template-columns:minmax(0,1fr) min(34.335%,max(240px,calc((100dvh - 304px)*.8)))}
+.ph.r.wide{grid-template-columns:minmax(0,calc(50% - 2px)) min(34.335%,max(240px,calc((100dvh - 304px)*.8)))}
 .ph.r.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* fit: two pictures side by side, never taller than the visible area (--r = width / height) */
-.ph.r.tri.fit{--w:min(calc((100% - 8px) / 3),max(160px,calc((100dvh - 304px)*var(--r))));grid-template-columns:minmax(0,1fr) var(--w) var(--w)}
+.ph.r.tri.fit{--w:min(calc((100% - 8px) / 3),max(160px,calc((100dvh - 304px)*var(--r))));grid-template-columns:minmax(0,calc(50% - 2px)) var(--w) var(--w)}
+/* both start on the centre line, like the 3D projects; pictures too wide for half a page reach left past it */
 /* every project: the text keeps one third of the page, whatever the pictures do */
 @media (min-width:601px){.ph .l{max-width:calc((100vw - 50px)/3)}}
 .ph.r+.mg{padding-bottom:10px}
@@ -518,7 +519,7 @@ const PROJECTS = [
       step('模型自動重組','與 Unity 工程師協作：玩家兌換後，Unity 程式依對應參數自動提取部件、組裝機器人，並輸出 VRM。',[['VRM','Output']], {...im('p2-colors.jpg','1'), cov:true, bg:'#fff'}),
       step('交付','大約 3-5 分鐘，玩家就能拿到專屬的機器人 VRM 模型。',[['3-5','Mins']], {...im('p2-eshell.jpg','600/420'), bg:'#0c0c0a'}) ] },
   /* ---- 2D：media = 標題旁的影片（桌面在右、手機在文字下面一支一支排），ins = 有留邊圓角的格子 ---- */
-  { key:'moonbeam', slug:'moonbeam', cat:'2d', title:'Moonbeam', head:'r wide end',
+  { key:'moonbeam', slug:'moonbeam', cat:'2d', title:'Moonbeam', gap:4, head:'r wide end',
     text:['Moonbeam 是一個連接跨鏈應用程式的區塊鏈網路，專為其生態系統中的開發者、使用者與貢獻者所打造。',
           '在 Moonbeam 的網站設計中，主要使用了 Glimmer, Shimmer, Rolling 這幾種動態來表現神秘有機的感覺，而我的動態設計也著重於強調這幾種特色，再以緊湊但流暢的節奏，銜接傳達的概念。'],
     media:[vid('2d-moonbeam.jpg','4/5','assets/v/moonbeam.mp4')] },
