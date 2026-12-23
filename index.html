@@ -175,6 +175,15 @@ section.open .panel{visibility:visible;transition:none}
 .ph.b .l{padding-bottom:30px}
 .ph.w{padding-bottom:0}
 .ph.w .l{padding-bottom:20px}
+/* 2D projects: media on the left, text on the right (text comes first in the markup, so phones show it on top) */
+.ph.r .l{order:9;padding-left:clamp(20px,4.2vw,60px)}
+.ph.r.end{border-bottom:var(--line)}
+.ph.r.wide{grid-template-columns:480fr 908fr}
+.ph.r.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ph.r+.mg{padding-bottom:10px}
+/* inset tile: small margin and rounded corners, in proportion with the tiles that have them in the footage */
+.ins{padding:1.148%;display:flex;flex-direction:column;justify-content:center}
+.ins>.c{border-radius:5px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;align-items:start;align-self:stretch}
 /* stats box: label on top, thin number below */
 .stats{padding:10px 0;display:flex}
@@ -306,6 +315,12 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   .stats strong{font-size:40px;letter-spacing:-.05em}
   .duo{grid-template-columns:1fr}
   .duo .desk{display:none}
+  .ph.r{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+  .ph.r .l{order:0}
+  .ph.r.end{border-bottom:0}
+  .ph.r+.mg{padding:4px 0 0}
+  .ins{padding:0}
+  .ins>.c{border-radius:0;aspect-ratio:16/9}
   /* pipeline: one step per screen width */
   .steps{grid-template-columns:1fr}
   .st{border-right:0}
@@ -408,6 +423,18 @@ const EN = {
       'I was responsible for the cloud, pixel and foam effects.',
       'The client wanted foam to convey the softness and elasticity of the sole. I repeatedly tuned the simulation parameters and tried multiple approaches so the motion matched the real stretch and rebound of the sole material.',
       'For the pixelated clouds, I converted VDB volumes into polygons and scattered pixel models across them. Scattering through the whole volume made rendering too heavy at first; switching to surface-only scattering with transparency falloff on the pixel tails kept the look while greatly reducing render time.'] },
+    moonbeam:{ text:[
+      'Moonbeam is a blockchain network that connects cross-chain applications, built for the developers, users and contributors in its ecosystem.',
+      'Moonbeam\u2019s website design uses three kinds of motion, Glimmer, Shimmer and Rolling, to create a mysterious, organic feel. My motion design emphasizes these qualities, linking each idea with a tight but fluid rhythm.'] },
+    empirical:{ text:[
+      'Empirical builds what it calls the first domain and enterprise specific models in cybersecurity, used to predict which vulnerabilities attackers are most likely to exploit.',
+      'To give it a fresh, high-tech feel, I kept the motion fast and clean, and let the animated graphics reveal the traces of digital technology.'] },
+    vsofff:{ text:[
+      'View Source is a studio focused on strategy, branding and digital.',
+      'I created social media posts for View Source\u2019s trip to Barcelona for a talk, using lively motion and deconstructed type to show the studio\u2019s design-driven, distinctive and thoughtful side.'] },
+    daphne:{ text:[
+      'Daphne is an \u201cinstant relaxation\u201d loungewear line by Paige DeSorbo, made for every kind of New York lifestyle.',
+      'I designed Daphne\u2019s online sign-up invitation for early access, made mainly for Instagram. To match the brand\u2019s personality, I used radial compositions for a sense of blooming fullness, and softer motion curves for a languid, at-home mood.'] },
     rivon:{ text:[
       'I was mainly responsible for the opening flower animation, the gold paint fluid simulation, and the wrapping paper scattering at the end.',
       'Because gold paint looks very different from ordinary clear liquids, beyond simulating its viscosity and flow, I also built UV data for the fluid mesh so the material could change with the liquid\u2019s motion, making the gold paint more convincing.',
@@ -487,6 +514,27 @@ const PROJECTS = [
       step('參數規則設定','設計新的參數規則，讓每個 Gen 1 角色都對應到一組機器人參數。',[['3','Races'],['5','Parts']], {...im('p2-s3.jpg','740/555'), bg:'#fff'}),
       step('模型自動重組','與 Unity 工程師協作：玩家兌換後，Unity 程式依對應參數自動提取部件、組裝機器人，並輸出 VRM。',[['VRM','Output']], {...im('p2-colors.jpg','1'), cov:true, bg:'#fff'}),
       step('交付','大約 3-5 分鐘，玩家就能拿到專屬的機器人 VRM 模型。',[['3-5','Mins']], {...im('p2-eshell.jpg','600/420'), bg:'#0c0c0a'}) ] },
+  /* ---- 2D：media = 標題旁的影片（桌面在左、手機在文字下面一支一支排），ins = 有留邊圓角的格子 ---- */
+  { key:'moonbeam', slug:'moonbeam', cat:'2d', title:'Moonbeam', head:'r wide end',
+    text:['Moonbeam 是一個連接跨鏈應用程式的區塊鏈網路，專為其生態系統中的開發者、使用者與貢獻者所打造。',
+          '在 Moonbeam 的網站設計中，主要使用了 Glimmer, Shimmer, Rolling 這幾種動態來表現神秘有機的感覺，而我的動態設計也著重於強調這幾種特色，再以緊湊但流暢的節奏，銜接傳達的概念。'],
+    media:[vid('2d-moonbeam.jpg','4/5','assets/v/moonbeam.mp4')] },
+  { key:'empirical', slug:'empirical', cat:'2d', title:'Empirical', head:'r', gap:4,
+    text:['Empirical 打造了其所謂網路安全領域首創、針對特定領域與企業客製化的模型，用以預測攻擊者最有可能利用哪些漏洞。',
+          '為了營造新穎科技的感覺，我在動態上使用快速簡潔的節奏，同時在圖像的動態上展現數位科技的軌跡。'],
+    media:[{ins:vid('2d-emp-graphic.jpg','681/376','assets/v/empirical-graphic.mp4')}],
+    grid:[ ['repeat(2,minmax(0,1fr))', {ins:vid('2d-emp-scroll.jpg','681/376','assets/v/empirical-scroll.mp4')}, {ins:vid('2d-emp-headline.jpg','681/376','assets/v/empirical-headline.mp4')}],
+           ['repeat(2,minmax(0,1fr))', vid('2d-emp-palette.jpg','16/9','assets/v/empirical-palette.mp4'), vid('2d-emp-mobile.jpg','16/9','assets/v/empirical-mobile.mp4')],
+           ['repeat(2,minmax(0,1fr))', vid('2d-emp-bento.jpg','16/9','assets/v/empirical-bento.mp4'), {ins:vid('2d-emp-footnote.jpg','681/376','assets/v/empirical-footnote.mp4')}],
+           ['repeat(2,minmax(0,1fr))', vid('2d-emp-composition.jpg','16/9','assets/v/empirical-composition.mp4'), {ins:vid('2d-emp-marquee.jpg','681/376','assets/v/empirical-marquee.mp4')}] ] },
+  { key:'vsofff', slug:'vs-offf', cat:'2d', title:'VS OFFF', head:'r tri end', gap:4,
+    text:['View Source 是一家專注於策略、品牌與數位領域的工作室。',
+          '這次我幫 View Source 製作要前往巴塞隆納進行座談會的社群媒體貼文，我使用輕快的動態，以及解構的文字效果，來展現 View Source 設計、獨特、有想法的那一面。'],
+    media:[vid('2d-vsofff.jpg','9/16','assets/v/vsofff.mp4'), vid('2d-vsofff-icon.jpg','9/16','assets/v/vsofff-icon.mp4')] },
+  { key:'daphne', slug:'daphne', cat:'2d', title:'Daphne', head:'r tri end', gap:4,
+    text:['Daphne 是 Paige DeSorbo 推出的「即刻放鬆」居家服系列，專為紐約各種不同的生活方式所打造。',
+          '這次是為 Daphne 設計他們的搶先體驗線上註冊邀請函，主要播放媒體是 instagram，針對 Daphne 的品牌個性，我使用放射狀的設計來呈現綻放豐盈的感覺，並且以較柔和的動態曲線來呈現慵懶的居家氛圍。'],
+    media:[vid('2d-daphne-2.jpg','4/5','assets/v/daphne-signup-2.mp4'), vid('2d-daphne.jpg','4/5','assets/v/daphne-signup.mp4')] },
 ];
 
 /* project address: #work-<slug>. Old numbered links (#work-1 … #work-5) keep pointing at the projects they meant. */
@@ -515,7 +563,8 @@ const cell = (m, cls='', w) => {
   const pp = m.v ? `<span class="pp" aria-hidden="true"><svg viewBox="0 0 22 22" fill="#fff"><path d="M3 1.5v19L20 11z"/></svg></span>` : '';
   return `<div class="c ${cls}${m.v ? ' vid' : ''}${m.desk ? ' desk' : ''}"${st ? ` style="${st}"` : ''}>${media(m)}${pp}${fs}</div>`;
 };
-const item = x => x.stack ? `<div class="stk"${x.gap ? ` style="gap:${x.gap}px"` : ''}>${x.stack.map(item).join('')}</div>`
+const ins = m => `<div class="ins">${cell(m)}</div>`;
+const item = x => x.ins ? ins(x.ins) : x.stack ? `<div class="stk"${x.gap ? ` style="gap:${x.gap}px"` : ''}>${x.stack.map(item).join('')}</div>`
   : x.row ? `<div class="gr nest" style="grid-template-columns:${x.row}">${x.items.map(item).join('')}</div>`
   : x.fill ? cell(x.fill,'fill') : cell(x, x.grow ? 'grow' : '');
 const grid = (rows, mt) => `<div class="mg"${mt ? ` style="--mt:${mt}px"` : ''}>${rows.map(r => r.wrap
@@ -533,9 +582,9 @@ function projectHTML(i){
   const p = PROJECTS[i], L = CATS[p.cat], n = L.length, j = L.indexOf(i);
   const pad = k => String(k+1).padStart(2,'0');
   const vars = p.gap ? ` style="--g:${p.gap}px"` : '';
-  const right = p.duo ? `<div class="duo">${p.duo.map(m=>cell(m)).join('')}</div>` : cell(p.hero);
+  const right = p.media ? p.media.map(item).join('') : p.duo ? `<div class="duo">${p.duo.map(m=>cell(m)).join('')}</div>` : cell(p.hero);
   const body = `<div class="ph ${p.head}"${vars}>${intro(p)}${right}</div>`
-    + (p.steps ? steps(p.steps, p.key) : `<h2 class="tbar">WORK IN PROGRESS</h2>${grid(p.grid, p.mt)}`);
+    + (p.steps ? steps(p.steps, p.key) : p.media ? (p.grid ? grid(p.grid) : '') : `<h2 class="tbar">WORK IN PROGRESS</h2>${grid(p.grid, p.mt)}`);
   return body + `
     <div class="pager">
       <button data-step="-1" aria-label="Previous project"><svg class="arr" viewBox="0 0 37 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M37 16H1M17 .5 1 16l16 15.5"/></svg><span class="lbl"><span>PREV<br>PROJ</span></span></button>
