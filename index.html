@@ -175,10 +175,9 @@ section.open .panel{visibility:visible;transition:none}
 .ph.b .l{padding-bottom:30px}
 .ph.w{padding-bottom:0}
 .ph.w .l{padding-bottom:20px}
-/* 2D projects: media on the left, text on the right (text comes first in the markup, so phones show it on top) */
-.ph.r .l{order:9;padding-left:clamp(20px,4.2vw,60px)}
+/* 2D projects: text on the left, media on the right; phones show the text on top */
 .ph.r.end{border-bottom:var(--line)}
-.ph.r.wide{grid-template-columns:480fr 908fr}
+.ph.r.wide{grid-template-columns:908fr 480fr}
 .ph.r.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ph.r+.mg{padding-bottom:10px}
 /* inset tile: small margin and rounded corners, in proportion with the tiles that have them in the footage */
@@ -316,7 +315,6 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   .duo{grid-template-columns:1fr}
   .duo .desk{display:none}
   .ph.r{display:flex;flex-direction:column;align-items:stretch;gap:4px}
-  .ph.r .l{order:0}
   .ph.r.end{border-bottom:0}
   .ph.r+.mg{padding:4px 0 0}
   .ins{padding:0}
@@ -514,7 +512,7 @@ const PROJECTS = [
       step('參數規則設定','設計新的參數規則，讓每個 Gen 1 角色都對應到一組機器人參數。',[['3','Races'],['5','Parts']], {...im('p2-s3.jpg','740/555'), bg:'#fff'}),
       step('模型自動重組','與 Unity 工程師協作：玩家兌換後，Unity 程式依對應參數自動提取部件、組裝機器人，並輸出 VRM。',[['VRM','Output']], {...im('p2-colors.jpg','1'), cov:true, bg:'#fff'}),
       step('交付','大約 3-5 分鐘，玩家就能拿到專屬的機器人 VRM 模型。',[['3-5','Mins']], {...im('p2-eshell.jpg','600/420'), bg:'#0c0c0a'}) ] },
-  /* ---- 2D：media = 標題旁的影片（桌面在左、手機在文字下面一支一支排），ins = 有留邊圓角的格子 ---- */
+  /* ---- 2D：media = 標題旁的影片（桌面在右、手機在文字下面一支一支排），ins = 有留邊圓角的格子 ---- */
   { key:'moonbeam', slug:'moonbeam', cat:'2d', title:'Moonbeam', head:'r wide end',
     text:['Moonbeam 是一個連接跨鏈應用程式的區塊鏈網路，專為其生態系統中的開發者、使用者與貢獻者所打造。',
           '在 Moonbeam 的網站設計中，主要使用了 Glimmer, Shimmer, Rolling 這幾種動態來表現神秘有機的感覺，而我的動態設計也著重於強調這幾種特色，再以緊湊但流暢的節奏，銜接傳達的概念。'],
