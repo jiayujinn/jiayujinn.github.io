@@ -178,13 +178,34 @@ section.open .panel{visibility:visible;transition:none}
 /* 2D projects: text on the left, media on the right; phones show the text on top */
 .ph.r.end{border-bottom:var(--line)}
 /* Moonbeam: the picture is never taller than the visible area, so its bottom is not cut */
-.ph.r.wide{grid-template-columns:minmax(0,calc(50% - 2px)) min(34.335%,max(240px,calc((100dvh - 304px)*.8)))}
+.ph.r.wide{--w:min(calc((100vw - 42px)*.34335),max(240px,calc((100dvh - 304px)*.8)));grid-template-columns:var(--w) minmax(0,1fr)}
 .ph.r.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* fit: two pictures side by side, never taller than the visible area (--r = width / height) */
-.ph.r.tri.fit{--w:min(calc((100% - 8px) / 3),max(160px,calc((100dvh - 304px)*var(--r))));grid-template-columns:minmax(0,calc(50% - 2px)) var(--w) var(--w)}
-/* both start on the centre line, like the 3D projects; pictures too wide for half a page reach left past it */
+.ph.r.tri.fit{--w:min(calc((100vw - 50px)/3),max(160px,calc((100dvh - 304px)*var(--r))));grid-template-columns:var(--w) var(--w) minmax(0,1fr)}
+/* these keep the pictures on the left; the text starts on the centre line, or 30px after the pictures when they reach past it */
+@media (min-width:601px){
+  .ph.r.wide .l,.ph.r.fit .l{order:9;padding-left:0;margin-left:max(26px,calc((100vw - 42px)/2 + 2px - var(--used)))}
+  .ph.r.wide{--used:calc(var(--w) + 4px)}
+  .ph.r.fit{--used:calc(var(--w)*2 + 8px)}
+}
 /* every project: the text keeps one third of the page, whatever the pictures do */
-@media (min-width:601px){.ph .l{max-width:calc((100vw - 50px)/3)}}
+@media (min-width:601px){.ph .l{max-width:calc((100vw - 50px)/3)}.ph.r.wide .l,.ph.r.fit .l{max-width:calc((100vw - 50px)/3 - 30px)}}
+/* main picture of the other projects: its bottom sits right on the CONTACT line.
+   --H visible height, --r width/height, --k how much of the width must stay visible (the rest may be trimmed at the sides),
+   --W / --T the picture's width / height. It starts on the centre line and only reaches left past it when it has to. */
+@media (min-width:601px){
+  .ph.m{--r:1.7778;--k:.94;--H:max(200px,calc(100dvh - 304px));
+    --half:calc((100vw - 46px)/2);--cap:calc((100vw - 42px)*2/3 - 4px);
+    --W:min(var(--cap),max(min(var(--half),calc(var(--H)*var(--r))),calc(var(--H)*var(--r)*var(--k))));
+    --T:min(var(--H),calc(var(--W)/(var(--r)*var(--k))));
+    grid-template-columns:minmax(0,calc(50% - 2px)) var(--W);column-gap:4px}
+  .ph.m.a{--r:1}
+  .ph.m.b{--r:2;--k:.85}
+  .ph.m>.c,.ph.m>.ins,.ph.m>.duo{height:var(--T);aspect-ratio:auto}
+  .ph.m>.duo{align-self:start}
+  .ph.m>.duo>.c{height:100%;aspect-ratio:auto}
+  .ph.m>.ins>.c{flex:1;min-height:0;aspect-ratio:auto}
+}
 .ph.r+.mg{padding-bottom:10px}
 /* inset tile: small margin and rounded corners, in proportion with the tiles that have them in the footage */
 .ins{padding:1.148%;display:flex;flex-direction:column;justify-content:center}
@@ -587,7 +608,7 @@ function projectHTML(i){
   const pad = k => String(k+1).padStart(2,'0');
   const vars = p.gap ? ` style="--g:${p.gap}px${p.ratio ? `;--r:${p.ratio}` : ''}"` : '';
   const right = p.media ? p.media.map(item).join('') : p.duo ? `<div class="duo">${p.duo.map(m=>cell(m)).join('')}</div>` : cell(p.hero);
-  const body = `<div class="ph ${p.head}"${vars}>${intro(p)}${right}</div>`
+  const body = `<div class="ph ${p.head}${/wide|fit/.test(p.head) ? '' : ' m'}"${vars}>${intro(p)}${right}</div>`
     + (p.steps ? steps(p.steps, p.key) : p.media ? (p.grid ? grid(p.grid) : '') : `<h2 class="tbar">WORK IN PROGRESS</h2>${grid(p.grid, p.mt)}`);
   return body + `
     <div class="pager">
