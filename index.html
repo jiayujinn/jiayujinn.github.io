@@ -184,10 +184,8 @@ section.open .panel{visibility:visible;transition:none}
 .ph.r.tri.fit{--w:min(calc((100vw - 50px)/3),max(160px,calc((100dvh - 304px)*var(--r))));grid-template-columns:var(--w) var(--w) minmax(0,1fr)}
 /* these keep the pictures on the left; the text follows 80px after them (4px grid gap + 76px) */
 @media (min-width:601px){.ph.r.wide .l,.ph.r.fit .l,.ph.m.a .l{order:9;padding-left:0;margin-left:76px}}
-/* every project: the text keeps one third of the page, whatever the pictures do */
-@media (min-width:601px){.ph .l{max-width:calc((100vw - 50px)/3 - 30px)}.ph.m:not(.a) .l{padding-left:60px;max-width:calc((100vw - 50px)/3 + 30px)}}
-/* text on the right side, and Gen 2: it fills the free space, 100px short of the edge / the pictures */
-@media (min-width:601px){.ph.m.a .l,.ph.m.b .l,.ph.r.wide .l,.ph.r.fit .l{max-width:none}.ph.m.a .txt,.ph.r.wide .txt,.ph.r.fit .txt{padding-right:100px}.ph.m.b .txt{padding-right:96px}}
+/* every project: the text fills the free space, 60px from the left edge and 100px short of the pictures / the right edge */
+@media (min-width:601px){.ph .txt{padding-right:100px}.ph.m:not(.a) .l{padding-left:60px}.ph.m:not(.a) .txt{padding-right:96px}}
 /* main picture of the other projects: its bottom sits right on the CONTACT line.
    --H visible height, --r width/height, --k how much of the width must stay visible (the rest may be trimmed at the sides),
    --W / --T the picture's width / height. It starts on the centre line and only reaches left past it when it has to. */
