@@ -162,7 +162,7 @@ section.open .panel{visibility:visible;transition:none}
   <!-- ================= WORK ================= -->
   <section id="s-work" data-k="work">
     <button class="row" data-go="work"><span>02</span><span>WORK</span></button>
-    <div class="cats" role="group" aria-label="Work categories"><button type="button" data-cat="anim" aria-label="3D Work">3D</button><button type="button" data-cat="2d" aria-label="2D Work">2D</button><button type="button" data-cat="tech" aria-label="Technical Work">TECH</button></div>
+    <div class="cats" role="group" aria-label="Work categories"><button type="button" data-cat="2d" aria-label="2D Work">2D</button><button type="button" data-cat="anim" aria-label="3D Work">3D</button><button type="button" data-cat="tech" aria-label="Technical Work">TECH</button></div>
     <div class="cnt"><button type="button" data-cs="-1" aria-label="Previous project">&lt;</button><span id="cnt"></span><button type="button" data-cs="1" aria-label="Next project">&gt;</button></div>
     <div class="panel" id="work-panel">
 <style>
@@ -498,8 +498,11 @@ const indexOfHash = h => {
   return PROJECTS.findIndex(p => p.slug === sl);
 };
 /* project indexes by category, in PROJECTS order */
-const CATS = {anim:[], '2d':[], tech:[]};
+const CATS = {'2d':[], anim:[], tech:[]};
 PROJECTS.forEach((p, k) => CATS[p.cat].push(k));
+/* swipe order runs through every category: 2D, 3D, TECH, then back to 2D */
+const ORDER = Object.values(CATS).flat();
+const FIRST = CATS.anim[0];   // the site opens on 3D
 /* a category with no projects yet keeps its button hidden */
 document.querySelectorAll('.cats button').forEach(b => { if (!CATS[b.dataset.cat].length) b.hidden = true; });
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -525,7 +528,7 @@ const steps = (list, key) => `<h2 class="tbar">Pipeline</h2><div class="steps">$
 const intro = p => `<div class="l"><h1>${esc(p.title).replace('Elysium System ', 'Elysium System<br class="mb"> ')}</h1><div class="txt">${(isEN() ? EN.projects[p.key].text : p.text).map(t=>`<p>${esc(t)}</p>`).join('')}</div>${
   p.stats ? `<div class="stats"><div>${p.stats.map(([k,v])=>`<div><b>${k}</b><strong>${esc(v)}</strong></div>`).join('')}</div></div>` : ''}</div>`;
 
-let cur = 0;
+let cur = FIRST;
 function projectHTML(i){
   const p = PROJECTS[i], L = CATS[p.cat], n = L.length, j = L.indexOf(i);
   const pad = k => String(k+1).padStart(2,'0');
@@ -744,9 +747,9 @@ const up = e => {
   if (e.type === 'pointerup' && single && !moved && !e.target.closest('.x') && !inside(e.clientX, e.clientY)) closeViewer();
 };
 lb.addEventListener('pointerup', up); lb.addEventListener('pointercancel', up);
-/* next / previous project inside the current category (wraps around) */
+/* next / previous project; the end of a category continues into the next one */
 function stepProject(d){
-  const L = CATS[PROJECTS[cur].cat], m = L.length;
+  const L = ORDER, m = L.length;
   if (m < 2) return;
   dir = d;
   location.hash = hashOf(L[(L.indexOf(cur) + d + m) % m]);
@@ -894,7 +897,7 @@ langBtn.addEventListener('click', () => {
   applyLang(); renderProject(cur); wp.scrollTop = y;
 });
 applyLang();
-renderProject(0);
+renderProject(FIRST);
 route();
 }
 </script>
