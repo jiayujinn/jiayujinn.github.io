@@ -125,7 +125,7 @@ section.open .panel{visibility:visible;transition:none}
 .skill:last-child{border-right:0}
 .skill h3{display:flex;align-items:center;gap:20px;font-weight:500;font-size:24px;line-height:30px}
 .skill h3 i{flex:none;width:10px;height:11px;border:var(--line)}
-.skill p{padding:10px 0 10px 30px;text-wrap:pretty}   /* text lines up with the title, past the square */
+.skill p{padding:10px 0 10px 30px}   /* text lines up with the title, past the square */
 .exps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .ex{display:flex;flex-direction:column;gap:10px;padding:10px 0 20px 20px;border-right:var(--line)}
 .ex:last-child{border-right:0}
@@ -475,7 +475,7 @@ function renderAbout(){
   document.getElementById('bio').textContent = isEN() ? EN.bio : ZH.bio;
   [0,1].forEach(k => document.getElementById('edu'+(k+1)).textContent = (isEN() ? EN.edu : ZH.edu)[k]);
   document.getElementById('skills').innerHTML = SKILLS.map(([t,d], k) =>
-    `<div class="skill"><h3><i></i>${t.replace('&','&amp;')}</h3><p>${isEN() ? EN.skills[k] : d}</p></div>`).join('');
+    `<div class="skill"><h3><i></i>${t.replace('&','&amp;')}</h3><p>${isEN() ? EN.skills[k] : d.replace(/.{3}$/, '<span style="white-space:nowrap">$&</span>')}</p></div>`).join('');
   document.getElementById('exps').innerHTML = EXPS.map(([d,r,li,tg], k) => (li = isEN() ? EN.exps[k] : li,
     `<div class="ex"><div class="top"><time>${d}</time><h3>${r}</h3><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="tags">${tg.map(x=>`<span>${x}</span>`).join('')}</div></div>`)).join('');
 }
