@@ -28,7 +28,7 @@
 @font-face{font-family:Inter;font-weight:500;font-style:italic;font-display:swap;src:url(assets/fonts/inter-latin-500-italic.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
-:root{--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light;--ink:#000;--line:1px solid currentColor;--pad:30px;--ease:cubic-bezier(.55,0,.15,1);--dur:.45s;--fade:.7s}
+:root{--paper:#f3f2ef;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light;--ink:#000;--line:1px solid currentColor;--pad:30px;--ease:cubic-bezier(.55,0,.15,1);--dur:.45s;--fade:.7s}
 *{box-sizing:border-box;min-width:0;margin:0}
 *{scrollbar-width:none;-ms-overflow-style:none}
 *::-webkit-scrollbar{display:none}
@@ -36,7 +36,7 @@
 body.diff #frame ::selection{background:#fff;color:#000}
 img::selection{background:transparent}
 html,body{height:100%}
-body{background:#fff;color:var(--ink);font:400 16px/27px Inter,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font:400 16px/27px Inter,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid currentColor;outline-offset:-4px}
@@ -46,7 +46,7 @@ a{color:inherit;text-decoration:none}
 #bg{position:fixed;inset:0;background:#0b1418 url(assets/home-bg.jpg) center/cover no-repeat}
 #bg video{width:100%;height:100%;object-fit:cover;display:block}
 /* white sheet that fades away to reveal the photo; the frame never blends against its own background */
-#cover{position:fixed;inset:0;background:#fff;transition:opacity var(--fade) var(--ease)}
+#cover{position:fixed;inset:0;background:var(--paper);transition:opacity var(--fade) var(--ease)}
 body.dark #cover{opacity:0}
 
 /* ---------- Frame ---------- */
@@ -273,6 +273,8 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 #lb .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;width:44px;height:44px;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;border:0;cursor:pointer}
 #lb .x svg{width:18px;height:18px}
 .c.fill{height:100%}
+/* footage with white gutters: a multiply layer turns that white into the page colour */
+.c.paper::after{content:"";position:absolute;inset:-1px;background:var(--paper);mix-blend-mode:multiply;pointer-events:none}
 /* media overfill the tile by 1px on each side so sub-pixel rounding never shows the tile's black background */
 .media-el{display:block;position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);max-width:none;object-fit:cover}
 /* the still frame stays on top until the video has really drawn its first picture (no black flash) */
@@ -386,8 +388,8 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 {
 /* ---------- About: skills ---------- */
 const SKILLS = [
-  ['FX Simulation','製作流體、煙霧與粒子等物理模擬，在視覺效果與運算成本之間取得平衡。'],
-  ['Procedural Process','以節點式的非破壞性流程，依畫面需求建立專屬工具，優化創作效率、擴展創作空間，並能層層疊加變化，做出獨一無二的效果。'],
+  ['Procedural FX','以節點式的非破壞性流程，製作流體、煙霧與粒子等物理模擬，並依畫面需求建立專屬工具，兼顧視覺效果、運算成本與調整彈性。'],
+  ['Concept & Motion','從影像想傳達的感受與目標出發，設計視覺風格、動態與節奏，讓畫面的每個細節都服務於同一個概念。'],
   ['Shading & Lighting','依物件材質特性建立材質與燈光配置，讓特效與畫面整體質感融合。'],
   ['Technical Exploration','持續嘗試新技術，探索更多視覺可能，並提升工作效率與畫面品質。近期正在探索 Claude MCP 與 ComfyUI 在製作流程中的應用。'],
 ];
@@ -402,8 +404,8 @@ const EXPS = [
 const EN = {
   bio:'FX Artist with 10 years of experience in animation and 3D production, including over 6 years full-time. I specialize in physics-based simulations of fluids, smoke and particles in Houdini, built with procedural workflows.',
   skills:[
-    'Physics-based simulations of fluids, smoke and particles, balancing visual quality against computational cost.',
-    'Node-based, non-destructive workflows with custom tools built for each shot, streamlining production, opening up creative room, and layering variations into one-of-a-kind effects.',
+    'Fluid, smoke and particle simulations built in node-based, non-destructive workflows, with custom tools for each shot, balancing visual quality, computational cost and room for changes.',
+    'Starting from the feeling and goal a piece needs to convey, then designing its look, motion and rhythm so that every detail serves the same idea.',
     'Material and lighting setups matched to each object\u2019s surface properties, so effects blend seamlessly into the shot.',
     'Continually testing new technologies to open up visual possibilities and improve both efficiency and image quality. Currently exploring how Claude MCP and ComfyUI can fit into production workflows.',
   ],
@@ -547,9 +549,9 @@ const PROJECTS = [
           '為了營造新穎科技的感覺，我在動態上使用快速簡潔的節奏，同時在圖像的動態上展現數位科技的軌跡。'],
     media:[{ins:vid('2d-emp-graphic.jpg','681/376','assets/v/empirical-graphic.mp4')}],
     grid:[ ['repeat(2,minmax(0,1fr))', {ins:vid('2d-emp-scroll.jpg','681/376','assets/v/empirical-scroll.mp4')}, {ins:vid('2d-emp-headline.jpg','681/376','assets/v/empirical-headline.mp4')}],
-           ['repeat(2,minmax(0,1fr))', vid('2d-emp-palette.jpg','16/9','assets/v/empirical-palette.mp4'), vid('2d-emp-mobile.jpg','16/9','assets/v/empirical-mobile.mp4')],
-           ['repeat(2,minmax(0,1fr))', vid('2d-emp-bento.jpg','16/9','assets/v/empirical-bento.mp4'), {ins:vid('2d-emp-footnote.jpg','681/376','assets/v/empirical-footnote.mp4')}],
-           ['repeat(2,minmax(0,1fr))', vid('2d-emp-composition.jpg','16/9','assets/v/empirical-composition.mp4'), {ins:vid('2d-emp-marquee.jpg','681/376','assets/v/empirical-marquee.mp4')}] ] },
+           ['repeat(2,minmax(0,1fr))', {...vid('2d-emp-palette.jpg','16/9','assets/v/empirical-palette.mp4'),paper:true}, {...vid('2d-emp-mobile.jpg','16/9','assets/v/empirical-mobile.mp4'),paper:true}],
+           ['repeat(2,minmax(0,1fr))', {...vid('2d-emp-bento.jpg','16/9','assets/v/empirical-bento.mp4'),paper:true}, {ins:vid('2d-emp-footnote.jpg','681/376','assets/v/empirical-footnote.mp4')}],
+           ['repeat(2,minmax(0,1fr))', {...vid('2d-emp-composition.jpg','16/9','assets/v/empirical-composition.mp4'),paper:true}, {ins:vid('2d-emp-marquee.jpg','681/376','assets/v/empirical-marquee.mp4')}] ] },
   { key:'vsofff', slug:'vs-offf', cat:'2d', title:'VS OFFF', ratio:.5625, head:'r tri fit end', gap:4,
     text:['View Source 是一家專注於策略、品牌與數位領域的工作室。',
           '這次我幫 View Source 製作要前往巴塞隆納進行座談會的社群媒體貼文，我使用輕快的動態，以及解構的文字效果，來展現 View Source 設計、獨特、有想法的那一面。'],
@@ -584,7 +586,7 @@ const cell = (m, cls='', w) => {
   const st = [w ? `width:${w}px` : '', m.ar && m.ar!=='auto' ? `--ar:${m.ar}` : '', m.mar ? `--mar:${m.mar}` : '', m.o ? `--o:${m.o}` : ''].filter(Boolean).join(';');
   const fs = m.v ? `<button class="fs" type="button" aria-label="Play fullscreen"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6V1h5M12 1h5v5M17 12v5h-5M6 17H1v-5"/></svg></button>` : '';
   const pp = m.v ? `<span class="pp" aria-hidden="true"><svg viewBox="0 0 22 22" fill="#fff"><path d="M3 1.5v19L20 11z"/></svg></span>` : '';
-  return `<div class="c ${cls}${m.v ? ' vid' : ''}${m.desk ? ' desk' : ''}"${st ? ` style="${st}"` : ''}>${media(m)}${pp}${fs}</div>`;
+  return `<div class="c ${cls}${m.v ? ' vid' : ''}${m.desk ? ' desk' : ''}${m.paper ? ' paper' : ''}"${st ? ` style="${st}"` : ''}>${media(m)}${pp}${fs}</div>`;
 };
 const ins = m => `<div class="ins">${cell(m)}</div>`;
 const item = x => x.ins ? ins(x.ins) : x.stack ? `<div class="stk"${x.gap ? ` style="gap:${x.gap}px"` : ''}>${x.stack.map(item).join('')}</div>`
