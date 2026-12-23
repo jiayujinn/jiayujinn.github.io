@@ -180,6 +180,10 @@ section.open .panel{visibility:visible;transition:none}
 /* Moonbeam: the picture is never taller than the visible area, so its bottom is not cut */
 .ph.r.wide{grid-template-columns:minmax(0,1fr) min(34.335%,max(240px,calc((100dvh - 304px)*.8)))}
 .ph.r.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* fit: two pictures side by side, never taller than the visible area (--r = width / height) */
+.ph.r.tri.fit{--w:min(calc((100% - 8px) / 3),max(160px,calc((100dvh - 304px)*var(--r))));grid-template-columns:minmax(0,1fr) var(--w) var(--w)}
+/* the text keeps one third of the page, whatever the pictures do */
+@media (min-width:601px){.ph.r.wide .l,.ph.r.fit .l{max-width:calc((100vw - 50px)/3)}}
 .ph.r+.mg{padding-bottom:10px}
 /* inset tile: small margin and rounded corners, in proportion with the tiles that have them in the footage */
 .ins{padding:1.148%;display:flex;flex-direction:column;justify-content:center}
@@ -526,11 +530,11 @@ const PROJECTS = [
            ['repeat(2,minmax(0,1fr))', vid('2d-emp-palette.jpg','16/9','assets/v/empirical-palette.mp4'), vid('2d-emp-mobile.jpg','16/9','assets/v/empirical-mobile.mp4')],
            ['repeat(2,minmax(0,1fr))', vid('2d-emp-bento.jpg','16/9','assets/v/empirical-bento.mp4'), {ins:vid('2d-emp-footnote.jpg','681/376','assets/v/empirical-footnote.mp4')}],
            ['repeat(2,minmax(0,1fr))', vid('2d-emp-composition.jpg','16/9','assets/v/empirical-composition.mp4'), {ins:vid('2d-emp-marquee.jpg','681/376','assets/v/empirical-marquee.mp4')}] ] },
-  { key:'vsofff', slug:'vs-offf', cat:'2d', title:'VS OFFF', head:'r tri end', gap:4,
+  { key:'vsofff', slug:'vs-offf', cat:'2d', title:'VS OFFF', ratio:.5625, head:'r tri fit end', gap:4,
     text:['View Source 是一家專注於策略、品牌與數位領域的工作室。',
           '這次我幫 View Source 製作要前往巴塞隆納進行座談會的社群媒體貼文，我使用輕快的動態，以及解構的文字效果，來展現 View Source 設計、獨特、有想法的那一面。'],
     media:[vid('2d-vsofff.jpg','9/16','assets/v/vsofff.mp4'), vid('2d-vsofff-icon.jpg','9/16','assets/v/vsofff-icon.mp4')] },
-  { key:'daphne', slug:'daphne', cat:'2d', title:'Daphne', head:'r tri end', gap:4,
+  { key:'daphne', slug:'daphne', cat:'2d', title:'Daphne', ratio:.8, head:'r tri fit end', gap:4,
     text:['Daphne 是 Paige DeSorbo 推出的「即刻放鬆」居家服系列，專為紐約各種不同的生活方式所打造。',
           '這次是為 Daphne 設計他們的搶先體驗線上註冊邀請函，主要播放媒體是 instagram，針對 Daphne 的品牌個性，我使用放射狀的設計來呈現綻放豐盈的感覺，並且以較柔和的動態曲線來呈現慵懶的居家氛圍。'],
     media:[vid('2d-daphne-2.jpg','4/5','assets/v/daphne-signup-2.mp4'), vid('2d-daphne.jpg','4/5','assets/v/daphne-signup.mp4')] },
@@ -580,7 +584,7 @@ let cur = FIRST;
 function projectHTML(i){
   const p = PROJECTS[i], L = CATS[p.cat], n = L.length, j = L.indexOf(i);
   const pad = k => String(k+1).padStart(2,'0');
-  const vars = p.gap ? ` style="--g:${p.gap}px"` : '';
+  const vars = p.gap ? ` style="--g:${p.gap}px${p.ratio ? `;--r:${p.ratio}` : ''}"` : '';
   const right = p.media ? p.media.map(item).join('') : p.duo ? `<div class="duo">${p.duo.map(m=>cell(m)).join('')}</div>` : cell(p.hero);
   const body = `<div class="ph ${p.head}"${vars}>${intro(p)}${right}</div>`
     + (p.steps ? steps(p.steps, p.key) : p.media ? (p.grid ? grid(p.grid) : '') : `<h2 class="tbar">WORK IN PROGRESS</h2>${grid(p.grid, p.mt)}`);
