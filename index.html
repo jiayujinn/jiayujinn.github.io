@@ -311,8 +311,15 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 .pager button{display:flex;align-items:center;gap:10px}
 .pager button:last-child{justify-content:flex-end}
 .pager .arr path{vector-effect:non-scaling-stroke;stroke-width:1px}
-.pager .arr{display:block;flex:none;width:54px;height:47px;margin:-8px 0;position:relative;top:-1px;transition:transform .25s}
-.pager button:first-child:hover .arr{transform:translateX(-8px)}.pager button:last-child:hover .arr{transform:translateX(8px)}
+.pager .arr{display:block;flex:none;width:54px;height:47px;margin:-8px 0;position:relative;top:-1px}
+/* with a mouse: each arrow rests in the middle of its half and runs to the edge on hover; touch screens keep them at the edges */
+@media (hover:hover) and (min-width:601px){
+  .pager .arr{transition:left .35s var(--ease),right .35s var(--ease)}
+  .pager button:first-child .arr{left:calc(50% - 27px)}
+  .pager button:last-child .arr{right:calc(50% - 27px)}
+  .pager button:first-child:hover .arr,.tabbing .pager button:first-child:focus-visible .arr{left:0}
+  .pager button:last-child:hover .arr,.tabbing .pager button:last-child:focus-visible .arr{right:0}
+}
 </style>
       <div id="proj" class="proj"></div>
     </div>
