@@ -294,7 +294,7 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 @media (min-width:601px){.ph h1{padding-right:96px}}
 @media (min-width:601px){
   .ph{position:relative}
-  .dn{position:absolute;left:60px;top:calc(100dvh - var(--bars) - 54px);width:36px;height:36px;border:var(--line);overflow:hidden;display:block;transition:opacity .25s,visibility .25s}
+  .dn{position:absolute;left:60px;top:calc(100dvh - var(--bars) - 54px);width:36px;height:36px;border:var(--line);overflow:hidden;display:block;transition:opacity .125s,visibility .125s}
   .ph.a .dn{left:auto;right:100px}
   .dn svg{position:absolute;inset:0;width:100%;height:100%;animation:dn-out .35s cubic-bezier(.7,0,.3,1)}
   .dn.in svg{animation-delay:.7s}
@@ -728,8 +728,14 @@ const pos = {};
   const wp = document.getElementById('work-panel');
   new ResizeObserver(fitMore).observe(wp);
   document.fonts.ready.then(fitMore);
+  let lastY = 0;
   wp.addEventListener('scroll', () => {
-    wp.classList.toggle('moved', wp.scrollTop > 20);
+    /* the "more below" button fades out on the way down and back in on the way up, once its place is in view */
+    const y = wp.scrollTop, dy = y - lastY;
+    if (y <= 20) wp.classList.remove('moved');
+    else if (dy > 1) wp.classList.add('moved');
+    else if (dy < -1) wp.classList.toggle('moved', y > wp.clientHeight * .6);
+    lastY = y;
     if (document.getElementById('s-work').classList.contains('open') && !anim.length) pos[cur] = wp.scrollTop;
   }, {passive:true});
   /* swipe left / right to change project (touch screens) */
