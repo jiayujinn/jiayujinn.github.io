@@ -137,18 +137,21 @@ section.open .panel{visibility:visible;transition:none}
 .skill h3 i{flex:none;width:10px;height:11px;border:var(--line)}
 .skill p{padding:0 0 10px 30px}   /* text lines up with the title, past the square */
 .exps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.ex{display:flex;flex-direction:column;gap:10px;padding:10px 0 20px 20px;border-right:var(--line)}
+/* --in: everything lines up with the text, only the dashes stand out to the left.
+   Visible gaps: 30 above the date and around the tools, 20 between date, title and text (desktop 27 and 18) */
+.ex{--in:16.1px;--g1:28.4px;--g2:14.1px;--g3:9.6px;--g4:25px;--g5:29px;--g6:25px;
+  display:flex;flex-direction:column;padding:var(--g1) 0 var(--g5) 20px;border-right:var(--line)}
 .ex:last-child{border-right:0}
-.ex .top{flex:1;display:flex;flex-direction:column;gap:10px}
-.ex time,.ex .d{font:400 12px/30px var(--mono)}
-.ex h3{font-weight:500;font-size:20px;line-height:30px}
-.ex ul{list-style:none;padding:0 20px 5px 0;font-size:14px;line-height:1.5}
-.ex li{padding-left:1.15em;text-indent:-1.15em}
-.ex li::before{content:"-\00a0\00a0"}
-.ex .tags{display:flex;flex-wrap:wrap;gap:10px;padding-right:20px}
+.ex .top{flex:1;display:flex;flex-direction:column}
+.ex time{font:400 12px/1 var(--mono);padding-left:var(--in)}
+.ex h3{font-weight:500;font-size:20px;line-height:1.2;margin-top:var(--g2);padding-left:var(--in)}
+.ex ul{list-style:none;margin-top:var(--g3);padding:0 20px 0 0;font-size:14px;line-height:1.5}
+.ex li{position:relative;padding-left:var(--in)}
+.ex li::before{content:"-";position:absolute;left:0}
+.ex .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--g4);padding:0 20px 0 var(--in)}
 .ex .tags span{border:var(--line);padding:5px 10px;font:400 12px/20px var(--mono);white-space:nowrap}
-.edu{border-right:0}
-.edu p{font-size:14px;line-height:1.5;padding:0 20px 5px 0}
+.edu{border-right:0;padding-bottom:var(--g6)}
+.edu p{font-size:14px;line-height:1.5;margin-top:var(--g3);padding:0 20px 0 var(--in)}
 </style>
       <div class="intro">
         <h1><span lang="zh-Hant">金家羽</span><span>JIAYUJIN</span></h1>
@@ -360,8 +363,9 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   .skill h3{font-size:calc(16*var(--u));line-height:calc(24*var(--u));gap:calc(16*var(--u))}
   .skill h3 i{width:calc(8*var(--u));height:calc(9*var(--u))}
   .skill p{padding-left:calc(24*var(--u));font-size:calc(13*var(--u))}
-  .ex{padding-left:calc(16*var(--u))}
-  .ex h3,.st h3{font-size:calc(16*var(--u));line-height:calc(24*var(--u))}
+  .ex{--in:calc(14.95*var(--u));--g1:calc(25.4*var(--u));--g2:calc(12.6*var(--u));--g3:calc(9.3*var(--u));--g4:calc(21.5*var(--u));--g5:calc(27*var(--u));--g6:calc(21.5*var(--u));padding-left:calc(16*var(--u))}
+  .ex h3{font-size:calc(16*var(--u))}
+  .st h3{font-size:calc(16*var(--u));line-height:calc(24*var(--u))}
   .ex ul,.edu p,.st p{font-size:calc(13*var(--u))}
   .ex ul{padding-right:calc(31*var(--u))}   /* as wide as the space left of the text; same idea in .skill */
   .ex .tags{gap:calc(8*var(--u))}
