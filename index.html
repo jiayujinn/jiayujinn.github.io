@@ -189,6 +189,9 @@ section.open .panel{visibility:visible;transition:none}
 .ph .l{display:flex;flex-direction:column;gap:10px;padding:0 0 0 var(--pad)}
 .ph h1{font-weight:500;font-size:48px;line-height:60px;white-space:normal}
 .ph .txt{padding:20px 80px 0 0}
+.ci{display:grid;grid-template-columns:calc(64*var(--u,1px)) 1fr;margin:calc(24*var(--u,1px)) 0 0;font:400 calc(10*var(--u,1px))/1.7 var(--mono)}
+.ci{color:#767676}.ci dd{margin:0}
+@media (max-width:600px){.ci{grid-template-columns:72px 1fr;margin-top:23.3px;font-size:11px}}
 .ph.b{padding-bottom:20px}
 .ph.b .l{padding-bottom:30px}
 .ph.w{padding-bottom:0}
@@ -714,7 +717,20 @@ const metric = m => m.length ? `<div class="mt">${m.map(([v,u]) => `<span><b>${e
 const steps = (list, key) => `<h2 class="tbar">Pipeline</h2><div class="steps">${list.map((x, k) => (x = isEN() && EN.projects[key].steps ? {...x, t:EN.projects[key].steps[k][0], d:EN.projects[key].steps[k][1]} : x, `<div class="st">
     <div class="sq"${x.sq.bg ? ` style="--bg:${x.sq.bg}"` : ''}>${cell(x.sq, x.sq.cov ? 'cov' : '')}</div>
     <div class="tx"><div><span class="n">${String(k+1).padStart(2,'0')}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div>${metric(x.m)}</div></div>`)).join('')}</div>`;
-const intro = p => `<div class="l"><h1>${esc(p.title).replace('Elysium System ', 'Elysium System<br class="mb"> ').replace('Gen ', 'Gen\u00a0')}</h1><div class="txt">${(isEN() ? EN.projects[p.key].text : p.text).map(t=>`<p>${esc(t)}</p>`).join('')}</div>${
+/* credits under the project text: [client, studio, year, role]; the same in both languages */
+const CREDITS = {
+  fpa:      ['Floating Point Art','Floating Point Art','2023','FX Design'],
+  xstep:    ['Xstep','Floating Point Art','2023','FX Design'],
+  rivon:    ['Rivon','Floating Point Art','2023','FX Design'],
+  gen1:     ['Elysium System','Elysium System','2022','Pipeline Development, Project Management'],
+  gen2:     ['Elysium System','Elysium System','2022','Pipeline Development, Project Management'],
+  moonbeam: ['Moonbeam','View Source','2025','Motion Design'],
+  empirical:['Empirical','View Source','2025','Motion Design'],
+  vsofff:   ['View Source','View Source','2025','Motion Design'],
+  daphne:   ['Daphne','View Source','2025','Motion Design'],
+};
+const credits = c => `<dl class="ci">${['CLIENT','STUDIO','YEAR','ROLE'].map((k,n) => c[n] ? `<dt>${k}</dt><dd>${esc(c[n])}</dd>` : '').join('')}</dl>`;
+const intro = p => `<div class="l"><h1>${esc(p.title).replace('Elysium System ', 'Elysium System<br class="mb"> ').replace('Gen ', 'Gen\u00a0')}</h1><div class="txt">${(isEN() ? EN.projects[p.key].text : p.text).map(t=>`<p>${esc(t)}</p>`).join('')}${CREDITS[p.key] ? credits(CREDITS[p.key]) : ''}</div>${
   p.stats ? `<div class="stats"><div>${p.stats.map(([k,v])=>`<div><b>${k}</b><strong>${esc(v)}</strong></div>`).join('')}</div></div>` : ''}</div>`;
 
 const more = (a => `<button class="dn in" aria-label="Scroll down">${a}${a}</button>`)('<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" aria-hidden="true"><path d="M18 11.5v13M13 19.5l5 5 5-5"/></svg>');
