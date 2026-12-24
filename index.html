@@ -189,9 +189,9 @@ section.open .panel{visibility:visible;transition:none}
 .ph .l{display:flex;flex-direction:column;gap:10px;padding:0 0 0 var(--pad)}
 .ph h1{font-weight:500;font-size:48px;line-height:60px;white-space:normal}
 .ph .txt{padding:20px 80px 0 0}
-.ci{display:grid;grid-template-columns:calc(64*var(--u,1px)) 1fr;margin:calc(24*var(--u,1px)) 0 0;font:400 calc(10*var(--u,1px))/1.7 var(--mono)}
-.ci dt{color:#767676}.ci dd{margin:0}
-@media (max-width:600px){.ci{grid-template-columns:72px 1fr;margin-top:23.3px;font-size:11px}}
+.ci{display:flex;flex-wrap:wrap;column-gap:calc(20*var(--u,1px));margin-top:calc(24*var(--u,1px));font:400 calc(10*var(--u,1px))/calc(18*var(--u,1px)) var(--mono)}
+.ci span{white-space:nowrap}
+@media (max-width:600px){.ci{column-gap:14px;margin-top:23.3px;font-size:11px;line-height:18px}}
 .ph.b{padding-bottom:20px}
 .ph.b .l{padding-bottom:30px}
 .ph.w{padding-bottom:0}
@@ -729,7 +729,7 @@ const CREDITS = {
   vsofff:   ['View Source','View Source','2025','Motion Design'],
   daphne:   ['Daphne','View Source','2025','Motion Design'],
 };
-const credits = c => `<dl class="ci">${['CLIENT','STUDIO','YEAR','ROLE'].map((k,n) => c[n] ? `<dt>${k}</dt><dd>${esc(c[n])}</dd>` : '').join('')}</dl>`;
+const credits = c => `<div class="ci">${[...new Set([c[1], c[2], ...c[3].split(', ')])].map(x => `<span>${esc(x)}</span>`).join('')}</div>`;   // client is left out: it is always the title or the studio
 const intro = p => `<div class="l"><h1>${esc(p.title).replace('Elysium System ', 'Elysium System<br class="mb"> ').replace('Gen ', 'Gen\u00a0')}</h1><div class="txt">${(isEN() ? EN.projects[p.key].text : p.text).map(t=>`<p>${esc(t)}</p>`).join('')}${CREDITS[p.key] ? credits(CREDITS[p.key]) : ''}</div>${
   p.stats ? `<div class="stats"><div>${p.stats.map(([k,v])=>`<div><b>${k}</b><strong>${esc(v)}</strong></div>`).join('')}</div></div>` : ''}</div>`;
 
