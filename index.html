@@ -72,8 +72,8 @@ nav .logo{border:0;padding:0 var(--pad);font-weight:500}
 nav .links{display:flex;margin-left:auto}
 nav .lang{display:flex;align-items:center;justify-content:center;width:48px;font-size:11px;font-weight:300;text-align:center}
 @media (hover:hover){nav .lang:hover{background:var(--ink);color:#fff}body.diff nav .lang:hover{color:#000}}
-nav .links a:hover,nav .links a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-body.diff nav .links a:hover{color:#000}
+nav .links a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (hover:hover){nav .links a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}body.diff nav .links a:hover{color:#000}}
 body.diff nav .links a.on:not(:hover){background:none;color:inherit}
 
 /* Accordion sections */
@@ -88,7 +88,7 @@ section.open{flex-grow:1}
 .row{flex:none;height:50px;display:flex;align-items:center;padding:0 var(--pad);font-size:24px;line-height:1;width:100%}
 .row span{width:150px}
 .row span:first-child{font-family:var(--mono);font-weight:300;font-size:.75em}
-.row:hover span:last-child{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+@media (hover:hover){.row:hover span:last-child{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}}
 /* WORK categories: at the right end of the WORK row, just before the counter */
 #s-work{position:relative}
 .cats{position:absolute;top:0;right:calc(var(--pad) + 108px);height:50px;display:flex;align-items:center;gap:10px;visibility:hidden}
@@ -99,7 +99,8 @@ section.open{flex-grow:1}
 .cnt button:last-child{padding-right:0}
 #s-work.open .cnt{visibility:visible}
 .cats button{border:var(--line);padding:5px 10px;font:400 12px/20px var(--mono);white-space:nowrap}
-.cats button:hover,.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (hover:hover){.cats button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}}   /* phones keep :hover on the last tapped button */
 .panel{flex:1;overflow-y:auto;overflow-x:hidden;visibility:hidden;transition:visibility 0s var(--dur)}
 section.open .panel{visibility:visible;transition:none}
 #proj{position:relative;overflow:hidden}
@@ -352,7 +353,7 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 <style>
 #s-contact .panel{display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .mail{display:block;width:100%;text-align:center;font-weight:500;font-size:8.06vw;line-height:.82;letter-spacing:-.01em;white-space:nowrap;padding-bottom:.02em}
-.mail:hover{font-style:italic}
+@media (hover:hover){.mail:hover{font-style:italic}}
 .copied{font:400 12px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:center;padding-bottom:16px;opacity:0;transition:opacity .2s}
 .copied.on{opacity:1}
 
