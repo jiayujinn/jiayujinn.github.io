@@ -138,8 +138,8 @@ section.open .panel{visibility:visible;transition:none}
 .skill p{padding:0 0 10px 30px}   /* text lines up with the title, past the square */
 .exps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 /* --in: everything lines up with the text, only the dashes stand out to the left.
-   Visible gaps: 30 above the date and around the tools, 20 between date, title and text (desktop 27 and 18) */
-.ex{--in:16.1px;--g1:28.4px;--g2:14.1px;--g3:9.6px;--g4:25px;--g5:29px;--g6:25px;
+   Every visible gap from top to bottom is the same: 30, on desktop 27 */
+.ex{--in:16.1px;--g1:28.4px;--g2:24.1px;--g3:19.6px;--g4:25px;--g5:29px;--g6:25px;
   display:flex;flex-direction:column;padding:var(--g1) 0 var(--g5) 20px;border-right:var(--line)}
 .ex:last-child{border-right:0}
 .ex .top{flex:1;display:flex;flex-direction:column}
@@ -359,11 +359,11 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   /* about */
   .intro{padding:calc(22*var(--u)) var(--pad)}
   .intro h1{font-size:calc(36*var(--u));line-height:calc(52*var(--u));padding:calc(14*var(--u)) 0}
-  .skill{padding:calc(22*var(--u)) calc(48*var(--u)) calc(14*var(--u)) var(--pad);gap:calc(8*var(--u))}
-  .skill h3{font-size:calc(16*var(--u));line-height:calc(24*var(--u));gap:calc(16*var(--u))}
+  .skill{padding:calc(23.2*var(--u)) calc(48*var(--u)) calc(22*var(--u)) var(--pad);gap:calc(18.2*var(--u))}   /* same even 27 gaps as .ex */
+  .skill h3{font-size:calc(16*var(--u));line-height:1.2;gap:calc(16*var(--u))}
   .skill h3 i{width:calc(8*var(--u));height:calc(9*var(--u))}
-  .skill p{padding-left:calc(24*var(--u));font-size:calc(13*var(--u))}
-  .ex{--in:calc(14.95*var(--u));--g1:calc(25.4*var(--u));--g2:calc(12.6*var(--u));--g3:calc(9.3*var(--u));--g4:calc(21.5*var(--u));--g5:calc(27*var(--u));--g6:calc(21.5*var(--u));padding-left:calc(16*var(--u))}
+  .skill p{padding:0 0 0 calc(24*var(--u));font-size:calc(13*var(--u));line-height:1.5}
+  .ex{--in:calc(14.95*var(--u));--g1:calc(25.4*var(--u));--g2:calc(21.6*var(--u));--g3:calc(18.3*var(--u));--g4:calc(21.5*var(--u));--g5:calc(27*var(--u));--g6:calc(21.5*var(--u));padding-left:calc(16*var(--u))}
   .ex h3{font-size:calc(16*var(--u))}
   .st h3{font-size:calc(16*var(--u));line-height:calc(24*var(--u))}
   .ex ul,.edu p,.st p{font-size:calc(13*var(--u))}
@@ -417,13 +417,13 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   .intro h1{font-size:32px;line-height:46px;padding:10px 0;gap:20px}
   .intro .txt{padding:10px 0 0;font-size:14px;line-height:1.5}
   .skills,.exps{grid-template-columns:1fr}
-  .skill{padding:18px 20px 22px;border-right:0;border-bottom:var(--line)}
+  .skill{padding:25.7px 20px 24.6px;gap:20.3px;border-right:0;border-bottom:var(--line)}
   .skill:last-child{border-bottom:0}
   .skill h3{font-size:20px;gap:15px}
   .skill p{padding:0 0 0 25px;font-size:14px;line-height:1.5}
   .ex{border-right:0;border-bottom:var(--line)}
   .ex:last-child,.edu{border-bottom:0}
-  .ex h3,.skill h3{font-size:18px}
+  .ex h3,.skill h3{font-size:18px;line-height:1.2}
   /* project header */
   .ph,.ph.b,.ph.w{display:block;padding:0}
   .ph .l,.ph.b .l,.ph.w .l{padding:20px;gap:10px}
