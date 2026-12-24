@@ -41,11 +41,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:none}
 /* only while moving with the Tab key: a thin dashed frame, or a dashed underline where a frame would look odd */
-.tabbing :focus-visible{outline:.5px dashed currentColor;outline-offset:3px}
-.tabbing .cats button:focus-visible{outline-color:var(--ink)}
+.tabbing :focus-visible{outline:.3px dashed currentColor;outline-color:color-mix(in srgb,currentColor 50%,transparent);outline-offset:3px}
+.tabbing .cats button:focus-visible{outline-color:var(--ink);outline-color:color-mix(in srgb,var(--ink) 50%,transparent)}
 .tabbing nav :focus-visible{outline-offset:-6px}
 .tabbing .row:focus-visible,.tabbing .cnt button:focus-visible,.tabbing .mail:focus-visible{outline:none}
-.tabbing .row:focus-visible span:last-child,.tabbing .cnt button:focus-visible{text-decoration:underline dashed;text-underline-offset:5px;text-decoration-thickness:.5px}
+.tabbing .row:focus-visible span:last-child,.tabbing .cnt button:focus-visible{text-decoration:underline dashed;text-underline-offset:5px;text-decoration-thickness:.3px;text-decoration-color:color-mix(in srgb,currentColor 50%,transparent)}
 .tabbing .mail:focus-visible{font-style:italic}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
