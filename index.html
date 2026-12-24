@@ -134,7 +134,7 @@ section.open .panel{visibility:visible;transition:none}
 .skill{padding:30px var(--pad) 20px;border-right:var(--line);display:flex;flex-direction:column;gap:10px}
 .skill:last-child{border-right:0}
 .skill h3{display:flex;align-items:center;gap:20px;font-weight:500;font-size:24px;line-height:30px}
-.skill h3 i{flex:none;width:7px;height:7.7px;margin:0 1.5px;border:var(--line)}
+.skill h3 i{flex:none;width:7px;height:7.7px;margin:0 3px 0 0;border:var(--line)}
 .skill p{padding:0 0 10px 30px}   /* text lines up with the title, past the square */
 .exps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 /* --in: everything lines up with the text, only the dashes stand out to the left.
@@ -355,20 +355,21 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   .cats{height:var(--row);gap:calc(8*var(--u));right:calc(var(--pad) + calc(92*var(--u)))}
   .cats button{padding:calc(2*var(--u)) calc(8*var(--u));font-size:calc(10*var(--u));line-height:calc(18*var(--u))}
   .cnt{height:var(--row);font-size:calc(10*var(--u))}
-  .tbar{padding:calc(7*var(--u)) calc(16*var(--u));font-size:calc(18*var(--u));line-height:calc(24*var(--u))}
+  /* everything starts on the same line as the JIAYUJINN logo: --pad */
+  .tbar{padding:calc(7*var(--u)) var(--pad);font-size:calc(18*var(--u));line-height:calc(24*var(--u))}
   .panel{font-size:calc(14*var(--u));line-height:1.5}   /* all running text on the site: 1.5 */
   /* about */
   .intro{padding:calc(22*var(--u)) var(--pad)}
   .intro h1{font-size:calc(36*var(--u));line-height:calc(52*var(--u));padding:calc(14*var(--u)) 0}
   .skill{padding:calc(23.2*var(--u)) calc(48*var(--u)) calc(22*var(--u)) var(--pad);gap:calc(12.7*var(--u))}   /* same even 27 gaps as .ex, title to text 80% of that */
   .skill h3{font-size:calc(16*var(--u));line-height:1.2;gap:calc(16*var(--u))}
-  .skill h3 i{width:calc(5.6*var(--u));height:calc(6.3*var(--u));margin:0 calc(1.2*var(--u))}
+  .skill h3 i{width:calc(5.6*var(--u));height:calc(6.3*var(--u));margin:0 calc(2.4*var(--u)) 0 0}
   .skill p{padding:0 0 0 calc(24*var(--u));font-size:calc(13*var(--u));line-height:1.5}
-  .ex{--in:calc(14.95*var(--u));--g1:calc(25.4*var(--u));--g2:calc(21.6*var(--u));--g3:calc(12.9*var(--u));--g4:calc(21.5*var(--u));--g5:calc(27*var(--u));--g6:calc(21.5*var(--u));padding-left:calc(16*var(--u))}
+  .ex{--in:calc(14.95*var(--u));--g1:calc(25.4*var(--u));--g2:calc(21.6*var(--u));--g3:calc(12.9*var(--u));--g4:calc(21.5*var(--u));--g5:calc(27*var(--u));--g6:calc(21.5*var(--u));padding-left:var(--pad)}
   .ex h3{font-size:calc(16*var(--u))}
   .st h3{font-size:calc(16*var(--u));line-height:calc(24*var(--u))}
   .ex ul,.edu p,.st p{font-size:calc(13*var(--u))}
-  .ex ul{padding-right:calc(31*var(--u))}   /* as wide as the space left of the text; same idea in .skill */
+  .ex ul{padding-right:calc(39*var(--u))}   /* as wide as the space left of the text; same idea in .skill */
   .ex .tags{gap:calc(8*var(--u))}
   .ex .tags span{padding:calc(2*var(--u)) calc(8*var(--u));font-size:calc(10*var(--u));line-height:calc(18*var(--u))}
   /* work */
@@ -393,7 +394,7 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   .ph.r.end+.pager{border-top:var(--line)}
   .dn{left:calc(48*var(--u));top:calc(100dvh - var(--bars) - calc(48*var(--u)));width:calc(30*var(--u));height:calc(30*var(--u))}
   .ph.a .dn{right:calc(72*var(--u))}
-  .st .tx{padding-left:calc(16*var(--u));min-height:calc(200*var(--u))}
+  .st .tx{padding-left:var(--pad);min-height:calc(200*var(--u))}
   .pager{padding:calc(22*var(--u)) 0}
 }
 
