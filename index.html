@@ -28,7 +28,7 @@
 @font-face{font-family:Inter;font-weight:500;font-style:italic;font-display:swap;src:url(assets/fonts/inter-latin-500-italic.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
-:root{--paper:#f3f2ef;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light;--ink:#000;--line:1px solid currentColor;--pad:30px;--ease:cubic-bezier(.55,0,.15,1);--dur:.45s;--fade:.7s}
+:root{--paper:#f3f2ef;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light;--ink:#000;--line:1px solid currentColor;--pad:30px;--bars:254px;--ease:cubic-bezier(.55,0,.15,1);--dur:.45s;--fade:.7s}
 *{box-sizing:border-box;min-width:0;margin:0}
 *{scrollbar-width:none;-ms-overflow-style:none}
 *::-webkit-scrollbar{display:none}
@@ -167,7 +167,7 @@ section.open .panel{visibility:visible;transition:none}
     <div class="panel" id="work-panel">
 <style>
 /* project header: text left, media right */
-.ph{display:grid;grid-template-columns:1fr 1fr;gap:var(--g,10px);align-items:start;padding-top:50px}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:var(--g,10px);align-items:start;--top:50px;padding-top:var(--top)}
 .ph .l{display:flex;flex-direction:column;gap:10px;padding:0 0 0 var(--pad)}
 .ph h1{font-weight:500;font-size:48px;line-height:60px;white-space:normal}
 .ph .txt{padding:20px 80px 0 0}
@@ -178,10 +178,10 @@ section.open .panel{visibility:visible;transition:none}
 /* 2D projects: text on the left, media on the right; phones show the text on top */
 .ph.r.end{border-bottom:var(--line)}
 /* Moonbeam: the picture is never taller than the visible area, so its bottom is not cut */
-.ph.r.wide{--w:min(calc((100vw - 42px)*.34335),max(240px,calc((100dvh - 304px)*.8)));grid-template-columns:var(--w) minmax(0,1fr)}
+.ph.r.wide{--w:min(calc((100vw - 42px)*.34335),max(240px,calc((100dvh - var(--bars) - var(--top))*.8)));grid-template-columns:var(--w) minmax(0,1fr)}
 .ph.r.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* fit: two pictures side by side, never taller than the visible area (--r = width / height) */
-.ph.r.tri.fit{--w:min(calc((100vw - 50px)/3),max(160px,calc((100dvh - 304px)*var(--r))));grid-template-columns:var(--w) var(--w) minmax(0,1fr)}
+.ph.r.tri.fit{--w:min(calc((100vw - 50px)/3),max(160px,calc((100dvh - var(--bars) - var(--top))*var(--r))));grid-template-columns:var(--w) var(--w) minmax(0,1fr)}
 /* these keep the pictures on the left; the text follows 80px after them (4px grid gap + 76px) */
 @media (min-width:601px){.ph.r.wide .l,.ph.r.fit .l,.ph.m.a .l{order:9;padding-left:0;margin-left:76px}}
 /* every project: the text fills the free space, 60px from the left edge and 100px short of the pictures / the right edge */
@@ -190,7 +190,7 @@ section.open .panel{visibility:visible;transition:none}
    --H visible height, --r width/height, --k how much of the width must stay visible (the rest may be trimmed at the sides),
    --W / --T the picture's width / height. It starts on the centre line and only reaches left past it when it has to. */
 @media (min-width:601px){
-  .ph.m{--r:1.7778;--k:.94;--H:max(200px,calc(100dvh - 304px));
+  .ph.m{--r:1.7778;--k:.94;--H:max(200px,calc(100dvh - var(--bars) - var(--top)));
     --half:calc((100vw - 46px)/2);--cap:calc((100vw - 42px)*2/3 - 4px);
     --W:min(var(--cap),max(min(var(--half),calc(var(--H)*var(--r))),calc(var(--H)*var(--r)*var(--k))));
     --T:min(var(--H),calc(var(--W)/(var(--r)*var(--k))));
@@ -282,17 +282,20 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 .dn{display:none}
 /* titles keep to the text column; one size smaller on laptops so they stay on one line */
 @media (min-width:601px){.ph h1{padding-right:96px}}
-@media (min-width:601px) and (max-width:1700px){.ph h1{font-size:40px;line-height:52px}}
 @media (min-width:601px){
   .ph{position:relative}
-  .dn{position:absolute;left:60px;top:calc(100dvh - 308px);width:36px;height:36px;border:var(--line);overflow:hidden;display:block;transition:opacity .25s,visibility .25s}
+  .dn{position:absolute;left:60px;top:calc(100dvh - var(--bars) - 54px);width:36px;height:36px;border:var(--line);overflow:hidden;display:block;transition:opacity .25s,visibility .25s}
   .ph.a .dn{left:auto;right:100px}
-  .dn svg{position:absolute;inset:0;width:100%;height:100%;animation:dn 2s cubic-bezier(.7,0,.3,1) infinite}
-  .dn svg+svg{top:-36px}
-  .dn:hover,.dn:focus-visible{background:var(--ink);color:#fff}
-  .moved .dn{opacity:0;visibility:hidden}
+  .dn svg{position:absolute;inset:0;width:100%;height:100%;animation:dn-out .7s cubic-bezier(.7,0,.3,1)}
+  .dn.in svg{animation-delay:.7s}
+  .dn:hover svg{animation-name:dn-over;animation-delay:0s}
+  .dn svg+svg{top:-100%}
+  .moved .dn,.dn.off{opacity:0;visibility:hidden}
 }
-@keyframes dn{0%,35%{transform:none}75%,100%{transform:translateY(36px)}}
+/* the arrow drops through the box once when a project opens, once on hover and once when the pointer leaves
+   (two names for the same move, so that switching between them plays it again) */
+@keyframes dn-out{from{transform:none}to{transform:translateY(100%)}}
+@keyframes dn-over{from{transform:none}to{transform:translateY(100%)}}
 /* pager */
 .pager{display:grid;grid-template-columns:1fr 1fr;padding:30px 0}
 .pager button{display:flex;align-items:center;gap:10px}
@@ -316,6 +319,48 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 .mail:hover{font-style:italic}
 .copied{font:400 16px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:center;padding-bottom:16px;opacity:0;transition:opacity .2s}
 .copied.on{opacity:1}
+
+/* ================= LAPTOP: the whole interface comes down together ================= */
+@media (min-width:601px) and (max-width:1700px){
+  :root{--pad:24px;--bars:202px}
+  nav{height:44px;font-size:13px}
+  nav a{padding:0 18px}
+  nav .lang{width:40px;font-size:11px}
+  section{flex-basis:39px}
+  .row{height:38px;font-size:18px}
+  .row span{width:112px}
+  .cats{height:38px;gap:8px;right:calc(var(--pad) + 92px)}
+  .cats button{padding:2px 8px;font-size:10px;line-height:18px}
+  .cnt{height:38px;font-size:10px}
+  .tbar{padding:7px 16px;font-size:18px;line-height:24px}
+  .panel{font-size:14px;line-height:23px}
+  /* about */
+  .intro{padding:22px var(--pad)}
+  .intro h1{font-size:36px;line-height:52px;padding:14px 0}
+  .skill{padding:22px var(--pad) 14px;gap:8px}
+  .skill h3{font-size:18px;line-height:24px;gap:16px}
+  .skill h3 i{width:8px;height:9px}
+  .skill p{padding-left:24px}
+  .ex{padding-left:16px}
+  .ex h3,.st h3{font-size:16px;line-height:24px}
+  .ex ul,.edu p,.st p{font-size:13px;line-height:19px}
+  .ex .tags{gap:8px}
+  .ex .tags span{padding:2px 8px;font-size:10px;line-height:18px}
+  /* work */
+  .ph{--top:44px}
+  .ph h1{font-size:36px;line-height:44px;padding-right:40px}
+  .ph .txt,.ph.m:not(.a) .txt{padding:14px 72px 0 0}
+  .ph.m:not(.a) .l{padding-left:48px}
+  .ph.r.wide .l,.ph.r.fit .l,.ph.m.a .l{margin-left:56px}
+  .ph.m:not(.a){--k:.8}.ph.m.b{--k:.7}
+  .ph.r.wide{--w:min(calc((100vw - 42px)*.38),max(240px,calc((100dvh - var(--bars) - var(--top))*.8)))}
+  .ph.r.tri.fit{--w:min(calc((100vw - 50px)/2.8),max(160px,calc((100dvh - var(--bars) - var(--top))*var(--r))))}
+  .ph.r.end{min-height:calc(100dvh - var(--bars))}
+  .dn{left:48px;top:calc(100dvh - var(--bars) - 48px);width:30px;height:30px}
+  .ph.a .dn{right:72px}
+  .st .tx{padding-left:16px;min-height:200px}
+  .pager{padding:22px 0}
+}
 
 /* ================= MOBILE (Figma: 390 wide) ================= */
 @media (max-width:600px){
@@ -615,14 +660,19 @@ const steps = (list, key) => `<h2 class="tbar">Pipeline</h2><div class="steps">$
 const intro = p => `<div class="l"><h1>${esc(p.title).replace('Elysium System ', 'Elysium System<br class="mb"> ').replace('Gen ', 'Gen\u00a0')}</h1><div class="txt">${(isEN() ? EN.projects[p.key].text : p.text).map(t=>`<p>${esc(t)}</p>`).join('')}</div>${
   p.stats ? `<div class="stats"><div>${p.stats.map(([k,v])=>`<div><b>${k}</b><strong>${esc(v)}</strong></div>`).join('')}</div></div>` : ''}</div>`;
 
-const more = (a => `<button class="dn" aria-label="Scroll down">${a}${a}</button>`)('<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" aria-hidden="true"><path d="M18 11.5v13M13 19.5l5 5 5-5"/></svg>');
-/* no room under the text: put the button in the empty margin to the right of the text instead */
+const more = (a => `<button class="dn in" aria-label="Scroll down">${a}${a}</button>`)('<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" aria-hidden="true"><path d="M18 11.5v13M13 19.5l5 5 5-5"/></svg>');
+/* the button is only needed when nothing shows that the page goes on:
+   leave it out when the text or a picture is cut off, or the next part is already in view */
 const fitMore = () => document.querySelectorAll('.dn').forEach(b => {
+  const H = document.getElementById('work-panel').clientHeight, ph = b.closest('.ph'), y = ph.getBoundingClientRect().top;
+  const t = ph.querySelector('.txt'), q = t.getBoundingClientRect(), bottom = e => e.getBoundingClientRect().bottom - y;
+  b.classList.toggle('off', [t, ...ph.querySelectorAll('.c')].some(e => bottom(e) > H + 2) || ph.nextElementSibling.getBoundingClientRect().top - y < H - 8);
+  /* no room under the text: use the empty margin to the right of it */
   b.style.left = b.style.right = '';
-  const t = b.closest('.ph').querySelector('.txt'), q = t.getBoundingClientRect(), r = b.getBoundingClientRect();
-  if (!r.width || q.bottom + 12 <= r.top) return;
+  if (bottom(t) + 12 <= H - 18 - b.offsetHeight) return;
+  const m = parseFloat(getComputedStyle(t).paddingRight);
   b.style.right = 'auto';
-  b.style.left = q.right - parseFloat(getComputedStyle(t).paddingRight) + 32 - b.closest('.ph').getBoundingClientRect().left + 'px';
+  b.style.left = q.right - m + (m - b.offsetWidth) / 2 - ph.getBoundingClientRect().left + 'px';
 });
 let cur = FIRST;
 function projectHTML(i){
@@ -864,15 +914,13 @@ function goProject(i){
   const k = (i + PROJECTS.length) % PROJECTS.length;
   location.hash = hashOf(k);
 }
+document.getElementById('proj').addEventListener('pointerover', e => { const b = e.target.closest('.dn.in'); if (b) b.classList.remove('in'); });
 document.getElementById('proj').addEventListener('click', e => {
   const b = e.target.closest('[data-step]'); if (b) stepProject(+b.dataset.step);
   const m = e.target.closest('.dn');
   if (m) {
     const wp = document.getElementById('work-panel'), next = m.closest('.ph').nextElementSibling;
-    const w = wp.getBoundingClientRect(), to = next.getBoundingClientRect().top - w.top;
-    /* text cut off at the bottom: go down one screen first, so none of it is skipped */
-    const cut = m.closest('.ph').querySelector('.txt').getBoundingClientRect().bottom > w.bottom;
-    wp.scrollTo({top: wp.scrollTop + (cut ? Math.min(to, w.height - 60) : to), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+    wp.scrollTo({top: wp.scrollTop + next.getBoundingClientRect().top - wp.getBoundingClientRect().top, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
   }
 });
 
