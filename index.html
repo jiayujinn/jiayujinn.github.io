@@ -71,7 +71,7 @@ nav .logo{border:0;padding:0 var(--pad);font-weight:500}
 nav .links{display:flex;margin-left:auto}
 nav .lang{display:flex;align-items:center;justify-content:center;width:48px;font-size:12px;text-align:center}
 @media (hover:hover){nav .lang:hover{background:var(--ink);color:#fff}body.diff nav .lang:hover{color:#000}}
-nav .links a:hover,nav .links a.on{background:var(--ink);color:#fff}
+nav .links a:hover,nav .links a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 body.diff nav .links a:hover{color:#000}
 body.diff nav .links a.on:not(:hover){background:none;color:inherit}
 
@@ -81,6 +81,9 @@ section{flex:0 1 51px;display:flex;flex-direction:column;overflow:hidden;border-
 body.home #spacer{flex-grow:1}
 #spacer+section{margin-top:-1px}
 section.open{flex-grow:1}
+/* page loaded straight on ABOUT / WORK / CONTACT: start in the finished state, without the fade from the dark home page */
+html[data-boot] *{transition:none!important}
+html[data-boot="about"] #s-about,html[data-boot="work"] #s-work,html[data-boot="contact"] #s-contact{flex-grow:1}
 .row{flex:none;height:50px;display:flex;align-items:center;padding:0 var(--pad);font-size:24px;line-height:1;width:100%}
 .row span{width:150px}
 .row span:first-child{font-family:var(--mono);font-weight:300}
@@ -95,13 +98,17 @@ section.open{flex-grow:1}
 .cnt button:last-child{padding-right:0}
 #s-work.open .cnt{visibility:visible}
 .cats button{border:var(--line);padding:5px 10px;font:400 12px/20px var(--mono);white-space:nowrap}
-.cats button:hover,.cats button.on{background:var(--ink);color:#fff}
+.cats button:hover,.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .panel{flex:1;overflow-y:auto;overflow-x:hidden;visibility:hidden;transition:visibility 0s var(--dur)}
 section.open .panel{visibility:visible;transition:none}
 #proj{position:relative;overflow:hidden}
 </style>
 </head>
 <body class="home dark diff">
+<script>
+{ const m = /^#(about|work|contact)/.exec(location.hash);
+  if (m) { document.body.className = ''; document.documentElement.dataset.boot = m[1]; } }
+</script>
 <div id="bg" aria-hidden="true"><video src="https://pub-333d55e9895d43b5981b3467ef8c0bd5.r2.dev/Home/JIAYUJIN%20WorkReel%202023-2024_1080p_clip3.mp4" poster="assets/home-bg.jpg" autoplay muted loop playsinline preload="auto"></video></div>
 <div id="cover" aria-hidden="true"></div>
 
@@ -1039,6 +1046,8 @@ document.querySelectorAll('nav .links a').forEach(a => a.addEventListener('click
   if (sec && sec.classList.contains('open') && pn.scrollTop > 0) { e.preventDefault(); pn.scrollTo({top: 0, behavior: 'smooth'}); }
 }));
 addEventListener('hashchange', route);
+addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(() => delete document.documentElement.dataset.boot)));
+addEventListener('hashchange', () => delete document.documentElement.dataset.boot, {once: true});
 addEventListener('keydown', e => {
   if (!document.getElementById('s-work').classList.contains('open') || lb.classList.contains('on')) return;
   if (e.key === 'ArrowRight') stepProject(1);
