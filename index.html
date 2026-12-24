@@ -1007,10 +1007,15 @@ document.getElementById('proj').addEventListener('click', e => {
 const sections = [...document.querySelectorAll('section')];
 let diffT, first = true, dir = 0, anim = [];
 /* project videos only load and play while they are on screen (saves data on phones) */
+/* phones: a video starts once its middle line has come into view, and then plays until it is off screen */
 const vio = new IntersectionObserver(es => es.forEach(e => {
-  const v = e.target;
-  if (e.isIntersecting) { if (!v.closest('.paused')) v.play().catch(() => {}); } else { v.pause(); }
-}), { threshold: 0.15 });
+  const v = e.target, r = e.boundingClientRect, seen = r.height ? e.intersectionRect.height / r.height : 0;
+  const phone = innerWidth <= 600;
+  if (e.isIntersecting && e.intersectionRatio >= 0.15) {
+    v.preload = 'auto';                          // get it ready while it comes in
+    if ((!phone || seen >= 0.495) && v.paused && !v.closest('.paused')) v.play().catch(() => {});
+  } else if (!phone || !e.isIntersecting) v.pause();
+}), { threshold: [0, 0.15, 0.3, 0.4, 0.5, 0.6, 0.8, 1] });
 /* data-shift: move the visible square to the right by this share of its width (crop like Figma) */
 const applyShift = v => {
   const r = v.videoWidth / v.videoHeight, k = +v.dataset.shift;
