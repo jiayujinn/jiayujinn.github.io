@@ -39,7 +39,8 @@ html,body{height:100%}
 body{background:var(--paper);color:var(--ink);font:400 16px/27px Inter,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+:focus-visible{outline:none}
+.tabbing :focus-visible{outline:2px solid currentColor;outline-offset:-4px}   /* only while moving with the Tab key */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- Home background ---------- */
@@ -367,7 +368,7 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   .ph.m.a{--T:min(var(--H),var(--W))}
   .ph.r.wide{--w:min(calc((100vw - 42px)*.38),max(calc(240*var(--u)),calc((100dvh - var(--bars) - var(--top))*.8)))}
   .ph.r.tri.fit{--w:min(calc((100vw - 50px)/2.8),max(calc(160*var(--u)),calc((100dvh - var(--bars) - var(--top))*var(--r))))}
-  .ph.r.end{min-height:calc(100dvh - var(--bars))}
+  .ph.r.end{min-height:calc(100dvh - var(--bars) + 1px)}   /* +1: its bottom line falls behind the CONTACT line instead of doubling it */
   .dn{left:calc(48*var(--u));top:calc(100dvh - var(--bars) - calc(48*var(--u)));width:calc(30*var(--u));height:calc(30*var(--u))}
   .ph.a .dn{right:calc(72*var(--u))}
   .st .tx{padding-left:calc(16*var(--u));min-height:calc(200*var(--u))}
@@ -673,6 +674,9 @@ const intro = p => `<div class="l"><h1>${esc(p.title).replace('Elysium System ',
   p.stats ? `<div class="stats"><div>${p.stats.map(([k,v])=>`<div><b>${k}</b><strong>${esc(v)}</strong></div>`).join('')}</div></div>` : ''}</div>`;
 
 const more = (a => `<button class="dn in" aria-label="Scroll down">${a}${a}</button>`)('<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" aria-hidden="true"><path d="M18 11.5v13M13 19.5l5 5 5-5"/></svg>');
+/* the focus frame is for people using the Tab key; a click followed by an arrow key must not bring it up */
+addEventListener('keydown', e => { if (e.key === 'Tab') document.documentElement.classList.add('tabbing'); }, true);
+addEventListener('pointerdown', () => document.documentElement.classList.remove('tabbing'), true);
 /* how much of the main picture shows: 0 at 1440 wide, 1 from 1908 */
 const setShow = () => document.documentElement.style.setProperty('--show', Math.min(1, Math.max(0, (innerWidth - 1440) / 468)).toFixed(4));
 setShow(); addEventListener('resize', setShow);
