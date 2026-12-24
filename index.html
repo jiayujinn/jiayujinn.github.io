@@ -108,7 +108,7 @@ section.open .panel{visibility:visible;transition:none}
 </style>
 </head>
 <body class="home dark diff">
-<div id="bg" aria-hidden="true"><video src="https://pub-333d55e9895d43b5981b3467ef8c0bd5.r2.dev/Home/JIAYUJIN%20WorkReel%202023-2024_1080p_clip3.mp4" poster="assets/home-bg.jpg" autoplay muted loop playsinline disablepictureinpicture preload="auto"></video></div>
+<div id="bg" aria-hidden="true"><video src="assets/v/home-reel.mp4" poster="assets/home-bg.jpg" autoplay muted loop playsinline disablepictureinpicture preload="auto"></video></div>
 <div id="cover" aria-hidden="true"></div>
 
 <div id="frame">
@@ -635,7 +635,7 @@ const PROJECTS = [
           '將模型統整、分類後，依照稀有度規則生成 10,000 組搭配參數並匯出 CSV。在 Houdini 中完成模型、材質、燈光及攝影機設定，透過 Switch 節點讀取 CSV 參數進行角色自動化組裝，最後使用 PDG 建立批次算圖流程。',
           '專案初期為了保留藝術家的創作自由度，未設定各物件的 Bounding Box 規範，導致後期出現大量穿模問題。考量模型完整性與算圖品質，最終採用逐一檢查並手動排除不相容組合的方式處理。',
           '這次經驗讓我了解，在多人協作與自動化產出的專案中，前期資產規範對製作效率與品質控管的重要性。若重新規劃，我會在組裝前自動比對各部件的 Bounding Box，先篩除會穿模的組合，以程式檢查取代人工排除。'],
-    hero: im('p1-cover.jpg','1',`${R2}/Work%20-%20Elysium%20System%20Gen%201/Gen1.mp4`),
+    hero: vid('p1-cover.jpg','1','assets/v/gen1-hero.mp4'),
     steps:[
       step('資源整合','統整 20 多位藝術家的模型與材質設計，分類成可互換的部件。',[['212','Models'],['104','Textures']], {...im('p1-s1.jpg','1'), cov:true}),
       step('稀有度規則','由我設計稀有度搭配各部位不同的 Traits 的出現機率。',[['12','Races'],['22','Traits']], {...im('p1-rarity.jpg','740/555'), bg:'#0c0c0a'}),
@@ -647,7 +647,7 @@ const PROJECTS = [
           '我主要負責 3D 資產遊戲化，以及與 Unity 工程師共同開發自動化兌換系統。針對原始模型面數過高、破面及結構不完整等問題，與外部 3D 工作室協作進行修整，並制定模型面數、比例及骨架綁定規範。',
           '當玩家在官網連接錢包並發出兌換請求後，本機的 Unity 程式會自動提取對應物件、完成角色組裝並輸出 VRM 檔案，接續自動上鏈流程，玩家約在 3–5 分鐘內即可取得新角色。',
           '玩家也可以在官網透過開源 Mocap 動作預覽角色的動態表現。後續我們也在 ASUS 的元宇宙平台舉辦線上聚會，讓玩家實際使用角色進行社交互動。'],
-    duo:[vid('p2-v1.jpg','1','Work%20-%20Elysium%20System%20Gen%202/video.mp4'), {...vid('p2-v2.jpg','1','Work%20-%20Elysium%20System%20Gen%202/%E9%8C%84%E8%A3%BD%E5%85%A7%E5%AE%B9%202026-12-12%20015007.mp4'), shift:0.103, desk:true}],
+    duo:[vid('p2-v1.jpg','1','assets/v/gen2-video.mp4'), {...vid('p2-v2.jpg','1','assets/v/gen2-stage.mp4'), shift:0.103, desk:true}],
     steps:[
       step('規範制定','有了 Gen 1 的經驗，這次先訂好部件比例規範，再交給藝術家製作 182 個機器人部件。',[['182','Models']], {...im('p2-s1.jpg','1'), cov:true}),
       step('對接 3D 工作室','和 3D 工作室對接，制定模型面數與骨架綁定標準，讓部件能在即時引擎中使用。',[], {...im('p2-s2.jpg','928/382'), bg:'#000'}),
