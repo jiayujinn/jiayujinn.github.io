@@ -396,7 +396,7 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   .ph.r.end+.pager{border-top:var(--line)}
   .dn{left:calc(48*var(--u));top:calc(100dvh - var(--bars) - calc(48*var(--u)));width:calc(30*var(--u));height:calc(30*var(--u))}
   .ph.a .dn{right:calc(72*var(--u))}
-  .st .tx{padding-left:var(--pad);min-height:calc(200*var(--u))}
+  .st .tx{padding-left:var(--pad);min-height:calc(200*var(--u));gap:calc(4.3px + 8*var(--u))}   /* text to figures at least as wide as title to text */
   .pager{padding:calc(22*var(--u)) 0}
 }
 
@@ -445,7 +445,7 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   /* pipeline: one step per screen width */
   .steps{grid-template-columns:1fr}
   .st{border-right:0}
-  .st .tx{min-height:0;justify-content:flex-start}
+  .st .tx{min-height:0;justify-content:flex-start;gap:16.1px}
   /* media: one column, full width */
   .mg{padding-top:0}
   .mg{border-bottom:0}
