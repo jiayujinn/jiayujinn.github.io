@@ -280,6 +280,9 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 .c.live .pst{opacity:0}
 /* "more below" button (desktop): bottom corner of the text column, gone once scrolled */
 .dn{display:none}
+/* titles keep to the text column; one size smaller on laptops so they stay on one line */
+@media (min-width:601px){.ph h1{padding-right:96px}}
+@media (min-width:601px) and (max-width:1700px){.ph h1{font-size:40px;line-height:52px}}
 @media (min-width:601px){
   .ph{position:relative}
   .dn{position:absolute;left:60px;top:calc(100dvh - 308px);width:36px;height:36px;border:var(--line);overflow:hidden;display:block;transition:opacity .25s,visibility .25s}
@@ -609,7 +612,7 @@ const metric = m => m.length ? `<div class="mt">${m.map(([v,u]) => `<span><b>${e
 const steps = (list, key) => `<h2 class="tbar">Pipeline</h2><div class="steps">${list.map((x, k) => (x = isEN() && EN.projects[key].steps ? {...x, t:EN.projects[key].steps[k][0], d:EN.projects[key].steps[k][1]} : x, `<div class="st">
     <div class="sq"${x.sq.bg ? ` style="--bg:${x.sq.bg}"` : ''}>${cell(x.sq, x.sq.cov ? 'cov' : '')}</div>
     <div class="tx"><div><span class="n">${String(k+1).padStart(2,'0')}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div>${metric(x.m)}</div></div>`)).join('')}</div>`;
-const intro = p => `<div class="l"><h1>${esc(p.title).replace('Elysium System ', 'Elysium System<br class="mb"> ')}</h1><div class="txt">${(isEN() ? EN.projects[p.key].text : p.text).map(t=>`<p>${esc(t)}</p>`).join('')}</div>${
+const intro = p => `<div class="l"><h1>${esc(p.title).replace('Elysium System ', 'Elysium System<br class="mb"> ').replace('Gen ', 'Gen\u00a0')}</h1><div class="txt">${(isEN() ? EN.projects[p.key].text : p.text).map(t=>`<p>${esc(t)}</p>`).join('')}</div>${
   p.stats ? `<div class="stats"><div>${p.stats.map(([k,v])=>`<div><b>${k}</b><strong>${esc(v)}</strong></div>`).join('')}</div></div>` : ''}</div>`;
 
 const more = (a => `<button class="dn" aria-label="Scroll down">${a}${a}</button>`)('<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" aria-hidden="true"><path d="M18 11.5v13M13 19.5l5 5 5-5"/></svg>');
