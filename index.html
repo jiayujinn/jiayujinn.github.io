@@ -728,11 +728,11 @@ function projectHTML(i){
       <button data-step="1" aria-label="Next project"><svg class="arr" viewBox="0 0 37 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 16h36M20 .5 36 16 20 31.5"/></svg></button>
     </div>`;
 }
-/* arrows at the end of a project: at the edges once two thirds of their row are in view */
+/* arrows at the end of a project: at the edges when the page is at its very end (phones: once two thirds of their row are in view) */
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
-const moveArrows = () => { const b = document.getElementById('work-panel').getBoundingClientRect().bottom;
+const moveArrows = () => { const b = document.getElementById('work-panel').getBoundingClientRect().bottom, end = innerWidth > 600 ? .98 : .667;
   document.querySelectorAll('.pager').forEach(p => { const r = p.getBoundingClientRect();
-    p.style.setProperty('--q', calm.matches ? 0 : (1 - Math.min(1, Math.max(0, (b - r.top) / (r.height * .667)))).toFixed(3)); }); };
+    p.style.setProperty('--q', calm.matches ? 0 : (1 - Math.min(1, Math.max(0, (b - r.top) / (r.height * end)))).toFixed(3)); }); };
 /* remember where each project was scrolled to */
 const pos = {};
 {
