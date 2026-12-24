@@ -356,9 +356,9 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   .ph .txt,.ph.m:not(.a) .txt{padding:calc(14*var(--u)) calc(72*var(--u)) 0 0}
   .ph.m:not(.a) .l{padding-left:calc(48*var(--u))}
   .ph.r.wide .l,.ph.r.fit .l,.ph.m.a .l{margin-left:calc(56*var(--u))}
-  /* main picture: never trimmed. As tall as the visible area allows, at most 64% of the width (Gen 2 has more text: 60%) */
-  .ph.m,.ph.m.a,.ph.m.b{--k:1;--cap:calc((100vw - 42px)*.64);--W:min(var(--cap),calc(var(--H)*var(--r)))}
-  .ph.m.b{--cap:calc((100vw - 42px)*.6);padding-bottom:0}
+  /* main picture: as tall as the visible area. Trimmed at the sides on laptops (--show 0), less and less as the
+     window gets wider, whole from 1908 (--show 1); past that the picture itself grows. --show is set by script */
+  .ph.m{--k:calc(.8 + .2*var(--show,1))}.ph.m.b{--k:calc(.7 + .3*var(--show,1));--cap:calc((100vw - 42px)*.65);padding-bottom:0}.ph.m.a{--k:1}
   .ph.m:not(.a){grid-template-columns:minmax(0,1fr) var(--W)}
   /* .peek (set by script): make room for the whole title bar below instead of a sliver of it */
   .ph.m.peek{--H:max(200px,calc(100dvh - var(--bars) - var(--top) - var(--tb)))}
@@ -670,6 +670,9 @@ const intro = p => `<div class="l"><h1>${esc(p.title).replace('Elysium System ',
   p.stats ? `<div class="stats"><div>${p.stats.map(([k,v])=>`<div><b>${k}</b><strong>${esc(v)}</strong></div>`).join('')}</div></div>` : ''}</div>`;
 
 const more = (a => `<button class="dn in" aria-label="Scroll down">${a}${a}</button>`)('<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" aria-hidden="true"><path d="M18 11.5v13M13 19.5l5 5 5-5"/></svg>');
+/* how much of the main picture shows: 0 at 1440 wide, 1 from 1908 */
+const setShow = () => document.documentElement.style.setProperty('--show', Math.min(1, Math.max(0, (innerWidth - 1440) / 468)).toFixed(4));
+setShow(); addEventListener('resize', setShow);
 /* the button is only needed when nothing shows that the page goes on:
    leave it out when the text or a picture is cut off, or the next part is already in view */
 const fitMore = () => document.querySelectorAll('.dn').forEach(b => {
