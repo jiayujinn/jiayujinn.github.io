@@ -278,6 +278,18 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 /* the still frame stays on top until the video has really drawn its first picture (no black flash) */
 .pst{pointer-events:none;transition:opacity .25s}
 .c.live .pst{opacity:0}
+/* "more below" button (desktop): bottom corner of the text column, gone once scrolled */
+.dn{display:none}
+@media (min-width:601px){
+  .ph{position:relative}
+  .dn{position:absolute;left:60px;top:calc(100dvh - 308px);width:36px;height:36px;border:var(--line);overflow:hidden;display:block;transition:opacity .25s,visibility .25s}
+  .ph.a .dn{left:auto;right:100px}
+  .dn svg{position:absolute;inset:0;width:100%;height:100%;animation:dn 2s cubic-bezier(.7,0,.3,1) infinite}
+  .dn svg+svg{top:-36px}
+  .dn:hover,.dn:focus-visible{background:var(--ink);color:#fff}
+  .moved .dn{opacity:0;visibility:hidden}
+}
+@keyframes dn{0%,35%{transform:none}75%,100%{transform:translateY(36px)}}
 /* pager */
 .pager{display:grid;grid-template-columns:1fr 1fr;padding:30px 0}
 .pager button{display:flex;align-items:center;gap:10px}
@@ -600,13 +612,22 @@ const steps = (list, key) => `<h2 class="tbar">Pipeline</h2><div class="steps">$
 const intro = p => `<div class="l"><h1>${esc(p.title).replace('Elysium System ', 'Elysium System<br class="mb"> ')}</h1><div class="txt">${(isEN() ? EN.projects[p.key].text : p.text).map(t=>`<p>${esc(t)}</p>`).join('')}</div>${
   p.stats ? `<div class="stats"><div>${p.stats.map(([k,v])=>`<div><b>${k}</b><strong>${esc(v)}</strong></div>`).join('')}</div></div>` : ''}</div>`;
 
+const more = (a => `<button class="dn" aria-label="Scroll down">${a}${a}</button>`)('<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" aria-hidden="true"><path d="M18 11.5v13M13 19.5l5 5 5-5"/></svg>');
+/* no room under the text: put the button in the empty margin to the right of the text instead */
+const fitMore = () => document.querySelectorAll('.dn').forEach(b => {
+  b.style.left = b.style.right = '';
+  const t = b.closest('.ph').querySelector('.txt'), q = t.getBoundingClientRect(), r = b.getBoundingClientRect();
+  if (!r.width || q.bottom + 12 <= r.top) return;
+  b.style.right = 'auto';
+  b.style.left = q.right - parseFloat(getComputedStyle(t).paddingRight) + 32 - b.closest('.ph').getBoundingClientRect().left + 'px';
+});
 let cur = FIRST;
 function projectHTML(i){
   const p = PROJECTS[i], L = CATS[p.cat], n = L.length, j = L.indexOf(i);
   const pad = k => String(k+1).padStart(2,'0');
   const vars = p.gap ? ` style="--g:${p.gap}px${p.ratio ? `;--r:${p.ratio}` : ''}"` : '';
   const right = p.media ? p.media.map(item).join('') : p.duo ? `<div class="duo">${p.duo.map(m=>cell(m)).join('')}</div>` : cell(p.hero);
-  const body = `<div class="ph ${p.head}${/wide|fit/.test(p.head) ? '' : ' m'}"${vars}>${intro(p)}${right}</div>`
+  const body = `<div class="ph ${p.head}${/wide|fit/.test(p.head) ? '' : ' m'}"${vars}>${intro(p)}${right}${p.steps || p.grid ? more : ''}</div>`
     + (p.steps ? steps(p.steps, p.key) : p.media ? (p.grid ? grid(p.grid) : '') : `<h2 class="tbar">WORK IN PROGRESS</h2>${grid(p.grid, p.mt)}`);
   return body + `
     <div class="pager">
@@ -618,7 +639,10 @@ function projectHTML(i){
 const pos = {};
 {
   const wp = document.getElementById('work-panel');
+  new ResizeObserver(fitMore).observe(wp);
+  document.fonts.ready.then(fitMore);
   wp.addEventListener('scroll', () => {
+    wp.classList.toggle('moved', wp.scrollTop > 20);
     if (document.getElementById('s-work').classList.contains('open') && !anim.length) pos[cur] = wp.scrollTop;
   }, {passive:true});
   /* swipe left / right to change project (touch screens) */
@@ -839,6 +863,14 @@ function goProject(i){
 }
 document.getElementById('proj').addEventListener('click', e => {
   const b = e.target.closest('[data-step]'); if (b) stepProject(+b.dataset.step);
+  const m = e.target.closest('.dn');
+  if (m) {
+    const wp = document.getElementById('work-panel'), next = m.closest('.ph').nextElementSibling;
+    const w = wp.getBoundingClientRect(), to = next.getBoundingClientRect().top - w.top;
+    /* text cut off at the bottom: go down one screen first, so none of it is skipped */
+    const cut = m.closest('.ph').querySelector('.txt').getBoundingClientRect().bottom > w.bottom;
+    wp.scrollTo({top: wp.scrollTop + (cut ? Math.min(to, w.height - 60) : to), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+  }
 });
 
 /* ---------- Router (#about, #work, #work-<slug>, #contact) ---------- */
@@ -863,7 +895,7 @@ const watchVideos = root => root.querySelectorAll('video.lazyv').forEach(v => {
   }, {once: true});
   vio.observe(v);
 });
-function renderProject(i){ const pj = document.getElementById('proj'); pj.innerHTML = `<div class="pg">${projectHTML(i)}</div>`; watchVideos(pj); }
+function renderProject(i){ const pj = document.getElementById('proj'); pj.innerHTML = `<div class="pg">${projectHTML(i)}</div>`; watchVideos(pj); fitMore(); }
 /* slide old project out and new one in, sideways */
 function slideTo(i, d){
   const wp = document.getElementById('work-panel'), pj = document.getElementById('proj');
@@ -872,7 +904,7 @@ function slideTo(i, d){
   nu.className = 'pg'; nu.innerHTML = projectHTML(i); watchVideos(nu);
   const target = pos[i] || 0;
   nu.style.cssText = `position:absolute;left:0;width:100%;top:${wp.scrollTop - target}px`;
-  pj.append(nu);
+  pj.append(nu); fitMore();
   const o = {duration:300, easing:'cubic-bezier(.55,0,.15,1)'};
   anim = [
     old.animate([{transform:'translateX(0)'},{transform:`translateX(${-d*100}%)`}], o),
