@@ -320,46 +320,55 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 .copied{font:400 16px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:center;padding-bottom:16px;opacity:0;transition:opacity .2s}
 .copied.on{opacity:1}
 
-/* ================= LAPTOP: the whole interface comes down together ================= */
-@media (min-width:601px) and (max-width:1700px){
-  :root{--pad:24px;--bars:202px}
-  nav{height:44px;font-size:13px}
-  nav a{padding:0 18px}
-  nav .lang{width:40px;font-size:11px}
-  section{flex-basis:39px}
-  .row{height:38px;font-size:18px}
-  .row span{width:112px}
-  .cats{height:38px;gap:8px;right:calc(var(--pad) + 92px)}
-  .cats button{padding:2px 8px;font-size:10px;line-height:18px}
-  .cnt{height:38px;font-size:10px}
-  .tbar{padding:7px 16px;font-size:18px;line-height:24px}
-  .panel{font-size:14px;line-height:23px}
+/* ================= DESKTOP: one interface that scales with the window =================
+   --u is the size of one design pixel: 1px up to 1440 wide, growing to 1.15px at 1908 and staying there */
+:root{--u:1px}
+@supports (height:round(1px,1px)){:root{--u:clamp(1px,calc(.5385px + .03205vw),1.15px)}}
+@media (min-width:601px){
+  :root{--pad:calc(24*var(--u));--nav:44px;--row:38px;--bars:calc(44px + var(--nav) + 3*var(--row))}
+  @supports (height:round(1px,1px)){:root{--nav:round(calc(44*var(--u)),1px);--row:round(calc(38*var(--u)),1px)}}
+  nav{height:var(--nav);font-size:calc(13*var(--u))}
+  nav a{padding:0 calc(18*var(--u))}
+  nav .lang{width:calc(40*var(--u));font-size:calc(11*var(--u))}
+  section{flex-basis:calc(var(--row) + 1px)}
+  .row{height:var(--row);font-size:calc(18*var(--u))}
+  .row span{width:calc(112*var(--u))}
+  .cats{height:var(--row);gap:calc(8*var(--u));right:calc(var(--pad) + calc(92*var(--u)))}
+  .cats button{padding:calc(2*var(--u)) calc(8*var(--u));font-size:calc(10*var(--u));line-height:calc(18*var(--u))}
+  .cnt{height:var(--row);font-size:calc(10*var(--u))}
+  .tbar{padding:calc(7*var(--u)) calc(16*var(--u));font-size:calc(18*var(--u));line-height:calc(24*var(--u))}
+  .panel{font-size:calc(14*var(--u));line-height:calc(23*var(--u))}
   /* about */
-  .intro{padding:22px var(--pad)}
-  .intro h1{font-size:36px;line-height:52px;padding:14px 0}
-  .skill{padding:22px var(--pad) 14px;gap:8px}
-  .skill h3{font-size:18px;line-height:24px;gap:16px}
-  .skill h3 i{width:8px;height:9px}
-  .skill p{padding-left:24px}
-  .ex{padding-left:16px}
-  .ex h3,.st h3{font-size:16px;line-height:24px}
-  .ex ul,.edu p,.st p{font-size:13px;line-height:19px}
-  .ex .tags{gap:8px}
-  .ex .tags span{padding:2px 8px;font-size:10px;line-height:18px}
+  .intro{padding:calc(22*var(--u)) var(--pad)}
+  .intro h1{font-size:calc(36*var(--u));line-height:calc(52*var(--u));padding:calc(14*var(--u)) 0}
+  .skill{padding:calc(22*var(--u)) var(--pad) calc(14*var(--u));gap:calc(8*var(--u))}
+  .skill h3{font-size:calc(18*var(--u));line-height:calc(24*var(--u));gap:calc(16*var(--u))}
+  .skill h3 i{width:calc(8*var(--u));height:calc(9*var(--u))}
+  .skill p{padding-left:calc(24*var(--u))}
+  .ex{padding-left:calc(16*var(--u))}
+  .ex h3,.st h3{font-size:calc(16*var(--u));line-height:calc(24*var(--u))}
+  .ex ul,.edu p,.st p{font-size:calc(13*var(--u));line-height:calc(19*var(--u))}
+  .ex .tags{gap:calc(8*var(--u))}
+  .ex .tags span{padding:calc(2*var(--u)) calc(8*var(--u));font-size:calc(10*var(--u));line-height:calc(18*var(--u))}
   /* work */
-  .ph{--top:44px}
-  .ph h1{font-size:36px;line-height:44px;padding-right:40px}
-  .ph .txt,.ph.m:not(.a) .txt{padding:14px 72px 0 0}
-  .ph.m:not(.a) .l{padding-left:48px}
-  .ph.r.wide .l,.ph.r.fit .l,.ph.m.a .l{margin-left:56px}
-  .ph.m:not(.a){--k:.8}.ph.m.b{--k:.7}
-  .ph.r.wide{--w:min(calc((100vw - 42px)*.38),max(240px,calc((100dvh - var(--bars) - var(--top))*.8)))}
-  .ph.r.tri.fit{--w:min(calc((100vw - 50px)/2.8),max(160px,calc((100dvh - var(--bars) - var(--top))*var(--r))))}
+  .ph{--top:calc(44*var(--u))}
+  .ph h1{font-size:calc(36*var(--u));line-height:calc(44*var(--u));padding-right:calc(40*var(--u))}
+  .ph .txt,.ph.m:not(.a) .txt{padding:calc(14*var(--u)) calc(72*var(--u)) 0 0}
+  .ph.m:not(.a) .l{padding-left:calc(48*var(--u))}
+  .ph.r.wide .l,.ph.r.fit .l,.ph.m.a .l{margin-left:calc(56*var(--u))}
+  /* main picture: never trimmed. As tall as the visible area allows, at most 64% of the width (Gen 2 has more text: 60%) */
+  .ph.m,.ph.m.a,.ph.m.b{--k:1;--cap:calc((100vw - 42px)*.64);--W:min(var(--cap),calc(var(--H)*var(--r)))}
+  .ph.m.b{--cap:calc((100vw - 42px)*.6);padding-bottom:0}
+  .ph.m:not(.a){grid-template-columns:minmax(0,1fr) var(--W)}
+  /* .peek (set by script): make room for the whole title bar below instead of a sliver of it */
+  .ph.m.peek{--H:max(200px,calc(100dvh - var(--bars) - var(--top) - var(--tb)))}
+  .ph.r.wide{--w:min(calc((100vw - 42px)*.38),max(calc(240*var(--u)),calc((100dvh - var(--bars) - var(--top))*.8)))}
+  .ph.r.tri.fit{--w:min(calc((100vw - 50px)/2.8),max(calc(160*var(--u)),calc((100dvh - var(--bars) - var(--top))*var(--r))))}
   .ph.r.end{min-height:calc(100dvh - var(--bars))}
-  .dn{left:48px;top:calc(100dvh - var(--bars) - 48px);width:30px;height:30px}
-  .ph.a .dn{right:72px}
-  .st .tx{padding-left:16px;min-height:200px}
-  .pager{padding:22px 0}
+  .dn{left:calc(48*var(--u));top:calc(100dvh - var(--bars) - calc(48*var(--u)));width:calc(30*var(--u));height:calc(30*var(--u))}
+  .ph.a .dn{right:calc(72*var(--u))}
+  .st .tx{padding-left:calc(16*var(--u));min-height:calc(200*var(--u))}
+  .pager{padding:calc(22*var(--u)) 0}
 }
 
 /* ================= MOBILE (Figma: 390 wide) ================= */
@@ -664,7 +673,15 @@ const more = (a => `<button class="dn in" aria-label="Scroll down">${a}${a}</but
 /* the button is only needed when nothing shows that the page goes on:
    leave it out when the text or a picture is cut off, or the next part is already in view */
 const fitMore = () => document.querySelectorAll('.dn').forEach(b => {
-  const H = document.getElementById('work-panel').clientHeight, ph = b.closest('.ph'), y = ph.getBoundingClientRect().top;
+  const H = document.getElementById('work-panel').clientHeight, ph = b.closest('.ph');
+  /* a small gap under the picture would show only a sliver of the next title bar: show all of it */
+  const next = ph.nextElementSibling;
+  ph.classList.remove('peek');
+  if (next.matches('.tbar') && ph.matches('.m')) {
+    const gap = H - (next.getBoundingClientRect().top - ph.getBoundingClientRect().top), h = next.offsetHeight;
+    if (gap > 1 && gap < h) { ph.style.setProperty('--tb', h - 1 + 'px'); ph.classList.add('peek'); }
+  }
+  const y = ph.getBoundingClientRect().top;
   const t = ph.querySelector('.txt'), q = t.getBoundingClientRect(), bottom = e => e.getBoundingClientRect().bottom - y;
   b.classList.toggle('off', [t, ...ph.querySelectorAll('.c')].some(e => bottom(e) > H + 2) || ph.nextElementSibling.getBoundingClientRect().top - y < H - 8);
   /* no room under the text: use the empty margin to the right of it */
