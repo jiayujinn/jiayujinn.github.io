@@ -28,7 +28,7 @@
 @font-face{font-family:Inter;font-weight:500;font-style:italic;font-display:swap;src:url(assets/fonts/inter-latin-500-italic.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
-:root{--paper:#f3f2ef;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light;--ink:#000;--line:1px solid currentColor;--pad:30px;--bars:254px;--ease:cubic-bezier(.55,0,.15,1);--dur:.45s;--fade:.7s}
+:root{--paper:#f3f2ef;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light;--ink:#000;--line:1px solid currentColor;--pad:30px;--gut:36px;--bars:254px;--ease:cubic-bezier(.55,0,.15,1);--dur:.45s;--fade:.7s}
 *{box-sizing:border-box;min-width:0;margin:0}
 *{scrollbar-width:none;-ms-overflow-style:none}
 *::-webkit-scrollbar{display:none}
@@ -133,26 +133,26 @@ section.open .panel{visibility:visible;transition:none}
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .skill{padding:30px var(--pad) 20px;border-right:var(--line);display:flex;flex-direction:column;gap:10px}
 .skill:last-child{border-right:0}
-.skill h3{display:flex;align-items:center;gap:20px;font-weight:500;font-size:24px;line-height:30px}
-.skill h3 i{flex:none;width:7px;height:7.7px;margin:0 3px 0 0;border:var(--line)}
-.skill p{padding:0 0 10px 30px}   /* text lines up with the title, past the square */
+.skill h3{position:relative;font-weight:500;font-size:24px;line-height:30px}
+/* squares and dashes sit in the middle of the empty strip left of the text (--gut wide) */
+.skill h3 i{position:absolute;left:calc(var(--gut)/-2 - 3.5px);top:calc(50% - 3.85px);width:7px;height:7.7px;border:var(--line)}
+.skill p{padding:0}
 .exps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-/* --in: everything lines up with the text, only the dashes stand out to the left.
+/* text starts --gut from the line, the dash sits in the middle of that strip.
    Every visible gap from top to bottom is the same: 30, on desktop 27; title to text 80% of that */
-.ex{--in:16.1px;--g1:28.4px;--g2:24.1px;--g3:13.6px;--g4:25px;--g5:29px;--g6:25px;
+.ex{--g1:28.4px;--g2:24.1px;--g3:13.6px;--g4:25px;--g5:29px;--g6:25px;
   display:flex;flex-direction:column;padding:var(--g1) 0 var(--g5) 20px;border-right:var(--line)}
 .ex:last-child{border-right:0}
 .ex .top{flex:1;display:flex;flex-direction:column}
-.ex time{font:400 12px/1 var(--mono);padding-left:var(--in)}
-.ex h3{font-weight:500;font-size:20px;line-height:1.2;margin-top:var(--g2);padding-left:var(--in)}
+.ex time{font:400 12px/1 var(--mono)}
+.ex h3{font-weight:500;font-size:20px;line-height:1.2;margin-top:var(--g2)}
 .ex ul{list-style:none;margin-top:var(--g3);padding:0 20px 0 0;font-size:14px;line-height:1.5}
-.ex li{position:relative;padding-left:var(--in)}
-.ex li::before{content:"-";position:absolute;left:0}
-.ex .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--g4);padding:0 20px 0 var(--in)}
+.ex li{position:relative}
+.ex li::before{content:"-";position:absolute;left:calc(var(--gut)*-1);width:var(--gut);text-align:center}
+.ex .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--g4);padding:0 20px 0 0}
 .ex .tags span{border:var(--line);padding:5px 10px;font:400 12px/20px var(--mono);white-space:nowrap}
 .edu{border-right:0;padding-bottom:var(--g6)}
-.ex.edu{--in:0px}   /* no dashes here: the text lines up with the EDUCATION title */
-.edu p{font-size:14px;line-height:1.5;margin-top:var(--g3);padding:0 20px 0 var(--in)}
+.edu p{font-size:14px;line-height:1.5;margin-top:var(--g3);padding:0 20px 0 0}
 </style>
       <div class="intro">
         <h1><span lang="zh-Hant">金家羽</span><span>JIAYUJIN</span></h1>
@@ -344,7 +344,7 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 :root{--u:1px}
 @supports (height:round(1px,1px)){:root{--u:clamp(1px,calc(.5385px + .03205vw),1.15px)}}
 @media (min-width:601px){
-  :root{--pad:calc(24*var(--u));--nav:44px;--row:38px;--bars:calc(41px + 3*var(--lw,1px) + var(--nav) + 3*var(--row))}   /* --lw: real width of a 1px line, thinner on scaled displays (set by script) */
+  :root{--pad:calc(24*var(--u));--gut:calc(38*var(--u));--nav:44px;--row:38px;--bars:calc(41px + 3*var(--lw,1px) + var(--nav) + 3*var(--row))}   /* --lw: real width of a 1px line, thinner on scaled displays (set by script) */
   @supports (height:round(1px,1px)){:root{--nav:round(calc(44*var(--u)),1px);--row:round(calc(38*var(--u)),1px)}}
   nav{height:var(--nav);font-size:calc(13*var(--u))}
   nav a{padding:0 calc(18*var(--u))}
@@ -361,15 +361,16 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   /* about */
   .intro{padding:calc(22*var(--u)) var(--pad)}
   .intro h1{font-size:calc(36*var(--u));line-height:calc(52*var(--u));padding:calc(14*var(--u)) 0}
-  .skill{padding:calc(23.2*var(--u)) calc(48*var(--u)) calc(22*var(--u)) var(--pad);gap:calc(12.7*var(--u))}   /* same even 27 gaps as .ex, title to text 80% of that */
-  .skill h3{font-size:calc(16*var(--u));line-height:1.2;gap:calc(16*var(--u))}
-  .skill h3 i{width:calc(5.6*var(--u));height:calc(6.3*var(--u));margin:0 calc(2.4*var(--u)) 0 0}
-  .skill p{padding:0 0 0 calc(24*var(--u));font-size:calc(13*var(--u));line-height:1.5}
-  .ex{--in:calc(14.95*var(--u));--g1:calc(25.4*var(--u));--g2:calc(21.6*var(--u));--g3:calc(12.9*var(--u));--g4:calc(21.5*var(--u));--g5:calc(27*var(--u));--g6:calc(21.5*var(--u));padding-left:var(--pad)}
+  .skill{padding:calc(23.2*var(--u)) var(--gut) calc(22*var(--u));gap:calc(12.7*var(--u))}   /* same even 27 gaps as .ex, title to text 80% of that */
+  .skill h3{font-size:calc(16*var(--u));line-height:1.2}
+  .skill h3 i{left:calc(var(--gut)/-2 - 2.8*var(--u));top:calc(50% - 3.15*var(--u));width:calc(5.6*var(--u));height:calc(6.3*var(--u))}
+  .skill p{font-size:calc(13*var(--u));line-height:1.5}
+  .ex{--g1:calc(25.4*var(--u));--g2:calc(21.6*var(--u));--g3:calc(12.9*var(--u));--g4:calc(21.5*var(--u));--g5:calc(27*var(--u));--g6:calc(21.5*var(--u));padding-left:var(--gut)}
+  .edu{padding-left:var(--pad)}
   .ex h3{font-size:calc(16*var(--u))}
   .st h3{font-size:calc(16*var(--u));line-height:calc(24*var(--u))}
   .ex ul,.edu p,.st p{font-size:calc(13*var(--u))}
-  .ex ul{padding-right:calc(39*var(--u))}   /* as wide as the space left of the text; same idea in .skill */
+  .ex ul{padding-right:var(--pad)}   /* as wide as the space left of the text; same idea in .skill */
   .ex .tags{gap:calc(8*var(--u))}
   .ex .tags span{padding:calc(2*var(--u)) calc(8*var(--u));font-size:calc(10*var(--u));line-height:calc(18*var(--u))}
   /* work */
@@ -419,12 +420,12 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   .intro h1{font-size:32px;line-height:46px;padding:10px 0;gap:20px}
   .intro .txt{padding:10px 0 0;font-size:14px;line-height:1.5}
   .skills,.exps{grid-template-columns:1fr}
-  .skill{padding:25.7px 20px 24.6px;gap:13.6px;border-right:0;border-bottom:var(--line)}
+  .skill{padding:25.7px 20px 24.6px var(--gut);gap:13.6px;border-right:0;border-bottom:var(--line)}
   .skill:last-child{border-bottom:0}
-  .skill h3{font-size:20px;gap:15px}
-  .skill p{padding:0 0 0 25px;font-size:14px;line-height:1.5}
-  .ex{border-right:0;border-bottom:var(--line)}
+  .skill p{font-size:14px;line-height:1.5}
+  .ex{padding-left:var(--gut);border-right:0;border-bottom:var(--line)}
   .ex:last-child,.edu{border-bottom:0}
+  .edu{padding-left:20px}
   .ex h3,.skill h3{font-size:18px;line-height:1.2}
   /* project header */
   .ph,.ph.b,.ph.w{display:block;padding:0}
