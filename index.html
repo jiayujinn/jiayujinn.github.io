@@ -86,7 +86,7 @@ body.home #spacer+section{border-top-color:currentColor;transition:flex-grow var
 section.open{flex-grow:1}
 .row{flex:none;height:50px;display:flex;align-items:center;padding:0 var(--pad);font-size:24px;line-height:1;width:100%}
 .row span{width:150px}
-.row span:first-child{font-family:var(--mono);font-weight:300}
+.row span:first-child{font-family:var(--mono);font-weight:300;font-size:.75em}
 .row:hover span:last-child{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 /* WORK categories: at the right end of the WORK row, just before the counter */
 #s-work{position:relative}
@@ -311,8 +311,6 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 .pager button{display:flex;align-items:center;gap:10px}
 .pager button:last-child{justify-content:flex-end}
 .pager .arr{display:block;flex:none;width:36px;height:31px;position:relative;top:-1px;transition:transform .25s}
-.pager .lbl{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
-.pager .lbl span:first-child{font-weight:500;font-size:20px;line-height:17.5px;text-align:right}
 .pager button:first-child:hover .arr{transform:translateX(-8px)}.pager button:last-child:hover .arr{transform:translateX(8px)}
 </style>
       <div id="proj" class="proj"></div>
@@ -335,7 +333,7 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 :root{--u:1px}
 @supports (height:round(1px,1px)){:root{--u:clamp(1px,calc(.5385px + .03205vw),1.15px)}}
 @media (min-width:601px){
-  :root{--pad:calc(24*var(--u));--nav:44px;--row:38px;--bars:calc(44px + var(--nav) + 3*var(--row))}
+  :root{--pad:calc(24*var(--u));--nav:44px;--row:38px;--bars:calc(41px + 3*var(--lw,1px) + var(--nav) + 3*var(--row))}   /* --lw: real width of a 1px line, thinner on scaled displays (set by script) */
   @supports (height:round(1px,1px)){:root{--nav:round(calc(44*var(--u)),1px);--row:round(calc(38*var(--u)),1px)}}
   nav{height:var(--nav);font-size:calc(13*var(--u))}
   nav a{padding:0 calc(18*var(--u))}
@@ -377,7 +375,9 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   .ph.m.a{--T:min(var(--H),var(--W))}
   .ph.r.wide{--w:min(calc((100vw - 42px)*.38),max(calc(240*var(--u)),calc((100dvh - var(--bars) - var(--top))*.8)))}
   .ph.r.tri.fit{--w:min(calc((100vw - 50px)/2.8),max(calc(160*var(--u)),calc((100dvh - var(--bars) - var(--top))*var(--r))))}
-  .ph.r.end{min-height:calc(100dvh - var(--bars) + 3px)}   /* +3: its bottom line falls behind the CONTACT line instead of doubling it */
+  /* the line under it belongs to the arrows below, so it can neither double the CONTACT line nor leave a gap */
+  .ph.r.end{min-height:calc(100dvh - var(--bars));border-bottom:0}
+  .ph.r.end+.pager{border-top:var(--line)}
   .dn{left:calc(48*var(--u));top:calc(100dvh - var(--bars) - calc(48*var(--u)));width:calc(30*var(--u));height:calc(30*var(--u))}
   .ph.a .dn{right:calc(72*var(--u))}
   .st .tx{padding-left:calc(16*var(--u));min-height:calc(200*var(--u))}
@@ -687,7 +687,11 @@ const more = (a => `<button class="dn in" aria-label="Scroll down">${a}${a}</but
 addEventListener('keydown', e => { if (e.key === 'Tab') document.documentElement.classList.add('tabbing'); }, true);
 addEventListener('pointerdown', () => document.documentElement.classList.remove('tabbing'), true);
 /* how much of the main picture shows: 0 at 1440 wide, 1 from 1908 */
-const setShow = () => document.documentElement.style.setProperty('--show', Math.min(1, Math.max(0, (innerWidth - 1440) / 468)).toFixed(4));
+const setShow = () => { const st = document.documentElement.style;
+  /* on scaled displays take half a pixel more, so rounding can never leave a gap or a second line at the bottom edge */
+  const lw = parseFloat(getComputedStyle(document.querySelector('nav')).borderBottomWidth) || 1;
+  st.setProperty('--lw', (lw < 1 ? lw - .17 : 1) + 'px');
+  st.setProperty('--show', Math.min(1, Math.max(0, (innerWidth - 1440) / 468)).toFixed(4)); };
 setShow(); addEventListener('resize', setShow);
 /* the button is only needed when nothing shows that the page goes on:
    leave it out when the text or a picture is cut off, or the next part is already in view */
@@ -713,8 +717,8 @@ function projectHTML(i){
     + (p.steps ? steps(p.steps, p.key) : p.media ? (p.grid ? grid(p.grid) : '') : `<h2 class="tbar">WORK IN PROGRESS</h2>${grid(p.grid, p.mt)}`);
   return body + `
     <div class="pager">
-      <button data-step="-1" aria-label="Previous project"><svg class="arr" viewBox="0 0 37 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M37 16H1M17 .5 1 16l16 15.5"/></svg><span class="lbl"><span>PREV<br>PROJ</span></span></button>
-      <button data-step="1" aria-label="Next project"><span class="lbl"><span>NEXT<br>PROJ</span></span><svg class="arr" viewBox="0 0 37 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 16h36M20 .5 36 16 20 31.5"/></svg></button>
+      <button data-step="-1" aria-label="Previous project"><svg class="arr" viewBox="0 0 37 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M37 16H1M17 .5 1 16l16 15.5"/></svg></button>
+      <button data-step="1" aria-label="Next project"><svg class="arr" viewBox="0 0 37 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 16h36M20 .5 36 16 20 31.5"/></svg></button>
     </div>`;
 }
 /* remember where each project was scrolled to */
