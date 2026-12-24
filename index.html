@@ -337,7 +337,7 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 #s-contact .panel{display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .mail{display:block;width:100%;text-align:center;font-weight:500;font-size:8.06vw;line-height:.82;letter-spacing:-.01em;white-space:nowrap;padding-bottom:.02em}
 .mail:hover{font-style:italic}
-.copied{font:400 11.2px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:center;padding-bottom:16px;opacity:0;transition:opacity .2s}
+.copied{font:400 12px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;text-align:center;padding-bottom:16px;opacity:0;transition:opacity .2s}
 .copied.on{opacity:1}
 
 /* ================= DESKTOP: one interface that scales with the window =================
@@ -360,7 +360,7 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
   .tbar{padding:calc(7*var(--u)) var(--pad);font-size:calc(18*var(--u));line-height:calc(24*var(--u))}
   .panel{font-size:calc(14*var(--u));line-height:1.5}   /* all running text on the site: 1.5 */
   /* about */
-  .intro{padding:calc(22*var(--u)) var(--pad)}
+  .intro{padding:calc(22*var(--u)) var(--pad) calc(32.6*var(--u))}   /* below the bio: as much space as a title bar is tall */
   .intro h1{font-size:calc(36*var(--u));line-height:calc(52*var(--u));padding:calc(14*var(--u)) 0}
   .skill{padding:calc(23.2*var(--u)) var(--gut) calc(22*var(--u));gap:calc(12.7*var(--u))}   /* same even 27 gaps as .ex, title to text 80% of that */
   .skill h3{font-size:calc(16*var(--u));line-height:1.2}
