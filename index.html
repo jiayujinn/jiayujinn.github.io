@@ -312,14 +312,13 @@ body.home #ptr{color:#fff;mix-blend-mode:difference}
 .pager button:last-child{justify-content:flex-end}
 .pager .arr path{vector-effect:non-scaling-stroke;stroke-width:1px}
 .pager .arr{display:block;flex:none;width:54px;height:47px;margin:-8px 0;position:relative;top:-1px}
-/* with a mouse: each arrow rests in the middle of its half and runs to the edge on hover; touch screens keep them at the edges */
-@media (hover:hover) and (min-width:601px){
-  .pager .arr{transition:left .15s var(--ease),right .15s var(--ease)}
-  .pager button:first-child .arr{left:calc(50% - 27px)}
-  .pager button:last-child .arr{right:calc(50% - 27px)}
-  .pager button:first-child:hover .arr,.tabbing .pager button:first-child:focus-visible .arr{left:0}
-  .pager button:last-child:hover .arr,.tabbing .pager button:last-child:focus-visible .arr{right:0}
-}
+/* the arrows follow the scrolling: they start inside and reach the edges as the row comes into view.
+   --q (set by script) is the part of the way still to go, 1 to 0; phones start from the very middle */
+.pager{--from:calc(50% - 27px)}
+.pager .arr{transition:left .08s linear,right .08s linear}
+.pager button:first-child .arr{left:calc(var(--from)*var(--q,0))}
+.pager button:last-child .arr{right:calc(var(--from)*var(--q,0))}
+@media (max-width:600px){.pager{--from:calc(100% - 68px)}}
 </style>
       <div id="proj" class="proj"></div>
     </div>
@@ -729,11 +728,16 @@ function projectHTML(i){
       <button data-step="1" aria-label="Next project"><svg class="arr" viewBox="0 0 37 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 16h36M20 .5 36 16 20 31.5"/></svg></button>
     </div>`;
 }
+/* arrows at the end of a project: at the edges once two thirds of their row are in view */
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const moveArrows = () => { const b = document.getElementById('work-panel').getBoundingClientRect().bottom;
+  document.querySelectorAll('.pager').forEach(p => { const r = p.getBoundingClientRect();
+    p.style.setProperty('--q', calm.matches ? 0 : (1 - Math.min(1, Math.max(0, (b - r.top) / (r.height * .667)))).toFixed(3)); }); };
 /* remember where each project was scrolled to */
 const pos = {};
 {
   const wp = document.getElementById('work-panel');
-  new ResizeObserver(fitMore).observe(wp);
+  new ResizeObserver(() => { fitMore(); moveArrows(); }).observe(wp);
   document.fonts.ready.then(fitMore);
   let lastY = 0;
   wp.addEventListener('scroll', () => {
@@ -743,6 +747,7 @@ const pos = {};
     else if (dy > 1) wp.classList.add('moved');
     else if (dy < -1) wp.classList.toggle('moved', y > wp.clientHeight * .6);
     lastY = y;
+    moveArrows();
     if (document.getElementById('s-work').classList.contains('open') && !anim.length) pos[cur] = wp.scrollTop;
   }, {passive:true});
   /* swipe left / right to change project (touch screens) */
@@ -993,7 +998,7 @@ const watchVideos = root => root.querySelectorAll('video.lazyv').forEach(v => {
   }, {once: true});
   vio.observe(v);
 });
-function renderProject(i){ const pj = document.getElementById('proj'); pj.innerHTML = `<div class="pg">${projectHTML(i)}</div>`; watchVideos(pj); fitMore(); }
+function renderProject(i){ const pj = document.getElementById('proj'); pj.innerHTML = `<div class="pg">${projectHTML(i)}</div>`; watchVideos(pj); fitMore(); moveArrows(); }
 /* slide old project out and new one in, sideways */
 function slideTo(i, d){
   const wp = document.getElementById('work-panel'), pj = document.getElementById('proj');
@@ -1002,13 +1007,13 @@ function slideTo(i, d){
   nu.className = 'pg'; nu.innerHTML = projectHTML(i); watchVideos(nu);
   const target = pos[i] || 0;
   nu.style.cssText = `position:absolute;left:0;width:100%;top:${wp.scrollTop - target}px`;
-  pj.append(nu); fitMore();
+  pj.append(nu); fitMore(); moveArrows();
   const o = {duration:300, easing:'cubic-bezier(.55,0,.15,1)'};
   anim = [
     old.animate([{transform:'translateX(0)'},{transform:`translateX(${-d*100}%)`}], o),
     nu.animate([{transform:`translateX(${d*100}%)`},{transform:'translateX(0)'}], o)
   ];
-  anim[1].onfinish = () => { old.remove(); nu.style.cssText = ''; wp.scrollTop = target; anim = []; };
+  anim[1].onfinish = () => { old.remove(); nu.style.cssText = ''; wp.scrollTop = target; anim = []; moveArrows(); };
 }
 function route(){
   const h = location.hash.slice(1);
