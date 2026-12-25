@@ -115,6 +115,14 @@ if (location.hostname === 'jiayujinn.github.io') {
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zynizeu6mo");
     clarity('set', 'site', 'animation');
+    /* ?v=03 : short code for each application; saved as Clarity tag "v", then removed from the address bar */
+    try {
+        const u = new URL(location.href), v = u.searchParams.get('v');
+        if (v !== null) {
+            if (/^[\w-]{1,20}$/.test(v)) clarity('set', 'v', v);
+            u.searchParams.delete('v'); history.replaceState(null, '', u);
+        }
+    } catch (e) {}
 }
 const track = name => { try { if (window.clarity) clarity('event', name); } catch (e) {} };
 let lastWork = '';
