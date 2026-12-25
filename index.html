@@ -106,6 +106,20 @@ section.open{flex-grow:1}
 section.open .panel{visibility:visible;transition:none}
 #proj{position:relative;overflow:hidden}
 </style>
+<!-- Microsoft Clarity: only on the live site, so local previews are not counted -->
+<script type="text/javascript">
+if (location.hostname === 'jiayujinn.github.io') {
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zynizeu6mo");
+    clarity('set', 'site', 'animation');
+}
+const track = name => { try { if (window.clarity) clarity('event', name); } catch (e) {} };
+let lastWork = '';
+const trackWork = slug => { if (slug !== lastWork) { lastWork = slug; if (slug) track('work_' + slug); } };
+</script>
 </head>
 <body class="home dark diff">
 <div id="bg" aria-hidden="true"><video src="assets/v/home-reel.mp4" poster="assets/home-bg.jpg" autoplay muted loop playsinline disablepictureinpicture preload="auto"></video></div>
@@ -1004,6 +1018,7 @@ function stepProject(d){
 document.querySelectorAll('[data-cs]').forEach(b => b.addEventListener('click', () => stepProject(+b.dataset.cs)));
 /* category buttons: open that category's first project */
 document.querySelectorAll('.cats button').forEach(b => b.addEventListener('click', () => {
+  track('category_' + b.dataset.cat);
   const k = CATS[b.dataset.cat][0];
   if (location.hash === '#' + hashOf(k)) route(); else location.hash = hashOf(k);
 }));
@@ -1099,6 +1114,7 @@ function route(){
   sections.forEach(s => s.classList.toggle('open', s.dataset.k === key));
   document.querySelectorAll('nav .links a').forEach(a => a.classList.toggle('on', a.dataset.k === key));
   document.querySelectorAll('.cats button').forEach(b => b.classList.toggle('on', key === 'work' && PROJECTS[cur].cat === b.dataset.cat));
+  trackWork(key === 'work' ? PROJECTS[cur].slug : '');
   { const L = CATS[PROJECTS[cur].cat], two = n => String(n).padStart(2,'0');
     document.getElementById('cnt').textContent = `${two(L.indexOf(cur)+1)}/${two(L.length)}`; }
 }
@@ -1132,6 +1148,7 @@ mail.addEventListener('click', async () => {
     try { ok = document.execCommand('copy'); } catch (e2) {}
     t.remove();
   }
+  if (ok) track('email_copy');
   const c = document.getElementById('copied');
   c.textContent = ok ? 'COPIED' : 'COPY FAILED';
   c.classList.add('on');
